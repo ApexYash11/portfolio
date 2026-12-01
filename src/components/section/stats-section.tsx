@@ -1,20 +1,17 @@
-import BlurFade from "@/components/magicui/blur-fade";
+import { ArrowUpRight } from "lucide-react";
 import BentoGrid from "@/components/stats/bento-grid";
+import snapshot from "@/data/github-stats.json";
 
 export default function StatsSection() {
   return (
-    <section id="stats" className="flex flex-col gap-6 w-full">
-      <BlurFade inView>
-        <div className="flex flex-col gap-y-2">
-          <h2 className="text-xl font-bold tracking-tight">Dashboard</h2>
-          <p className="text-sm text-muted-foreground">
-            A live snapshot of what I build, ship, and share.
-          </p>
-        </div>
-      </BlurFade>
-      <BlurFade inView delay={0.08}>
-        <BentoGrid />
-      </BlurFade>
+    <section id="stats" aria-labelledby="stats-title" className="flex min-w-0 flex-col gap-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h2 id="stats-title">GitHub stats</h2>
+        <a href={`https://github.com/${snapshot.username}`} className="hero-link text-primary" target="_blank" rel="noopener noreferrer">
+          @{snapshot.username}<ArrowUpRight size={16} aria-hidden />
+        </a>
+      </div>
+      <BentoGrid />
     </section>
   );
 }

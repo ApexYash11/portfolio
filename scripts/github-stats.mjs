@@ -150,7 +150,7 @@ query($login: String!, $cursor: String) {
     name
     createdAt
     followers { totalCount }
-    repositories(first: 100, ownerAffiliations: OWNER, after: $cursor) {
+    repositories(first: 100, privacy: PUBLIC, ownerAffiliations: OWNER, after: $cursor) {
       pageInfo { hasNextPage endCursor }
       nodes {
         stargazerCount
@@ -180,8 +180,10 @@ query($login: String!, $cursor: String) {
 // Merged pull requests authored by the account, folded into the same request as
 // the snapshot so the whole refresh still costs a single GraphQL call.
 const MERGED_PRS_FIELD = `
-  search(query: "is:pr is:merged author:__LOGIN__ sort:updated-desc", type: ISSUE, first: 100) {
+  authored: search(query: "is:pr is:public is:merged author:__LOGIN__", type: ISSUE, first: 1) {
     issueCount
+  }
+  search(query: "is:pr is:public is:merged author:__LOGIN__ -user:__LOGIN__ sort:updated-desc", type: ISSUE, first: 100) {
     nodes {
       ... on PullRequest {
         number
@@ -198,7 +200,7 @@ const MERGED_PRS_FIELD = `
   }`;
 
 function snapshotQuery(login) {
-  const field = MERGED_PRS_FIELD.replace("__LOGIN__", login);
+  const field = MERGED_PRS_FIELD.replaceAll("__LOGIN__", login);
   return SNAPSHOT_QUERY_HEAD.replace(/\}\s*$/, `${field}\n}`);
 }
 
@@ -314,8 +316,11 @@ export function normalizeOpenSource(nodes, username, { minStars = 0, starsKnown 
 async function fetchOpenSourceRest({ fetchImpl, username, token, warn }) {
   try {
     const url = new URL(`${API_ROOT}/search/issues`);
-    url.searchParams.set("q", `is:pr is:merged author:${username}`);
+    url.searchParams.set("q", `is:pr is:public is:merged author:${username}`);
     url.searchParams.set("sort", "updated");
+    url.searchParams.set("per_page", "1");
+    const allAuthored = await requestJson(fetchImpl, url, token);
+    url.searchParams.set("q", `is:pr is:public is:merged author:${username} -user:${username}`);
     url.searchParams.set("per_page", "100");
     const payload = await requestJson(fetchImpl, url, token);
     if (!Array.isArray(payload?.items)) return null;
@@ -338,9 +343,13 @@ async function fetchOpenSourceRest({ fetchImpl, username, token, warn }) {
       { minStars: 0, starsKnown: false },
     );
 
+    const withStars = await mapWithConcurrency(repositories, 4, async (repo) => {
+      const metadata = await requestJson(fetchImpl, `${API_ROOT}/repos/${repo.fullName}`, token);
+      return { ...repo, stars: metadata.stargazers_count };
+    });
     return {
-      repositories,
-      totalCount: Number.isFinite(payload.total_count) ? payload.total_count : null,
+      repositories: withStars.filter((repo) => repo.stars >= minRepoStars()),
+      totalCount: Number.isFinite(allAuthored.total_count) ? allAuthored.total_count : null,
     };
   } catch (error) {
     warn?.(`Merged PR fetch failed; open source list will use the last snapshot: ${error.message}`);
@@ -390,8 +399,8 @@ async function fetchGithubSnapshotGraphQL({ fetchImpl, username, token, warn, no
           `Open source list: hid ${hidden} merged-PR repo(s) below ${threshold} stars`,
         );
       }
-      mergedPullRequestCount = Number.isFinite(data?.search?.issueCount)
-        ? data.search.issueCount
+      mergedPullRequestCount = Number.isFinite(data?.authored?.issueCount)
+        ? data.authored.issueCount
         : null;
     }
 
@@ -660,6 +669,14 @@ export async function refreshSnapshot({
     const snapshot = await load();
     if (!isValidSnapshot(snapshot)) {
       throw new Error("Generated GitHub snapshot failed validation");
+    }
+    if (snapshot.openSource == null || snapshot.contributions == null) {
+      const previous = await readValidSnapshot(outputPath);
+      if (previous) {
+        snapshot.contributions ??= previous.contributions;
+        snapshot.openSource ??= previous.openSource;
+        snapshot.mergedPullRequestCount ??= previous.mergedPullRequestCount;
+      }
     }
 
     await mkdir(dirname(outputPath), { recursive: true });

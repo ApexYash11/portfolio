@@ -33,20 +33,21 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
 }
 
 export default function WorkSection() {
-  const [openValue, setOpenValue] = useState("");
+  const roles = DATA.work.filter(work =>
+    work.title !== "Open Source Contributor" ||
+    ("showInExperience" in work && work.showInExperience)
+  );
+  const [openRoles, setOpenRoles] = useState(() => roles.map(work => `${work.company}-${work.title}`));
   const reduced = Boolean(useReducedMotion());
 
   return (
     <Accordion
-      type="single"
-      collapsible
-      value={openValue}
-      onValueChange={setOpenValue}
-      className="w-full grid gap-6"
+      type="multiple"
+      value={openRoles}
+      onValueChange={setOpenRoles}
+      className="experience-list"
     >
-      {DATA.work
-        .filter((work) => work.title !== "Open Source Contributor")
-        .map((work) => {
+      {roles.map((work) => {
         const points = work.description
           .split("•")
           .map((point) => point.trim())
@@ -55,16 +56,16 @@ export default function WorkSection() {
         const isHeading = (point: string) =>
           /\(#\d+(?:,\s*#\d+)*\)$/.test(point);
         const itemValue = `${work.company}-${work.title}`;
-        const isOpen = openValue === itemValue;
+        const isOpen = openRoles.includes(itemValue);
 
         return (
         <AccordionItem
           key={`${work.company}-${work.title}`}
           value={itemValue}
-          className="w-full border-b-0 grid gap-2"
+          className="border-b border-border py-5"
         >
           <AccordionTrigger className="hover:no-underline p-0 cursor-pointer transition-colors rounded-none group [&>svg]:hidden">
-            <div className="flex items-center gap-x-3 justify-between w-full text-left">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 justify-between w-full text-left">
               <div className="flex items-center gap-x-3 flex-1 min-w-0">
                 <motion.div
                   animate={{ scale: reduced || !isOpen ? 1 : 1.04 }}
@@ -117,7 +118,7 @@ export default function WorkSection() {
               </div>
             </div>
           </AccordionTrigger>
-          <AccordionContent className="p-0 ml-13 text-xs sm:text-sm text-muted-foreground">
+          <AccordionContent className="pt-4 pb-0 sm:pl-13 text-base leading-relaxed text-muted-foreground max-w-[85ch]">
             <motion.div
               initial={
                 reduced

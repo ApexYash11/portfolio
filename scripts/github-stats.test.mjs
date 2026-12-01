@@ -149,8 +149,8 @@ test("fetchGithubSnapshot uses a single GraphQL request when a token is provided
             },
           },
         },
+        authored: { issueCount: 177 },
         search: {
-          issueCount: 2,
           nodes: [
             {
               number: 4277,
@@ -198,6 +198,7 @@ test("fetchGithubSnapshot uses a single GraphQL request when a token is provided
   assert.equal(snapshot.totalStars, 12);
   assert.equal(snapshot.totalForks, 5);
   assert.equal(snapshot.contributions.totalContributions, 13);
+  assert.equal(snapshot.mergedPullRequestCount, 177);
   assert.deepEqual(
     snapshot.openSource.map((repository) => [
       repository.fullName,
@@ -516,6 +517,23 @@ test("refreshSnapshot preserves a valid snapshot when refresh fails", async () =
     JSON.parse(await readFile(outputPath, "utf8")),
     validSnapshot,
   );
+});
+
+test("a refresh without calendar access keeps the last calendar and updates the totals", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "github-stats-"));
+  const outputPath = join(directory, "github-stats.json");
+  const contributions = {
+    totalContributions: 3,
+    weeks: [{ days: [{ date: "2026-07-29", count: 3 }] }],
+  };
+  await writeFile(outputPath, JSON.stringify({ ...validSnapshot, contributions }));
+  await refreshSnapshot({
+    outputPath,
+    load: async () => ({ ...validSnapshot, contributions: null, mergedPullRequestCount: 42 }),
+  });
+  const saved = JSON.parse(await readFile(outputPath, "utf8"));
+  assert.deepEqual(saved.contributions, contributions);
+  assert.equal(saved.mergedPullRequestCount, 42);
 });
 
 test("refreshSnapshot rejects a failed refresh when no valid snapshot exists", async () => {

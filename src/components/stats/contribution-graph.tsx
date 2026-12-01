@@ -1,122 +1,79 @@
-"use client";
+import snapshot from "@/data/github-stats.json";
 
-import { cn } from "@/lib/utils";
-import snapshotJson from "@/data/github-stats.json";
-
-interface ContributionDay {
-  date: string;
-  count: number;
-  level: number;
-}
-
-function levelForCount(count: number): number {
-  if (count === 0) return 0;
-  if (count <= 2) return 1;
-  if (count <= 4) return 2;
-  if (count <= 6) return 3;
-  return 4;
-}
-
-const LEVEL_CLASSES = [
-  "bg-[#ebedf0]",
-  "bg-[#c6e48d]",
-  "bg-[#7bc96f]",
-  "bg-[#239a3b]",
-  "bg-[#196127]",
+const levels = [
+  "bg-secondary",
+  "bg-[color-mix(in_srgb,var(--primary)_25%,var(--secondary))]",
+  "bg-[color-mix(in_srgb,var(--primary)_48%,var(--secondary))]",
+  "bg-[color-mix(in_srgb,var(--primary)_73%,var(--secondary))]",
+  "bg-primary",
 ];
 
-export default function ContributionGraph({
-  className,
-  cellSize = 8,
-}: {
-  className?: string;
-  cellSize?: number;
-}) {
-  const snapshot = snapshotJson as unknown as {
-    username: string;
-    contributions: {
-      totalContributions: number;
-      weeks: {
-        week: string;
-        days: { date: string; count: number }[];
-      }[];
-    };
-  };
+const dateLabel = new Intl.DateTimeFormat("en-US", {
+  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+});
+const monthLabel = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
 
-  const weeks = snapshot.contributions?.weeks ?? [];
-  const total = snapshot.contributions?.totalContributions ?? 0;
-
-  const allDays = weeks.flatMap((w) =>
-    w.days.map((d) => ({ ...d, level: levelForCount(d.count) }))
-  );
-
-  const latestDay = allDays[allDays.length - 1];
-  const latestDate = latestDay
-    ? new Date(latestDay.date).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-      })
-    : "—";
-
-  const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+export default function ContributionGraph() {
+  const weeks = (snapshot.contributions?.weeks ?? []).filter(week => week.days.length);
+  const midpoint = Math.ceil(weeks.length / 2);
+  const bands = [weeks.slice(0, midpoint), weeks.slice(midpoint)].filter(band => band.length);
 
   return (
-    <section
-      className={cn("flex flex-col gap-2 p-4", className)}
-      aria-label="GitHub contribution graph"
-    >
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold">GitHub contributions</h3>
-        <span className="text-[10px] text-muted-foreground">
-          {total.toLocaleString()} in last year
-        </span>
-      </div>
-
-      <div className="flex flex-col gap-1">
-        <div className="flex items-end gap-0.5 h-20 text-[10px] text-muted-foreground">
-          {dayNames.map((name) => (
-            <span key={name} className="w-2 text-center">
-              {name}
-            </span>
-          ))}
-        </div>
-        <div className="relative overflow-x-auto">
-          {weeks.map((week, wi) => (
-            <div key={week.week} className="flex gap-0.5">
-              {week.days.map((d, di) => {
-                const count = d.count;
-                const level = levelForCount(count);
-                return (
-                  <div
-                    key={d.date}
-                    className={cn(
-                      "rounded transition-all duration-100 group-hover:scale-110",
-                      cellSize ? `w-[${cellSize}px] h-[${cellSize}px]` : "size-2 rounded",
-                      LEVEL_CLASSES[level],
-                    )}
-                    title={`${d.date}: ${count} contribution${count === 1 ? "" : "s"}`}
-                  />
-                );
-              })}
-            </div>
-          ))}
-          <div className="absolute inset-0 pointer-events-none" />
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between gap-2 mt-1">
-        <span className="text-[10px] text-muted-foreground">
-          Last updated: {latestDate}
-        </span>
-        <a
-          href={`https://github.com/${snapshot.username}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[10px] text-muted-foreground hover:text-primary transition-colors underline underline-offset-4"
-        >
-          View profile
-        </a>
-      </div>
-    </section>
+    <figure className="min-w-0 rounded-sm border border-border bg-card p-4 sm:p-6">
+      <figcaption className="mb-4 text-lg font-semibold">Contribution calendar</figcaption>
+      {weeks.length === 0 ? (
+        <p className="text-sm text-muted-foreground">Calendar data is unavailable for this snapshot.</p>
+      ) : (
+        <>
+          <div className="grid gap-6 lg:grid-cols-2">
+            {bands.map(band => {
+              const first = new Date(band[0].days[0].date);
+              const lastWeek = band[band.length - 1];
+              const last = new Date(lastWeek.days[lastWeek.days.length - 1].date);
+              return (
+                <div key={first.toISOString()} className="min-w-0">
+                  <p className="mb-3 text-sm text-muted-foreground">{dateLabel.formatRange(first, last)}</p>
+                  <div className="grid gap-[2px]" style={{ gridTemplateColumns: `2rem repeat(${band.length}, minmax(0, 1fr))` }}>
+                    <div aria-hidden="true" className="grid grid-rows-[1.1rem_repeat(7,1fr)] gap-[2px] text-[10px] leading-none text-muted-foreground">
+                      {["Mon", "Wed", "Fri"].map((label, i) => (
+                        <span key={label} className="self-center" style={{ gridRow: 3 + 2 * i }}>{label}</span>
+                      ))}
+                    </div>
+                    {band.map((week, index) => {
+                      const monthStart = week.days.find(day => day.date.endsWith("-01"));
+                      return (
+                        <div key={week.days[0].date} className="grid min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[1.1rem_repeat(7,1fr)] gap-[2px]">
+                          {monthStart && index < band.length - 2 && (
+                            <span aria-hidden="true" className="row-start-1 text-[10px] text-muted-foreground">{monthLabel.format(new Date(monthStart.date))}</span>
+                          )}
+                          {week.days.map(({ date, count }) => {
+                            const label = `${dateLabel.format(new Date(date))} · ${count} contribution${count === 1 ? "" : "s"}`;
+                            return (
+                              <span
+                                key={date}
+                                role="img"
+                                aria-label={label}
+                                title={label}
+                                className={`block aspect-square rounded-[2px] ${levels[Math.min(4, Math.ceil(count / 2))]}`}
+                                style={{ gridRow: new Date(date).getUTCDay() + 2 }}
+                              />
+                            );
+                          })}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="mt-4 flex items-center justify-end gap-1 text-xs text-muted-foreground">
+            <span className="mr-1">Less</span>
+            {levels.map(color => <span key={color} aria-hidden="true" className={`size-3 rounded-[2px] ${color}`} />)}
+            <span className="ml-1">More</span>
+          </div>
+        </>
+      )}
+    </figure>
   );
 }

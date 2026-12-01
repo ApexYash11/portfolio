@@ -2,19 +2,10 @@ import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
-import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import MotionGate from "@/components/motion-gate";
 import { Analytics } from "@vercel/analytics/react";
-
-const terminalMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-terminal-mono",
-  display: "swap",
-});
 
 const SITE_URL = "https://yashmaheshwari.is-a.dev";
 
@@ -90,12 +81,7 @@ export default function RootLayout({
           `}</style>
         </noscript>
       </head>
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased relative",
-          terminalMono.variable
-        )}
-      >
+      <body className="min-h-screen bg-background font-sans antialiased">
         <script
           type="application/ld+json"
           suppressHydrationWarning
@@ -118,21 +104,8 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="light">
           <TooltipProvider delayDuration={0}>
             <MotionGate />
-            <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
-              <FlickeringGrid
-                className="h-full w-full"
-                squareSize={2}
-                gridGap={2}
-                style={{
-                  maskImage: "linear-gradient(to bottom, black, transparent)",
-                  WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-                }}
-              />
-            </div>
-            <div className="relative z-10 max-w-4xl mx-auto py-12 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:py-24 sm:pb-32 px-6">
-              {children}
-            </div>
             <Navbar />
+            <div className="site-shell">{children}</div>
             <Analytics />
           </TooltipProvider>
         </ThemeProvider>

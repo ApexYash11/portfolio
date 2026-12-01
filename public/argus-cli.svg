@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Argus CLI workflow</title>
+  <desc id="desc">Example commands to audit a transaction export, find duplicate payments and inspect the evidence for a finding.</desc>
+  <rect width="960" height="540" fill="#232523"/>
+  <g font-family="Consolas, monospace">
+    <text x="52" y="72" fill="#c4ceab" font-size="23">ARGUS / SPEND AUDIT</text>
+    <path d="M52 101h856" stroke="#666b61"/>
+    <g fill="#aeb5a8" font-size="21">
+      <text x="52" y="163">Audit a financial export</text>
+      <text x="52" y="288">Find duplicate payments</text>
+      <text x="52" y="413">Inspect the supporting evidence</text>
+    </g>
+    <g fill="#f6f4ec" font-size="27">
+      <text x="52" y="211">$ argus audit transactions.csv</text>
+      <text x="52" y="336">$ argus findings --type duplicate-payments</text>
+      <text x="52" y="461">$ argus explain FINDING-003 --evidence --trace</text>
+    </g>
+  </g>
+</svg>

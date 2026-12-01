@@ -3,270 +3,14 @@
   "displayName": "Yash Maheshwari",
   "memberSince": 2024,
   "followers": 21,
-  "publicRepositoryCount": 71,
-  "totalStars": 6,
-  "totalForks": 5,
+  "publicRepositoryCount": 66,
+  "totalStars": 7,
+  "totalForks": 4,
   "contributions": {
-    "totalContributions": 1419,
-    "totalPullRequests": 201,
-    "totalIssues": 66,
+    "totalContributions": 1542,
+    "totalPullRequests": 257,
+    "totalIssues": 121,
     "weeks": [
-      {
-        "days": [
-          {
-            "date": "2025-10-05",
-            "count": 5
-          },
-          {
-            "date": "2025-10-06",
-            "count": 0
-          },
-          {
-            "date": "2025-10-07",
-            "count": 6
-          },
-          {
-            "date": "2025-10-08",
-            "count": 0
-          },
-          {
-            "date": "2025-10-09",
-            "count": 1
-          },
-          {
-            "date": "2025-10-10",
-            "count": 11
-          },
-          {
-            "date": "2025-10-11",
-            "count": 2
-          }
-        ]
-      },
-      {
-        "days": [
-          {
-            "date": "2025-10-12",
-            "count": 3
-          },
-          {
-            "date": "2025-10-13",
-            "count": 0
-          },
-          {
-            "date": "2025-10-14",
-            "count": 0
-          },
-          {
-            "date": "2025-10-15",
-            "count": 0
-          },
-          {
-            "date": "2025-10-16",
-            "count": 0
-          },
-          {
-            "date": "2025-10-17",
-            "count": 0
-          },
-          {
-            "date": "2025-10-18",
-            "count": 0
-          }
-        ]
-      },
-      {
-        "days": [
-          {
-            "date": "2025-10-19",
-            "count": 0
-          },
-          {
-            "date": "2025-10-20",
-            "count": 0
-          },
-          {
-            "date": "2025-10-21",
-            "count": 0
-          },
-          {
-            "date": "2025-10-22",
-            "count": 0
-          },
-          {
-            "date": "2025-10-23",
-            "count": 12
-          },
-          {
-            "date": "2025-10-24",
-            "count": 3
-          },
-          {
-            "date": "2025-10-25",
-            "count": 1
-          }
-        ]
-      },
-      {
-        "days": [
-          {
-            "date": "2025-10-26",
-            "count": 1
-          },
-          {
-            "date": "2025-10-27",
-            "count": 1
-          },
-          {
-            "date": "2025-10-28",
-            "count": 1
-          },
-          {
-            "date": "2025-10-29",
-            "count": 4
-          },
-          {
-            "date": "2025-10-30",
-            "count": 2
-          },
-          {
-            "date": "2025-10-31",
-            "count": 0
-          },
-          {
-            "date": "2025-11-01",
-            "count": 0
-          }
-        ]
-      },
-      {
-        "days": [
-          {
-            "date": "2025-11-02",
-            "count": 1
-          },
-          {
-            "date": "2025-11-03",
-            "count": 2
-          },
-          {
-            "date": "2025-11-04",
-            "count": 0
-          },
-          {
-            "date": "2025-11-05",
-            "count": 0
-          },
-          {
-            "date": "2025-11-06",
-            "count": 2
-          },
-          {
-            "date": "2025-11-07",
-            "count": 1
-          },
-          {
-            "date": "2025-11-08",
-            "count": 1
-          }
-        ]
-      },
-      {
-        "days": [
-          {
-            "date": "2025-11-09",
-            "count": 1
-          },
-          {
-            "date": "2025-11-10",
-            "count": 1
-          },
-          {
-            "date": "2025-11-11",
-            "count": 2
-          },
-          {
-            "date": "2025-11-12",
-            "count": 6
-          },
-          {
-            "date": "2025-11-13",
-            "count": 3
-          },
-          {
-            "date": "2025-11-14",
-            "count": 0
-          },
-          {
-            "date": "2025-11-15",
-            "count": 2
-          }
-        ]
-      },
-      {
-        "days": [
-          {
-            "date": "2025-11-16",
-            "count": 2
-          },
-          {
-            "date": "2025-11-17",
-            "count": 0
-          },
-          {
-            "date": "2025-11-18",
-            "count": 2
-          },
-          {
-            "date": "2025-11-19",
-            "count": 1
-          },
-          {
-            "date": "2025-11-20",
-            "count": 1
-          },
-          {
-            "date": "2025-11-21",
-            "count": 4
-          },
-          {
-            "date": "2025-11-22",
-            "count": 4
-          }
-        ]
-      },
-      {
-        "days": [
-          {
-            "date": "2025-11-23",
-            "count": 2
-          },
-          {
-            "date": "2025-11-24",
-            "count": 1
-          },
-          {
-            "date": "2025-11-25",
-            "count": 1
-          },
-          {
-            "date": "2025-11-26",
-            "count": 3
-          },
-          {
-            "date": "2025-11-27",
-            "count": 8
-          },
-          {
-            "date": "2025-11-28",
-            "count": 0
-          },
-          {
-            "date": "2025-11-29",
-            "count": 0
-          }
-        ]
-      },
       {
         "days": [
           {
@@ -1631,7 +1375,7 @@
           },
           {
             "date": "2026-09-24",
-            "count": 4
+            "count": 3
           },
           {
             "date": "2026-09-25",
@@ -1683,7 +1427,271 @@
           },
           {
             "date": "2026-10-05",
+            "count": 8
+          },
+          {
+            "date": "2026-10-06",
+            "count": 1
+          },
+          {
+            "date": "2026-10-07",
+            "count": 15
+          },
+          {
+            "date": "2026-10-08",
+            "count": 3
+          },
+          {
+            "date": "2026-10-09",
+            "count": 3
+          },
+          {
+            "date": "2026-10-10",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "days": [
+          {
+            "date": "2026-10-11",
+            "count": 4
+          },
+          {
+            "date": "2026-10-12",
+            "count": 2
+          },
+          {
+            "date": "2026-10-13",
+            "count": 3
+          },
+          {
+            "date": "2026-10-14",
+            "count": 5
+          },
+          {
+            "date": "2026-10-15",
+            "count": 6
+          },
+          {
+            "date": "2026-10-16",
             "count": 0
+          },
+          {
+            "date": "2026-10-17",
+            "count": 41
+          }
+        ]
+      },
+      {
+        "days": [
+          {
+            "date": "2026-10-18",
+            "count": 20
+          },
+          {
+            "date": "2026-10-19",
+            "count": 30
+          },
+          {
+            "date": "2026-10-20",
+            "count": 2
+          },
+          {
+            "date": "2026-10-21",
+            "count": 1
+          },
+          {
+            "date": "2026-10-22",
+            "count": 0
+          },
+          {
+            "date": "2026-10-23",
+            "count": 4
+          },
+          {
+            "date": "2026-10-24",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "days": [
+          {
+            "date": "2026-10-25",
+            "count": 3
+          },
+          {
+            "date": "2026-10-26",
+            "count": 2
+          },
+          {
+            "date": "2026-10-27",
+            "count": 0
+          },
+          {
+            "date": "2026-10-28",
+            "count": 3
+          },
+          {
+            "date": "2026-10-29",
+            "count": 0
+          },
+          {
+            "date": "2026-10-30",
+            "count": 2
+          },
+          {
+            "date": "2026-10-31",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "days": [
+          {
+            "date": "2026-11-01",
+            "count": 3
+          },
+          {
+            "date": "2026-11-02",
+            "count": 9
+          },
+          {
+            "date": "2026-11-03",
+            "count": 0
+          },
+          {
+            "date": "2026-11-04",
+            "count": 2
+          },
+          {
+            "date": "2026-11-05",
+            "count": 1
+          },
+          {
+            "date": "2026-11-06",
+            "count": 0
+          },
+          {
+            "date": "2026-11-07",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "days": [
+          {
+            "date": "2026-11-08",
+            "count": 1
+          },
+          {
+            "date": "2026-11-09",
+            "count": 4
+          },
+          {
+            "date": "2026-11-10",
+            "count": 2
+          },
+          {
+            "date": "2026-11-11",
+            "count": 2
+          },
+          {
+            "date": "2026-11-12",
+            "count": 2
+          },
+          {
+            "date": "2026-11-13",
+            "count": 1
+          },
+          {
+            "date": "2026-11-14",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "days": [
+          {
+            "date": "2026-11-15",
+            "count": 5
+          },
+          {
+            "date": "2026-11-16",
+            "count": 0
+          },
+          {
+            "date": "2026-11-17",
+            "count": 5
+          },
+          {
+            "date": "2026-11-18",
+            "count": 0
+          },
+          {
+            "date": "2026-11-19",
+            "count": 1
+          },
+          {
+            "date": "2026-11-20",
+            "count": 2
+          },
+          {
+            "date": "2026-11-21",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "days": [
+          {
+            "date": "2026-11-22",
+            "count": 0
+          },
+          {
+            "date": "2026-11-23",
+            "count": 0
+          },
+          {
+            "date": "2026-11-24",
+            "count": 0
+          },
+          {
+            "date": "2026-11-25",
+            "count": 0
+          },
+          {
+            "date": "2026-11-26",
+            "count": 0
+          },
+          {
+            "date": "2026-11-27",
+            "count": 1
+          },
+          {
+            "date": "2026-11-28",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "days": [
+          {
+            "date": "2026-11-29",
+            "count": 3
+          },
+          {
+            "date": "2026-11-30",
+            "count": 12
+          },
+          {
+            "date": "2026-12-01",
+            "count": 5
+          },
+          {
+            "date": "2026-12-02",
+            "count": 1
           }
         ]
       }
@@ -1692,147 +1700,329 @@
   "openSource": [
     {
       "repo": "agent-orchestrator",
-      "fullName": "Untrivial-ai/agent-orchestrator",
-      "url": "https://github.com/Untrivial-ai/agent-orchestrator",
-      "stars": 12736,
+      "fullName": "OrchestratorInc/agent-orchestrator",
+      "url": "https://github.com/OrchestratorInc/agent-orchestrator",
+      "stars": 15362,
       "prs": [
+        {
+          "id": 6896,
+          "title": "fix(cursor,copilot): make AO's generated instruction file actually load",
+          "mergedAt": "2026-12-01T06:02:49.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/6896"
+        },
+        {
+          "id": 7613,
+          "title": "fix(opencode): report tool executions as tool-use events",
+          "mergedAt": "2026-11-30T08:58:04.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/7613"
+        },
+        {
+          "id": 8279,
+          "title": "fix: recognize Copilot CLI's JSONC config logins in auth readiness",
+          "mergedAt": "2026-11-30T05:16:30.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/8279"
+        },
+        {
+          "id": 9321,
+          "title": "test(opencode): exercise legacy model catalog migration through ACP",
+          "mergedAt": "2026-11-29T12:58:31.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/9321"
+        },
+        {
+          "id": 7138,
+          "title": "fix(opencode-v2): complete migrations without timing out model refresh",
+          "mergedAt": "2026-11-29T05:52:55.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/7138"
+        },
+        {
+          "id": 8452,
+          "title": "fix(shortcuts): keep Find in chat reachable from a focused terminal (#8420)",
+          "mergedAt": "2026-11-28T13:06:23.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/8452"
+        },
+        {
+          "id": 4946,
+          "title": "fix(cline): keep bypass-permissions in TUI mode with --auto-approve",
+          "mergedAt": "2026-11-27T06:52:50.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/4946"
+        },
+        {
+          "id": 7948,
+          "title": "fix(review): fail reviewer preflight when its read-only sandbox cannot start",
+          "mergedAt": "2026-11-17T09:13:29.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/7948"
+        },
+        {
+          "id": 7919,
+          "title": "fix(chat): reconnect after a question pending across a restart",
+          "mergedAt": "2026-11-09T13:58:13.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/7919"
+        },
+        {
+          "id": 7597,
+          "title": "fix(opencode): keep subagent sessions out of parent identity",
+          "mergedAt": "2026-11-09T05:37:39.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/7597"
+        },
+        {
+          "id": 7596,
+          "title": "fix(opencode): resolve permission blocks on reply in OpenCode 1",
+          "mergedAt": "2026-11-09T03:37:18.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/7596"
+        },
+        {
+          "id": 7531,
+          "title": "fix(cli): add --pre-remove to project set-config",
+          "mergedAt": "2026-11-02T11:36:07.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/7531"
+        },
+        {
+          "id": 6197,
+          "title": "fix(desktop): respawn the daemon after an unexpected exit (#6171)",
+          "mergedAt": "2026-10-31T13:20:55.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/6197"
+        },
+        {
+          "id": 6525,
+          "title": "fix(desktop): stop the browser runtime link hot-looping on a rejected handshake",
+          "mergedAt": "2026-10-26T04:51:29.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/6525"
+        },
+        {
+          "id": 7182,
+          "title": "fix(cli): route ao browser to the configured remote agent browser",
+          "mergedAt": "2026-10-25T14:46:39.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/7182"
+        },
+        {
+          "id": 6926,
+          "title": "fix(renderer): show how many projects still have a pending orchestrator replacement",
+          "mergedAt": "2026-10-23T16:33:41.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/6926"
+        },
+        {
+          "id": 6778,
+          "title": "feat(command-code): deliver standing instructions through a per-session home",
+          "mergedAt": "2026-10-23T15:25:16.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/6778"
+        },
+        {
+          "id": 6435,
+          "title": "fix(cline): stop PreToolUse pinning sessions to needs_input",
+          "mergedAt": "2026-10-20T12:43:32.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/6435"
+        },
+        {
+          "id": 6845,
+          "title": "fix(deepseek): deliver AO role prompts on terminal and chat paths",
+          "mergedAt": "2026-10-17T14:32:20.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/6845"
+        },
+        {
+          "id": 6843,
+          "title": "docs(command-code): record cmd acp mods gap and guard configure against --mod",
+          "mergedAt": "2026-10-16T20:15:55.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/6843"
+        },
+        {
+          "id": 5906,
+          "title": "feat: add worker effort plumbing for TUI spawns",
+          "mergedAt": "2026-10-15T18:23:32.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/5906"
+        },
+        {
+          "id": 6786,
+          "title": "docs: list Command Code and OpenHands in README supported agents",
+          "mergedAt": "2026-10-15T17:56:40.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/6786"
+        },
+        {
+          "id": 6601,
+          "title": "fix(kiro): map preToolUse to active and detect approvals via terminal",
+          "mergedAt": "2026-10-15T14:55:55.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/6601"
+        },
+        {
+          "id": 6529,
+          "title": "fix(qwen): apply tool allow/deny lists instead of dropping them",
+          "mergedAt": "2026-10-12T16:51:58.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/6529"
+        },
+        {
+          "id": 6144,
+          "title": "feat(chat): Command Code ACP Chat driver, and fix TUI model labels",
+          "mergedAt": "2026-10-12T07:56:40.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/6144"
+        },
+        {
+          "id": 5959,
+          "title": "feat(harness): add Command Code TUI support with hooks, restore and --effort",
+          "mergedAt": "2026-10-09T21:45:58.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/5959"
+        },
+        {
+          "id": 5782,
+          "title": "fix(reviewers): disable declared MCP servers so Cursor reviewer panes never stall on approval",
+          "mergedAt": "2026-10-05T18:36:54.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/5782"
+        },
         {
           "id": 6167,
           "title": "fix(desktop): restore terminal focus after switching session tabs",
           "mergedAt": "2026-10-03T11:53:45.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/6167"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/6167"
         },
         {
           "id": 4990,
           "title": "fix(cline): write .ps1 hooks on Windows so Cline discovers and runs them",
           "mergedAt": "2026-09-23T15:38:52.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/4990"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/4990"
         },
         {
           "id": 4510,
           "title": "fix(workspacewatch): degrade when directory watches fail",
           "mergedAt": "2026-09-23T15:32:30.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/4510"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/4510"
         },
         {
           "id": 5281,
           "title": "fix: forward reasoning effort to OpenCode ACP sessions",
           "mergedAt": "2026-09-15T06:36:39.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/5281"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/5281"
         },
         {
           "id": 5115,
           "title": "fix(updates): parse nightly build stamps as UTC, not local wall time",
           "mergedAt": "2026-09-09T18:38:02.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/5115"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/5115"
         },
         {
           "id": 4864,
           "title": "fix(workspacewatch): verify git toplevel belongs to the workspace (#4860)",
           "mergedAt": "2026-09-06T11:26:44.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/4864"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/4864"
         },
         {
           "id": 4939,
           "title": "fix(tmux): target bare session in respawn-pane and pane-pid probe",
           "mergedAt": "2026-09-05T06:55:46.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/4939"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/4939"
         },
         {
           "id": 4904,
           "title": "fix(session): don't report terminated session as merged while a PR is open",
           "mergedAt": "2026-09-04T18:39:29.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/4904"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/4904"
         },
         {
           "id": 4903,
           "title": "fix(cli): echo display name in ao spawn confirmation output",
           "mergedAt": "2026-09-04T16:22:58.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/4903"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/4903"
         },
         {
           "id": 4629,
           "title": " fix  : invoke Windows hook executable with PowerShell call operator",
           "mergedAt": "2026-08-30T19:20:13.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/4629"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/4629"
         },
         {
           "id": 4550,
           "title": "fix(installer): wire Windows code signing into the NSIS maker (#4502)",
           "mergedAt": "2026-08-30T18:13:28.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/4550"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/4550"
         },
         {
           "id": 4595,
           "title": "fix(preview): clear session preview URL when managed dev server crashes (#4500)",
           "mergedAt": "2026-08-30T17:52:53.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/4595"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/4595"
         },
         {
           "id": 4356,
           "title": "fix(cli): carry reviewers through project set-config (#4277)",
           "mergedAt": "2026-08-25T09:52:02.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/4356"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/4356"
         },
         {
           "id": 3998,
           "title": "fix: classify unclassified spawn internal failures",
           "mergedAt": "2026-08-23T14:43:27.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/3998"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/3998"
         },
         {
           "id": 4157,
           "title": "fix(claude-code): confirm native session id on --resume relaunch",
           "mergedAt": "2026-08-23T14:43:09.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/4157"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/4157"
         },
         {
           "id": 4240,
           "title": "feat(terminal): show copied toast after selection auto-copy",
           "mergedAt": "2026-08-23T10:29:41.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/4240"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/4240"
         },
         {
           "id": 3958,
           "title": "fix(frontend): navigate after settings orchestrator replacement",
           "mergedAt": "2026-08-14T15:59:48.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/3958"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/3958"
         },
         {
           "id": 3579,
           "title": "fix(browser): prevent wrong tab content after switching",
           "mergedAt": "2026-08-05T15:18:38.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/3579"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/3579"
         },
         {
           "id": 3302,
           "title": "test(config): use portable override paths",
           "mergedAt": "2026-07-31T15:43:32.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/3302"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/3302"
         },
         {
           "id": 3084,
           "title": "fix: isolate session kill state across worker switches",
           "mergedAt": "2026-07-26T17:34:54.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/3084"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/3084"
         },
         {
           "id": 2831,
           "title": "Fix/tmux isalive agent exited 2802",
           "mergedAt": "2026-07-25T13:51:13.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/2831"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/2831"
         },
         {
           "id": 2767,
           "title": "fix(review): preflight reviewer binary before creating review runs (#2092)",
           "mergedAt": "2026-07-24T06:15:56.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/2767"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/2767"
         },
         {
           "id": 2839,
           "title": "feat: surface assembled prompt byte metrics during spawn (#2822)",
           "mergedAt": "2026-07-23T18:49:04.000Z",
-          "url": "https://github.com/Untrivial-ai/agent-orchestrator/pull/2839"
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/2839"
+        }
+      ]
+    },
+    {
+      "repo": "register",
+      "fullName": "is-a-dev/register",
+      "url": "https://github.com/is-a-dev/register",
+      "stars": 11962,
+      "prs": [
+        {
+          "id": 30259,
+          "title": "Add yashmaheshwari domain files",
+          "mergedAt": "2025-12-09T02:20:57.000Z",
+          "url": "https://github.com/is-a-dev/register/pull/30259"
+        },
+        {
+          "id": 29847,
+          "title": "Create yashmaheshwari.json",
+          "mergedAt": "2025-12-01T19:52:01.000Z",
+          "url": "https://github.com/is-a-dev/register/pull/29847"
         }
       ]
     },
@@ -1840,7 +2030,7 @@
       "repo": "OpenBot",
       "fullName": "CopilotKit/OpenBot",
       "url": "https://github.com/CopilotKit/OpenBot",
-      "stars": 6028,
+      "stars": 14348,
       "prs": [
         {
           "id": 625,
@@ -1854,7 +2044,7 @@
       "repo": "react-image-editor",
       "fullName": "unlayer/react-image-editor",
       "url": "https://github.com/unlayer/react-image-editor",
-      "stars": 255,
+      "stars": 269,
       "prs": [
         {
           "id": 68,
@@ -1868,7 +2058,7 @@
       "repo": "NVSentinel",
       "fullName": "NVIDIA/NVSentinel",
       "url": "https://github.com/NVIDIA/NVSentinel",
-      "stars": 394,
+      "stars": 455,
       "prs": [
         {
           "id": 1726,
@@ -1882,7 +2072,7 @@
       "repo": "cognee",
       "fullName": "topoteretes/cognee",
       "url": "https://github.com/topoteretes/cognee",
-      "stars": 31353,
+      "stars": 33783,
       "prs": [
         {
           "id": 4290,
@@ -1896,7 +2086,7 @@
       "repo": "traceroot",
       "fullName": "traceroot-ai/traceroot",
       "url": "https://github.com/traceroot-ai/traceroot",
-      "stars": 794,
+      "stars": 1520,
       "prs": [
         {
           "id": 1152,
@@ -1910,7 +2100,7 @@
       "repo": "opensre",
       "fullName": "Tracer-Cloud/opensre",
       "url": "https://github.com/Tracer-Cloud/opensre",
-      "stars": 11372,
+      "stars": 17268,
       "prs": [
         {
           "id": 2761,
@@ -1921,62 +2111,62 @@
       ]
     }
   ],
-  "mergedPullRequestCount": 177,
+  "mergedPullRequestCount": 196,
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 192241128,
-      "percentage": 42.2,
+      "bytes": 203916803,
+      "percentage": 42.1,
       "color": "#3178C6"
     },
     {
       "name": "Python",
-      "bytes": 112372872,
-      "percentage": 24.7,
+      "bytes": 116167711,
+      "percentage": 24,
       "color": "#3572A5"
     },
     {
       "name": "JavaScript",
-      "bytes": 52948512,
-      "percentage": 11.6,
+      "bytes": 53173984,
+      "percentage": 11,
       "color": "#F1E05A"
     },
     {
       "name": "Go",
-      "bytes": 42768978,
-      "percentage": 9.4,
+      "bytes": 52580259,
+      "percentage": 10.8,
       "color": "hsl(152, 55%, 50%)"
     },
     {
       "name": "Java",
-      "bytes": 16811996,
-      "percentage": 3.7,
+      "bytes": 16772104,
+      "percentage": 3.5,
       "color": "hsl(26, 55%, 50%)"
     },
     {
       "name": "MDX",
-      "bytes": 13352144,
-      "percentage": 2.9,
+      "bytes": 13353825,
+      "percentage": 2.8,
       "color": "hsl(233, 55%, 50%)"
     },
     {
       "name": "Shell",
-      "bytes": 6737948,
-      "percentage": 1.5,
+      "bytes": 6874121,
+      "percentage": 1.4,
       "color": "hsl(144, 55%, 50%)"
     },
     {
       "name": "Rust",
-      "bytes": 5975993,
-      "percentage": 1.3,
+      "bytes": 6038145,
+      "percentage": 1.2,
       "color": "hsl(100, 55%, 50%)"
     },
     {
       "name": "Other",
-      "bytes": 12140728,
-      "percentage": 2.7,
+      "bytes": 15704865,
+      "percentage": 3.2,
       "color": "#8B949E"
     }
   ],
-  "generatedAt": "2026-10-04T19:49:31.859Z"
+  "generatedAt": "2026-12-01T20:00:33.063Z"
 }
