@@ -7,13 +7,17 @@ author: "Yash Maheshwari"
 
 A terminal can be visible without owning keyboard focus. In Agent Orchestrator’s desktop app, switching away from the terminal and returning with Ctrl+Tab or a click could leave the prompt visible but unable to receive keystrokes.
 
+## The first fix still failed
+
+I asked the original reporter to try the PR. Alexander Makarov tested commit `52f5781` on Linux Mint and [posted a recording showing the problem was still there](https://github.com/OrchestratorInc/agent-orchestrator/issues/6140#issuecomment-5967126397). He used mouse clicks so the sequence would be easy to see, although he normally switched with Ctrl+Tab. An intermediate revision still did not work for him.
+
 ## What changed
 
 The desktop renderer keeps terminal instances around when tabs switch. The patch ties focus restoration to reactivation of the retained terminal rather than relying only on a short visibility-driven retry. Before giving the terminal focus, it checks whether it is still visible, whether focus is still requested, and whether another control should keep it. Dialogs, menus, input fields, and unrelated buttons keep focus.
 
 ## How it was checked
 
-The [merged pull request](https://github.com/OrchestratorInc/agent-orchestrator/pull/6167) records the Electron Ctrl+Tab check and 255 passing tests across the terminal suites. It also describes regression cases for opting out of automatic focus and revoking a pending focus request.
+The [merged pull request](https://github.com/OrchestratorInc/agent-orchestrator/pull/6167) records the Electron Ctrl+Tab check and 255 passing tests across the terminal suites. It also describes regression cases for opting out of automatic focus and revoking a pending focus request. The Electron check and the original reporter’s Linux Mint recording are separate evidence. The issue does not contain a final Linux Mint retest from the reporter.
 
 - [Original issue #6140](https://github.com/OrchestratorInc/agent-orchestrator/issues/6140)
 - [Merged patch #6167](https://github.com/OrchestratorInc/agent-orchestrator/pull/6167)
