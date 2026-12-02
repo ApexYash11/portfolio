@@ -2,7 +2,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import BlurFade from "@/components/magicui/blur-fade";
 import { DATA } from "@/data/resume";
 import githubStats from "@/data/github-stats.json";
 import contributionNotes from "@/data/contribution-notes.json";
@@ -71,106 +70,98 @@ export default function OpenSourceSection() {
   ).sort((a, b) => (b.pr.mergedAt ?? "").localeCompare(a.pr.mergedAt ?? "")).slice(0, 3);
 
   return (
-    <div className="flex min-h-0 flex-col gap-y-6">
-      <div className="flex flex-col gap-y-2">
-        <BlurFade inView>
-          <h2 className="text-xl font-bold tracking-tight">Open Source</h2>
-        </BlurFade>
-        <BlurFade inView delay={0.05}>
-          <p className="text-sm text-muted-foreground">
-            My latest merged pull requests. The archive includes {totalMerged} contributions
-            across {repositories.length} open-source projects.
-          </p>
-        </BlurFade>
-      </div>
-      <div className="flex flex-col gap-3">
-        {latest.map(({ repository, pr }, index) => {
-          const url = pr.url ?? `${repository.url}/pull/${pr.id}`;
-          return (
-          <BlurFade key={url} inView delay={index * 0.06}>
-            <div className="group rounded-xl border border-border/70 bg-card/40 p-4 md:p-5 transition-colors hover:border-primary/40 hover:bg-card/60">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+    <div className="section-rail">
+      <h2>Open source</h2>
+      <div className="min-w-0 space-y-5">
+        <p className="text-muted-foreground">
+          My latest merged pull requests. The archive includes {totalMerged} contributions
+          across {repositories.length} open-source projects.
+        </p>
+        <div>
+          {latest.map(({ repository, pr }) => {
+            const url = pr.url ?? `${repository.url}/pull/${pr.id}`;
+            return (
+              <article key={url} data-reveal className="border-t border-border py-4">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <a
+                    href={repository.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold leading-tight hover:text-primary transition-colors break-words"
+                  >
+                    {repository.fullName}
+                  </a>
+                  <span className="inline-flex items-center gap-1 rounded-md border border-primary/30 bg-primary/10 px-1.5 py-0.5 text-[11px] font-medium text-primary tabular-nums">
+                    <GitMerge className="size-3" aria-hidden />
+                    Merged
+                  </span>
+                  <span className="text-xs text-muted-foreground tabular-nums">
+                    #{pr.id} {pr.mergedAt && <>· <time dateTime={pr.mergedAt}>{formatMergedAt(pr.mergedAt)}</time></>}
+                  </span>
+                </div>
                 <a
-                  href={repository.url}
+                  href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold leading-tight hover:text-primary transition-colors break-words"
+                  className="mt-2 block text-sm font-medium text-foreground/90 transition-colors hover:text-primary break-words"
                 >
-                  {repository.fullName}
+                  {pr.title}
                 </a>
-                <span className="inline-flex items-center gap-1 rounded-md border border-primary/30 bg-primary/10 px-1.5 py-0.5 text-[11px] font-medium text-primary tabular-nums">
-                  <GitMerge className="size-3" aria-hidden />
-                  Merged
-                </span>
-                <span className="text-xs text-muted-foreground tabular-nums">
-                  #{pr.id} {pr.mergedAt && <>· <time dateTime={pr.mergedAt}>{formatMergedAt(pr.mergedAt)}</time></>}
-                </span>
-              </div>
-              <a
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 block text-sm font-medium text-foreground/90 transition-colors hover:text-primary break-words"
-              >
-                {pr.title}
-              </a>
-              {notes[url] && <p className="mt-1.5 max-w-prose text-base leading-relaxed text-muted-foreground break-words">
-                {notes[url]}
-              </p>}
-            </div>
-          </BlurFade>
-          );
-        })}
-      </div>
+                {notes[url] && <p className="mt-1.5 max-w-prose text-base leading-relaxed text-muted-foreground break-words">
+                  {notes[url]}
+                </p>}
+              </article>
+            );
+          })}
+        </div>
 
-      <BlurFade inView delay={0.1}>
-        <button
-          type="button"
-          onClick={() => setShowAll((value) => !value)}
-          aria-expanded={showAll}
-          aria-controls="open-source-full-list"
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border/60 bg-card/40 px-4 text-sm font-medium text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
-        >
-          {showAll ? "Show less" : "Show all contributions"}
-        </button>
-      </BlurFade>
+        <div>
+          <button
+            type="button"
+            onClick={() => setShowAll((value) => !value)}
+            aria-expanded={showAll}
+            aria-controls="open-source-full-list"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border/60 bg-card/40 px-4 text-sm font-medium text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+          >
+            {showAll ? "Show less" : "Show all contributions"}
+          </button>
+        </div>
 
-      {showAll && (
-      <div id="open-source-full-list" className="flex flex-col gap-4">
-        {repositories.map((repo, index) => {
-          const logo =
-            manualLogos[repo.fullName] ??
-            `https://github.com/${repo.fullName.split("/")[0]}.png?size=80`;
-          return (
-            <BlurFade key={repo.fullName} inView delay={index * 0.06}>
-              <div className="group rounded-xl border border-border/70 bg-card/40 p-4 md:p-5 transition-colors hover:border-primary/40 hover:bg-card/60">
-                <div className="flex items-center gap-x-3">
-                  <img
-                    src={logo}
-                    alt={repo.repo}
-                    loading="lazy"
-                    className="size-9 p-1 border rounded-lg ring-1 ring-border object-contain bg-background/60"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <a
-                      href={repo.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold leading-tight hover:text-primary transition-colors break-words block w-fit max-w-full"
-                    >
-                      {repo.fullName}
-                    </a>
-                    <p className="text-xs text-muted-foreground">Open Source</p>
-                  </div>
-                  <div className="hidden sm:flex items-center gap-3 text-xs text-muted-foreground flex-none">
-                    {repo.stars > 0 && (
-                      <span className="flex items-center gap-1 tabular-nums">
-                        <Star className="size-3.5" aria-hidden />
-                        {repo.stars >= 1000
-                          ? `${(repo.stars / 1000).toFixed(1)}k`
-                          : repo.stars}
-                      </span>
-                    )}
+        {showAll && (
+        <div id="open-source-full-list" className="flex flex-col gap-4">
+          {repositories.map((repo) => {
+            const logo =
+              manualLogos[repo.fullName] ??
+              `https://github.com/${repo.fullName.split("/")[0]}.png?size=80`;
+            return (
+              <div key={repo.fullName} className="border-t border-border py-4">
+                  <div className="flex items-center gap-x-3">
+                    <img
+                      src={logo}
+                      alt={repo.repo}
+                      loading="lazy"
+                      className="size-9 p-1 border rounded-lg ring-1 ring-border object-contain bg-background/60"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <a
+                        href={repo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold leading-tight hover:text-primary transition-colors break-words block w-fit max-w-full"
+                      >
+                        {repo.fullName}
+                      </a>
+                      <p className="text-xs text-muted-foreground">Open Source</p>
+                    </div>
+                    <div className="hidden sm:flex items-center gap-3 text-xs text-muted-foreground flex-none">
+                      {repo.stars > 0 && (
+                        <span className="flex items-center gap-1 tabular-nums">
+                          <Star className="size-3.5" aria-hidden />
+                          {repo.stars >= 1000
+                            ? `${(repo.stars / 1000).toFixed(1)}k`
+                            : repo.stars}
+                        </span>
+                      )}
                     <span className="flex items-center gap-1.5 tabular-nums">
                       <GitMerge className="size-3.5 text-primary" aria-hidden />
                       {repo.prs.length} merged
@@ -202,12 +193,12 @@ export default function OpenSourceSection() {
                     );
                   })}
                 </ul>
-              </div>
-            </BlurFade>
+            </div>
           );
         })}
       </div>
       )}
+      </div>
     </div>
   );
 }

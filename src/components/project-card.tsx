@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import Markdown from "react-markdown";
-import { useReducedMotion } from "motion/react";
+import { ArrowRight } from "lucide-react";
 
 function ProjectVideo({
   src,
@@ -18,7 +18,6 @@ function ProjectVideo({
   alt: string;
   aspectRatio: string;
 }) {
-  const reducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
@@ -35,8 +34,6 @@ function ProjectVideo({
         if (entry.isIntersecting) {
           setShouldLoad(true);
           observer.disconnect();
-        } else {
-          videoRef.current?.pause();
         }
       },
       { rootMargin: "300px" },
@@ -46,13 +43,15 @@ function ProjectVideo({
   }, []);
 
   useEffect(() => {
-    if (!shouldLoad || reducedMotion || typeof IntersectionObserver === "undefined") return;
+    const video = videoRef.current;
+    if (!video || !shouldLoad || typeof IntersectionObserver === "undefined") return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onPreferenceChange = () => { if (preference.matches) video.pause(); };
+    preference.addEventListener("change", onPreferenceChange);
     const observer = new IntersectionObserver(
       ([entry]) => {
-        const video = videoRef.current;
-        if (!video) return;
         if (entry.isIntersecting) {
-          video.play().catch(() => {});
+          if (!preference.matches) video.play().catch(() => {});
         } else {
           video.pause();
         }
@@ -60,8 +59,11 @@ function ProjectVideo({
       { threshold: 0.1 },
     );
     if (containerRef.current) observer.observe(containerRef.current);
-    return () => observer.disconnect();
-  }, [shouldLoad, reducedMotion]);
+    return () => {
+      preference.removeEventListener("change", onPreferenceChange);
+      observer.disconnect();
+    };
+  }, [shouldLoad]);
 
   return (
     <div
@@ -73,14 +75,13 @@ function ProjectVideo({
         ref={videoRef}
         src={shouldLoad ? src : undefined}
         poster={poster}
-        autoPlay={!reducedMotion}
         controls
         loop
         muted
         playsInline
         preload="none"
         aria-label={alt}
-        className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] group-focus-within:scale-[1.03]"
+        className="absolute inset-0 h-full w-full object-contain"
       />
     </div>
   );
@@ -116,7 +117,8 @@ function ProjectImage({ src, alt, aspectRatio = "16 / 9" }: { src: string; alt: 
       <img
         src={src}
         alt={alt}
-        className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] group-focus-within:scale-[1.03]"
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-contain"
         onError={() => setImageError(true)}
       />
     </div>
@@ -124,6 +126,7 @@ function ProjectImage({ src, alt, aspectRatio = "16 / 9" }: { src: string; alt: 
 }
 
 interface Props {
+  featured?: boolean;
   title: string;
   href?: string;
   description: string;
@@ -141,6 +144,7 @@ interface Props {
 }
 
 export function ProjectCard({
+  featured,
   title,
   href,
   description,
@@ -153,21 +157,28 @@ export function ProjectCard({
   className,
 }: Props) {
   const aspectRatio = mediaAspectRatio || "16 / 9";
+  const caseStudy = links?.find(link => link.type === "Case Study");
+  const destination = caseStudy?.href ?? href;
 
   return (
-    <article className={cn("project-entry", className)}>
+    <article data-reveal className={cn("project-entry", featured && "project-feature", !video && "project-still", className)}>
       <div className="project-media">
         {video ? (
           <ProjectVideo src={video} poster={image} alt={title} aspectRatio={aspectRatio} />
         ) : (
-          <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${title}`}>
-            <ProjectImage src={image || ""} alt={title} aspectRatio={aspectRatio} />
-          </a>
+          <ProjectImage src={image || ""} alt={title} aspectRatio={aspectRatio} />
         )}
       </div>
       <div className="project-story">
-        {dates && <p className="paper-label">{dates}</p>}
-        <h3><a href={href} target="_blank" rel="noopener noreferrer">{title}</a></h3>
+        <header className="project-heading">
+          {dates && <p className="paper-label">{dates}</p>}
+          <h3>{destination ? (
+            <Link href={destination} aria-label={`${title} ${caseStudy ? "case study" : "repository"}`}
+              target={caseStudy ? undefined : "_blank"} rel={caseStudy ? undefined : "noopener noreferrer"}>
+              {title}<ArrowRight aria-hidden />
+            </Link>
+          ) : title}</h3>
+        </header>
         <div className="project-copy"><Markdown>{description}</Markdown></div>
         <ul className="project-tags" aria-label="Technologies">
           {tags.map(tag => <li key={tag}>{tag}</li>)}
@@ -177,7 +188,7 @@ export function ProjectCard({
             const external = /^https?:/.test(link.href);
             return (
               <Link key={link.href} href={link.href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
-                {link.icon}{link.type}
+                {link.icon}{link.type === "Case Study" ? "Read case study" : link.type}
               </Link>
             );
           })}

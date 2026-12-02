@@ -282,7 +282,8 @@ export const DATA = {
   }>,
   projects: [
     {
-      title: "GATEWISE",
+      title: "Gatewise",
+      featured: true,
       href: "https://github.com/ApexYash11/Gatewise",
       dates: "2026",
       active: false,
@@ -306,7 +307,7 @@ export const DATA = {
       mediaAspectRatio: "16 / 9",
     },
     {
-      title: "JASPER FINANCE",
+      title: "Jasper Finance",
       href: "https://github.com/ApexYash11/jasper",
       dates: "",
       active: false,
@@ -335,7 +336,7 @@ export const DATA = {
       mediaAspectRatio: "16 / 9",
     },
     {
-      title: "STOCKIQ",
+      title: "StockIQ",
       href: "https://github.com/ApexYash11/StockIQ",
       dates: "",
       active: false,
@@ -359,7 +360,7 @@ export const DATA = {
       mediaAspectRatio: "16 / 9",
     },
     {
-      title: "CLAIMWISE",
+      title: "ClaimWise",
       href: "https://github.com/ApexYash11/Claimwise",
       dates: "",
       active: false,
@@ -383,7 +384,7 @@ export const DATA = {
       mediaAspectRatio: "16 / 9",
     },
     {
-      title: "WEALTHIFY",
+      title: "Wealthify",
       href: "https://github.com/ApexYash11/Wealthifyy",
       dates: "",
       active: false,
@@ -407,7 +408,7 @@ export const DATA = {
       mediaAspectRatio: "16 / 9",
     },
     {
-      title: "REVIEWMIND",
+      title: "ReviewMind",
       href: "https://github.com/ApexYash11/ReviewMind",
       dates: "2026",
       active: false,
@@ -426,7 +427,7 @@ export const DATA = {
       mediaAspectRatio: "16 / 9",
     },
     {
-      title: "TRUSTLEDGER",
+      title: "TrustLedger",
       href: "https://github.com/ApexYash11/TrustLedger",
       dates: "2026",
       active: false,
@@ -445,7 +446,7 @@ export const DATA = {
       mediaAspectRatio: "16 / 9",
     },
     {
-      title: "ARGUS",
+      title: "Argus",
       href: "https://github.com/ApexYash11/Argus",
       dates: "2026",
       active: false,
@@ -464,7 +465,7 @@ export const DATA = {
       mediaAspectRatio: "16 / 9",
     },
     {
-      title: "TRADEGUARDAI",
+      title: "TradeGuardAI",
       href: "https://github.com/ApexYash11/TradeguardAI",
       dates: "",
       active: false,

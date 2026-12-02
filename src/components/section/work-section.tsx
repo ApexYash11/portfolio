@@ -60,6 +60,7 @@ export default function WorkSection() {
 
         return (
         <AccordionItem
+          data-reveal
           key={`${work.company}-${work.title}`}
           value={itemValue}
           className="border-b border-border py-5"
@@ -119,15 +120,6 @@ export default function WorkSection() {
             </div>
           </AccordionTrigger>
           <AccordionContent className="pt-4 pb-0 sm:pl-13 text-base leading-relaxed text-muted-foreground max-w-[85ch]">
-            <motion.div
-              initial={
-                reduced
-                  ? false
-                  : { opacity: 0, y: 8, filter: "blur(6px)" }
-              }
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={reduced ? { duration: 0.01 } : motionTokens.transitions.gentle}
-            >
               {work.href && work.href !== "#" && (
                 <a href={work.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium hover:underline mb-2">
                   <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 7h10v10"/><path d="M7 17 21 3"/></svg>
@@ -150,7 +142,6 @@ export default function WorkSection() {
                   )
                 )}
               </ul>
-            </motion.div>
           </AccordionContent>
         </AccordionItem>
         );

@@ -14,7 +14,7 @@ export default function ContactSection() {
           Send me a note. Email is the quickest way to reach me.
         </p>
       </div>
-      <div className="contact-links">
+      <div className="contact-links" data-reveal>
         <a href={`mailto:${email}`}>
           <span><span className="paper-label">Email</span><span className="contact-address">{email}</span></span>
           <ArrowUpRight aria-hidden="true" />

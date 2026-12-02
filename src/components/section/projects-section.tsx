@@ -5,16 +5,13 @@ export default function ProjectsSection() {
   return (
     <section id="projects" aria-labelledby="projects-heading">
       <header className="project-introduction">
-        <h2 id="projects-heading">My Projects</h2>
-        <div>
-          <h3>Check out my latest work</h3>
-          <p>From autonomous AI agents to RAG pipelines and forecasting systems, here&apos;s what I&apos;ve been building.</p>
-        </div>
+        <h2 id="projects-heading" data-reveal>Projects</h2>
       </header>
-      <div className="projects-grid">
+      <div className="project-list">
         {DATA.projects.map(project => (
           <ProjectCard
             key={project.title}
+            featured={"featured" in project && project.featured}
             title={project.title}
             href={project.href}
             description={project.description}

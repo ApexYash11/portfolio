@@ -12,7 +12,7 @@ export default function Navbar() {
         </Link>
         <div className="nav-links">
           <Link href="/#projects">Projects</Link>
-          <Link href="/#work" className="hidden sm:block">Experience</Link>
+          <Link href="/#work"><span className="sm:hidden">Work</span><span className="hidden sm:inline">Experience</span></Link>
           <Link href="/blog">Writing</Link>
           <a className="text-primary" href={`mailto:${DATA.contact.email}`}>Email ↗</a>
           <ModeToggle />
