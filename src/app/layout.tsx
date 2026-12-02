@@ -12,7 +12,7 @@ const SITE_URL = "https://yashmaheshwari.is-a.dev";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Yash Maheshwari | AI/ML Engineer — Agentic AI, RAG & Backend",
+    default: DATA.name,
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Yash Maheshwari | AI/ML Engineer — Agentic AI, RAG & Backend",
+    title: DATA.name,
     description: DATA.description,
     url: SITE_URL,
     siteName: `${DATA.name}`,
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Yash Maheshwari — AI/ML Engineer portfolio",
+        alt: "Yash Maheshwari — Let it happen.",
       },
     ],
   },
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: "Yash Maheshwari | AI/ML Engineer — Agentic AI, RAG & Backend",
+    title: DATA.name,
     card: "summary_large_image",
     images: ["/og-image.jpg"],
   },

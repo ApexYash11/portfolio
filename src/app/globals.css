@@ -334,8 +334,6 @@
 .portfolio > section { padding-block: clamp(2.25rem, 4.3vw, 4rem); border-bottom: 1px solid var(--border); }
 .paper-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 28%); align-items: center; gap: 5%; }
 .hero-intro { display: grid; justify-items: start; gap: 1rem; }
-.availability { display: inline-flex; align-items: center; gap: .65rem; }
-.availability::before { content: ""; width: .52rem; height: .52rem; border-radius: 50%; background: var(--primary); }
 .hero-intro h1, .portfolio h2, .project-story h3, #case-study h1, #blog h1, #case-study h2, .footer-name {
   font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.035em;
 }
@@ -344,7 +342,6 @@
 .hero-description { max-width: 47ch; margin-top: .4rem; font-size: clamp(1.2rem, 1.8vw, 1.65rem); line-height: 1.4; }
 .hero-link { gap: .4rem; font-size: .95rem; font-weight: 550; }
 .hero-portrait img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-bottom: .5rem solid var(--primary); }
-.hero-portrait figcaption { display: flex; justify-content: space-between; gap: .5rem; padding-top: .65rem; }
 .portrait-socials { gap: 1rem; }
 .portrait-socials a { display: grid; align-items: center; }
 .portfolio h2, #case-study h1, #blog h1 { font-size: clamp(2.7rem, 4.6vw, 4.25rem); line-height: 1.05; }
