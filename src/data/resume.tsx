@@ -288,7 +288,7 @@ export const DATA = {
       dates: "2026",
       active: false,
       description:
-        "Gatewise reviews a pull request by asking six versioned questions about its risk, category and review needs. A typed Jev model evaluates the diff, and the dashboard preserves each decision alongside the action it would trigger. Planning and execution are separate, so a maintainer can inspect the reasoning before applying an action.",
+        "A server could crash on startup when its GPU reported it was ready but couldn’t run a calculation. Gatewise reviewed the proposed fix, rated it moderate risk and recommended extra CI tests and a maintainer review. The dashboard saves all six review decisions so a maintainer can inspect the plan before acting.",
       technologies: ["Python", "FastAPI", "LLMs", "Agentic AI", "Security", "Observability"],
       video: "/gatewise.mp4",
       links: [
@@ -337,6 +337,7 @@ export const DATA = {
     },
     {
       title: "StockIQ",
+      selected: true,
       href: "https://github.com/ApexYash11/StockIQ",
       dates: "",
       active: false,
@@ -361,6 +362,7 @@ export const DATA = {
     },
     {
       title: "ClaimWise",
+      selected: true,
       href: "https://github.com/ApexYash11/Claimwise",
       dates: "",
       active: false,

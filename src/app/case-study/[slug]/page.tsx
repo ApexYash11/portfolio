@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import type { Metadata } from "next";
 import { ChevronLeft } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -39,14 +38,13 @@ export default async function CaseStudyPage({
   return (
     <section id="case-study">
       <div className="mx-auto w-full max-w-4xl">
-        <Link
-          href="/"
-          className="text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-2 py-1 inline-flex items-center gap-1 mb-8 group"
-          aria-label="Back to Home"
+        <a
+          href={`/#project-${slug}`}
+          className="hero-link mb-6 w-fit text-primary"
         >
-          <ChevronLeft className="size-3 group-hover:-translate-x-px transition-transform" />
-          Back to Home
-        </Link>
+          <ChevronLeft className="size-4" aria-hidden />
+          Back to projects
+        </a>
 
         <div className="flex flex-col gap-4 mb-8">
           <h1 className="font-semibold text-3xl md:text-4xl tracking-tighter leading-tight">
@@ -58,6 +56,18 @@ export default async function CaseStudyPage({
         </div>
 
         <div className="h-px bg-border mb-10" style={{ maskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)", WebkitMaskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)" }} />
+
+        {study.example && (
+          <section className="mb-10 space-y-3 border-l-2 border-primary pl-5">
+            <h2>{study.example.title}</h2>
+            <p className="leading-relaxed">{study.example.change}</p>
+            <p className="leading-relaxed">{study.example.decision}</p>
+            <div className="flex flex-wrap gap-x-5 text-primary underline underline-offset-4">
+              <a className="hero-link" href={study.example.pullRequest}>Read the diff</a>
+              <a className="hero-link" href={study.example.record}>See the recorded review</a>
+            </div>
+          </section>
+        )}
 
         {/* Problem */}
         <div className="mb-10">

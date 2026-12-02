@@ -357,6 +357,13 @@
 .bio-prose, .project-copy { max-width: 70ch; font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.7; }
 .bio-prose p + p, .project-copy p + p { margin-top: 1em; }
 .project-introduction { margin-bottom: 1.5rem; }
+.project-archive { margin-top: 1.75rem; border-top: 1px solid var(--border); }
+.project-archive summary {
+  width: fit-content; padding-block: .85rem; color: var(--primary); cursor: pointer; font-weight: 600;
+}
+.project-archive summary:hover { text-decoration: underline; text-underline-offset: .25em; }
+.project-archive .archive-hide, .project-archive[open] .archive-show { display: none; }
+.project-archive[open] .archive-hide { display: inline; }
 .project-entry {
   display: grid;
   grid-template-columns: minmax(12rem, .8fr) minmax(0, 2fr);

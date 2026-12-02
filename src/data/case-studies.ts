@@ -7,6 +7,13 @@ export interface Challenge {
 export interface CaseStudy {
   title: string;
   summary: string;
+  example?: {
+    title: string;
+    change: string;
+    decision: string;
+    pullRequest: string;
+    record: string;
+  };
   problem: string;
   techStack: string[];
   features: string[];
@@ -18,7 +25,14 @@ const caseStudies: Record<string, CaseStudy> = {
   gatewise: {
     title: "Gatewise",
     summary:
-      "Decision infrastructure for autonomous software engineering — a typed System-1 decision model (Jev) gates every agent action, so every decision is a real, auditable model output instead of a heuristic guess.",
+      "Gatewise reads a pull request and recommends what to check before merging. A maintainer can see the diff, the review decisions and the proposed next steps.",
+    example: {
+      title: "A GPU that looked ready",
+      change: "In kev, a GPU could report that it was available and then fail on its first calculation. Pull request #174 changed startup to try a small matrix multiplication before choosing the GPU. It also let users choose a device themselves.",
+      decision: "In run #27, Gatewise classified the change as a bug fix and rated the risk L2 (moderate). It proposed running extended CI and requesting maintainer review. The dashboard recorded both actions for inspection.",
+      pullRequest: "https://github.com/jaredpalmer/kev/pull/174/files",
+      record: "https://github.com/ApexYash11/Gatewise/blob/8b7987c9ca4be78c6f41d04b735f89e25225fc02/docs/images/04-review-result.png",
+    },
     problem:
       "Coding agents act on untrusted text. Pull request titles, descriptions, and diffs are attacker-controlled, and most automation answers them with keyword rules or a free-form LLM verdict. Both fail the same way: a heuristic fallback is indistinguishable from a real judgement at the call site, so a visible failure quietly becomes an unauditable wrong answer. There was no layer where a decision could fail loudly instead of defaulting to `safe = true`.",
     techStack: [

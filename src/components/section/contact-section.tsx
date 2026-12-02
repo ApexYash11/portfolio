@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
 
 export default function ContactSection() {
@@ -13,6 +14,10 @@ export default function ContactSection() {
           Have a question about something I’ve built, or an AI or backend role in mind?
           Send me a note. Email is the quickest way to reach me.
         </p>
+        <Button data-cal-link="yash-maheshwari-qklkhu/30min"
+          data-cal-config={JSON.stringify({ layout: "month_view" })} className="mt-4 h-11 rounded-sm px-5">
+          Schedule a call <ArrowUpRight aria-hidden />
+        </Button>
       </div>
       <div className="contact-links" data-reveal>
         <a href={`mailto:${email}`}>

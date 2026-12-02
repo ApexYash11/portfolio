@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
 import PortfolioMotion from "@/components/motion/portfolio-motion";
-import { Button } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
 import Link from "next/link";
 import Markdown from "react-markdown";
@@ -28,18 +27,18 @@ export default async function Page() {
       <PortfolioMotion />
       <section id="hero" className="paper-hero" aria-labelledby="hero-name">
         <div className="hero-intro" data-reveal>
-          <span className="paper-label availability">Open to work</span>
+          <span className="paper-label availability">Open to AI and backend internships</span>
           <h1 id="hero-name">{firstName} <em>{lastName.join(" ")}</em></h1>
-          <p className="hero-description">{DATA.description}</p>
-          <p className="text-muted-foreground">Open to AI/backend internships.</p>
+          <p className="hero-description">
+            I build tools for people working with AI. In Agent Orchestrator, switching agents
+            could carry a stop confirmation into the next session. I fixed that.
+          </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Button
-              data-cal-link="yash-maheshwari-qklkhu/30min"
-              data-cal-config={JSON.stringify({ layout: "month_view" })}
-              className="h-11 rounded-sm px-5"
-            >
-              Schedule a Call <ArrowUpRight aria-hidden />
-            </Button>
+            <a className="hero-link text-primary underline underline-offset-4"
+              href="https://github.com/OrchestratorInc/agent-orchestrator/pull/3084"
+              target="_blank" rel="noopener noreferrer">
+              See the merged fix <ArrowUpRight size={16} aria-hidden />
+            </a>
             <a className="hero-link" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
               Download Resume <Download size={15} aria-hidden />
             </a>

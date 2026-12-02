@@ -18,62 +18,48 @@ function ProjectVideo({
   alt: string;
   aspectRatio: string;
 }) {
-  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      const id = window.setTimeout(() => setShouldLoad(true), 0);
-      return () => window.clearTimeout(id);
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldLoad(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "300px" },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !shouldLoad || typeof IntersectionObserver === "undefined") return;
+    if (!video || typeof IntersectionObserver === "undefined") return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let resumeOnEntry = true;
     const onPreferenceChange = () => { if (preference.matches) video.pause(); };
     preference.addEventListener("change", onPreferenceChange);
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          if (!preference.matches) video.play().catch(() => {});
-        } else {
-          video.pause();
+      (entries) => {
+        for (const entry of entries) {
+          const nextVisible = entry.isIntersecting && entry.intersectionRatio >= 0.1;
+          if (visible === nextVisible) continue;
+          visible = nextVisible;
+          if (visible) {
+            if (resumeOnEntry && !preference.matches) video.play().catch(() => {});
+          } else {
+            // Resume only a clip that was playing when it left the viewport.
+            resumeOnEntry = !video.paused;
+            video.pause();
+          }
         }
       },
       { threshold: 0.1 },
     );
-    if (containerRef.current) observer.observe(containerRef.current);
+    observer.observe(video);
     return () => {
       preference.removeEventListener("change", onPreferenceChange);
       observer.disconnect();
     };
-  }, [shouldLoad]);
+  }, []);
 
   return (
     <div
-      ref={containerRef}
       className="relative w-full overflow-hidden"
       style={{ aspectRatio }}
     >
       <video
         ref={videoRef}
-        src={shouldLoad ? src : undefined}
+        src={src}
         poster={poster}
         controls
         loop
@@ -161,7 +147,8 @@ export function ProjectCard({
   const destination = caseStudy?.href ?? href;
 
   return (
-    <article data-reveal className={cn("project-entry", featured && "project-feature", !video && "project-still", className)}>
+    <article id={caseStudy ? `project-${caseStudy.href.split("/").pop()}` : undefined}
+      data-reveal className={cn("project-entry", featured && "project-feature", !video && "project-still", className)}>
       <div className="project-media">
         {video ? (
           <ProjectVideo src={video} poster={image} alt={title} aspectRatio={aspectRatio} />
