@@ -19,8 +19,8 @@ export const DATA = {
   description:
     "AI/ML Engineer building agentic AI systems, backend infrastructure, and production-ready RAG workflows.",
   summary: [
-    "Hi, I’m Yash, an AI engineer from Surat. I’m currently in Bangalore, building tools at WSP that help engineers automate everyday tasks. I got into tech for the fun of figuring things out, and these days that usually means teaching an agent when to call a tool and when to ask a person for help.",
-    "I like finding out where these systems get things wrong. In Gatewise, I compared a model’s pull request reviews with labeled examples to see which risks it missed and how much each review cost. When I’m done coding, you’ll probably find me on X catching up on model drama. For research, obviously.",
+    "Hey, I’m Yash. I’m from Surat, and I’m in Bangalore for work these days. I got into tech for the fun of it. I still like trying things just to see what happens.",
+    "After work, I’ll open X for five minutes and somehow end up reading an entire thread about the latest drama. If you’ve got a good one, send it my way.",
   ].join("\n\n"),
   avatarUrl: "/profile-desk.jpg",
   openSource: [
