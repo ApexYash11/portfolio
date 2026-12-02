@@ -19,10 +19,8 @@ export const DATA = {
   description:
     "AI/ML Engineer building agentic AI systems, backend infrastructure, and production-ready RAG workflows.",
   summary: [
-    "I’m Yash, an AI and backend engineer from Surat. I’m finishing my computer science degree at Manipal University Jaipur, where I specialize in data science. At WSP in Bengaluru, I work with engineers to automate recurring tasks. I build the APIs and data pipelines that let a language model use tools across several steps.",
-    "I got into programming for the fun of figuring out how things work. These days, the bugs I enjoy tracing are often in the handoff between a model and the software around it. In Orchestrator Inc’s open-source coding agent manager, for example, a terminal pane could stay open after its agent had exited. I fixed the check that determines whether the agent is still running.",
-    "At Orydle, I built backend services that indexed each branch of a GitHub repository separately. That let a coding assistant search the version of the code its user was actually editing. At devx AI labs, I used sales and inventory data to forecast low, median, and high demand so planners could compare reorder quantities before committing to a purchase.",
-    "That interest in evidence carries into my own projects. ClaimWise retrieves passages from insurance policies so people can check the wording behind an answer. In Jasper Finance, I used LangGraph to let a research run pause for human input and keep a record of the tools it called. In Gatewise, I tested how well a model could review pull requests by comparing its decisions with labeled examples. I tracked which risks it missed, how long each review took, and what it cost to run.",
+    "Hi, I’m Yash, an AI engineer from Surat. I’m currently in Bangalore, building tools at WSP that help engineers automate everyday tasks. I got into tech for the fun of figuring things out, and these days that usually means teaching an agent when to call a tool and when to ask a person for help.",
+    "I like finding out where these systems get things wrong. In Gatewise, I compared a model’s pull request reviews with labeled examples to see which risks it missed and how much each review cost. When I’m done coding, you’ll probably find me on X catching up on model drama. For research, obviously.",
   ].join("\n\n"),
   avatarUrl: "/profile-desk.jpg",
   openSource: [
