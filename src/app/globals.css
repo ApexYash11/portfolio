@@ -334,7 +334,7 @@
 .portfolio > section { padding-block: clamp(2.25rem, 4.3vw, 4rem); border-bottom: 1px solid var(--border); }
 .paper-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 28%); align-items: center; gap: 5%; }
 .hero-intro { display: grid; justify-items: start; gap: 1rem; }
-.availability { display: inline-flex; align-items: center; gap: .65rem; }
+.availability { display: inline-flex; align-items: center; gap: .65rem; font-size: .9rem; color: var(--muted-foreground); }
 .availability::before { content: ""; width: .52rem; height: .52rem; border-radius: 50%; background: var(--primary); }
 .hero-intro h1, .portfolio h2, .project-story h3, #case-study h1, #blog h1, #case-study h2, .footer-name {
   font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.035em;
@@ -354,7 +354,9 @@
   align-items: start;
   gap: 2rem;
 }
-.bio-prose, .project-copy { max-width: 70ch; font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.7; }
+.portfolio { --reading-width: 53ch; }
+.bio-prose, .project-copy { max-width: var(--reading-width); font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.7; }
+#open-source p { max-width: var(--reading-width); }
 .bio-prose p + p, .project-copy p + p { margin-top: 1em; }
 .project-introduction { margin-bottom: 1.5rem; }
 .project-archive { margin-top: 1.75rem; border-top: 1px solid var(--border); }
@@ -424,7 +426,45 @@
 .project-tags li + li::before { content: "/"; padding-right: .65rem; color: var(--muted-foreground); }
 .project-actions a { display: inline-flex; align-items: center; gap: .4rem; color: var(--primary); font-weight: 600; }
 .project-actions svg { width: 1rem; height: 1rem; }
-.writing-entry { display: block; border-bottom: 1px solid var(--border); padding-block: 1.25rem; }
+.skip-link {
+  position: fixed; top: .5rem; left: 1rem; z-index: 60; transform: translateY(-170%);
+  padding: .65rem 1rem; background: var(--background); color: var(--primary);
+}
+.skip-link:focus { transform: none; }
+.work-role { border-bottom: 1px solid var(--border); }
+.work-role:first-child, .writing-list { border-top: 1px solid var(--foreground); }
+.work-role summary {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center;
+  gap: .25rem .85rem; padding: 1rem 0; list-style: none; cursor: pointer;
+}
+.work-role summary::-webkit-details-marker { display: none; }
+.work-role-name { display: grid; gap: .1rem; }
+.work-role-name strong { font-size: 1.05rem; line-height: 1.3; }
+.work-role-name > span, .work-dates { font-size: .875rem; color: var(--muted-foreground); }
+.work-dates { font-variant-numeric: tabular-nums; }
+.work-chevron, .writing-entry svg { color: var(--primary); }
+.work-role[open] .work-chevron { transform: rotate(180deg); }
+.work-role summary:is(:hover, :focus-visible) strong, .writing-entry:is(:hover, :focus-visible) h3 {
+  color: var(--primary); text-decoration: underline; text-underline-offset: .2em;
+}
+.work-notes { max-width: var(--reading-width); margin-left: 3.25rem; padding-bottom: 1.25rem; line-height: 1.65; color: var(--muted-foreground); }
+.writing-entry {
+  display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: baseline;
+  gap: .25rem 1rem; border-bottom: 1px solid var(--border); padding-block: 1rem;
+}
+.writing-entry h3 { font: 400 clamp(1.4rem, 2.2vw, 2rem)/1.16 "Instrument Serif", Georgia, serif; }
+.writing-entry .paper-label { white-space: nowrap; }
+.writing-hook { grid-column: 1 / -1; max-width: var(--reading-width); color: var(--muted-foreground); line-height: 1.55; }
+@media (max-width: 38rem) {
+  .work-role summary { grid-template-columns: auto minmax(0,1fr) auto; }
+  .work-role summary > :first-child { grid-row: 1 / 3; }
+  .work-dates { grid-column: 2; }
+  .work-chevron { grid-column: 3; grid-row: 1 / 3; }
+  .work-notes { margin-left: 0; }
+  .writing-entry { grid-template-columns: minmax(0,1fr) auto; }
+  .writing-entry .paper-label { grid-column: 1; }
+  .writing-entry svg { grid-column: 2; grid-row: 1; }
+}
 .contact-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 7vw, 7rem); }
 .contact-layout h2 { font-size: clamp(3.6rem, 6.3vw, 6rem); line-height: 1; }
 .contact-layout h2 em, .contact-links svg { color: var(--primary); }

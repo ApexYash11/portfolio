@@ -4,7 +4,6 @@ import { DATA } from "@/data/resume";
 import Link from "next/link";
 import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
-import SupportSection from "@/components/section/support-section";
 import StatsSection from "@/components/section/stats-section";
 import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
@@ -12,7 +11,7 @@ import OpenSourceSection from "@/components/section/open-source-section";
 import { allPosts } from "content-collections";
 import { CalEmbedInit } from "@/components/cal-embed-init";
 import { BlogCard } from "@/components/blog/blog-card";
-import { ArrowUp, ArrowUpRight, Download } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Coffee, Download } from "lucide-react";
 
 export default async function Page() {
   const sortedPosts = [...allPosts].sort(
@@ -27,7 +26,7 @@ export default async function Page() {
       <PortfolioMotion />
       <section id="hero" className="paper-hero" aria-labelledby="hero-name">
         <div className="hero-intro" data-reveal>
-          <span className="paper-label availability">Open to AI and backend internships</span>
+          <span className="availability">Open to AI and backend internships</span>
           <h1 id="hero-name">{firstName} <em>{lastName.join(" ")}</em></h1>
           <p className="hero-description">
             Hey, I’m Yash. Surat is home, and I’m in Bangalore these days. Glad you’re here.
@@ -45,7 +44,7 @@ export default async function Page() {
           <div className="portrait-socials">
             {Object.values(DATA.contact.social).filter(social => social.navbar).map(social => (
               <a key={social.name} aria-label={social.name} href={social.url} target="_blank" rel="noopener noreferrer">
-                <social.icon className="size-4" />
+                <span aria-hidden="true"><social.icon className="size-4" /></span>
               </a>
             ))}
           </div>
@@ -119,6 +118,7 @@ export default async function Page() {
                   >
                     {skill.icon && (
                       <skill.icon
+                        aria-hidden="true"
                         className="size-4 rounded overflow-hidden object-contain"
                         style={skill.color ? { color: skill.color, fill: skill.color } : undefined}
                       />
@@ -132,10 +132,6 @@ export default async function Page() {
         </div>
       </section>
       <StatsSection />
-      <ContactSection />
-      <section id="support" className="section-rail">
-        <SupportSection />
-      </section>
 
       <section id="writing" className="section-rail">
         <h2>Latest writing</h2>
@@ -156,6 +152,7 @@ export default async function Page() {
         </div>
       </section>
 
+      <ContactSection />
       <footer id="footer" className="paper-footer">
         <div className="footer-main">
           <div className="min-w-0">
@@ -174,6 +171,9 @@ export default async function Page() {
         </div>
         <div className="footer-bottom">
           <small>© {new Date().getFullYear()} {DATA.name}</small>
+          <a id="support" href="https://buymeacoffee.com/ApexYash11" target="_blank" rel="noopener noreferrer">
+            <Coffee size={16} aria-hidden /> Buy me a coffee
+          </a>
           <a href="#top">Back to top <ArrowUp size={15} aria-hidden /></a>
         </div>
       </footer>

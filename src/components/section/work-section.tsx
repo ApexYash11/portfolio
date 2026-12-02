@@ -1,17 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 import { useState } from "react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { ChevronDown } from "lucide-react";
 import { DATA } from "@/data/resume";
-import { ChevronDown, ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { motion, useReducedMotion } from "motion/react";
-import { motionTokens } from "@/lib/motion";
 
 function LogoImage({ src, alt }: { src: string; alt: string }) {
   const [imageError, setImageError] = useState(false);
@@ -37,17 +28,9 @@ export default function WorkSection() {
     work.title !== "Open Source Contributor" ||
     ("showInExperience" in work && work.showInExperience)
   );
-  const [openRoles, setOpenRoles] = useState(() => roles.map(work => `${work.company}-${work.title}`));
-  const reduced = Boolean(useReducedMotion());
-
   return (
-    <Accordion
-      type="multiple"
-      value={openRoles}
-      onValueChange={setOpenRoles}
-      className="experience-list"
-    >
-      {roles.map((work) => {
+    <div className="experience-list">
+      {roles.map(work => {
         const points = work.description
           .split("•")
           .map((point) => point.trim())
@@ -56,70 +39,19 @@ export default function WorkSection() {
         const isHeading = (point: string) =>
           /\(#\d+(?:,\s*#\d+)*\)$/.test(point);
         const itemValue = `${work.company}-${work.title}`;
-        const isOpen = openRoles.includes(itemValue);
-
         return (
-        <AccordionItem
-          data-reveal
-          key={`${work.company}-${work.title}`}
-          value={itemValue}
-          className="border-b border-border py-5"
-        >
-          <AccordionTrigger className="hover:no-underline p-0 cursor-pointer transition-colors rounded-none group [&>svg]:hidden">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 justify-between w-full text-left">
-              <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                <motion.div
-                  animate={{ scale: reduced || !isOpen ? 1 : 1.04 }}
-                  transition={reduced ? { duration: 0.01 } : motionTokens.transitions.ui}
-                >
-                  <LogoImage src={work.logoUrl} alt={work.company} />
-                </motion.div>
-                <div className="flex-1 min-w-0 gap-0.5 flex flex-col">
-                  <div className="font-semibold leading-none flex items-center gap-2">
-                    {work.company}
-                    <span className="relative inline-flex items-center w-3.5 h-3.5">
-                      <motion.span
-                        className="absolute inset-0"
-                        animate={{
-                          opacity: isOpen ? 0 : 1,
-                          x: isOpen ? 0 : 2,
-                          scale: isOpen ? 0.8 : 1,
-                        }}
-                        transition={reduced ? { duration: 0.01 } : motionTokens.transitions.ui}
-                      >
-                        <ChevronRight
-                        className={cn(
-                          "h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2",
-                          !isOpen && "group-hover:translate-x-0.5"
-                        )}
-                      />
-                      </motion.span>
-                      <motion.span
-                        className="absolute inset-0"
-                        animate={{
-                          opacity: isOpen ? 1 : 0,
-                          rotate: isOpen ? 180 : 90,
-                          scale: isOpen ? 1 : 0.8,
-                        }}
-                        transition={reduced ? { duration: 0.01 } : motionTokens.transitions.ui}
-                      >
-                        <ChevronDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2" />
-                      </motion.span>
-                    </span>
-                  </div>
-                  <div className="font-sans text-sm text-muted-foreground">
-                    {work.title}
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
-                <span>
-                  {work.start} - {work.end ?? "Present"}
-                </span>
-              </div>
-            </div>
-          </AccordionTrigger>
-          <AccordionContent className="pt-4 pb-0 sm:pl-13 text-base leading-relaxed text-muted-foreground max-w-[85ch]">
+          <details key={itemValue} className="work-role" data-reveal
+            open={work.end === "Present" && work.title !== "Open Source Contributor"}>
+            <summary>
+              <LogoImage src={work.logoUrl} alt="" />
+              <span className="work-role-name">
+                <strong>{work.company}</strong>
+                <span>{work.title}</span>
+              </span>
+              <span className="work-dates">{work.start} – {work.end ?? "Present"}</span>
+              <ChevronDown className="work-chevron" size={17} aria-hidden />
+            </summary>
+            <div className="work-notes">
               {work.href && work.href !== "#" && (
                 <a href={work.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium hover:underline mb-2">
                   <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 7h10v10"/><path d="M7 17 21 3"/></svg>
@@ -142,10 +74,10 @@ export default function WorkSection() {
                   )
                 )}
               </ul>
-          </AccordionContent>
-        </AccordionItem>
+            </div>
+          </details>
         );
       })}
-    </Accordion>
+    </div>
   );
 }

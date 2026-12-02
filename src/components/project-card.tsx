@@ -175,7 +175,7 @@ export function ProjectCard({
             const external = /^https?:/.test(link.href);
             return (
               <Link key={link.href} href={link.href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
-                {link.icon}{link.type === "Case Study" ? "Read case study" : link.type}
+                <span aria-hidden="true">{link.icon}</span>{link.type === "Case Study" ? "Read case study" : link.type}
               </Link>
             );
           })}

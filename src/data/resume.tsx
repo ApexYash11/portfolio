@@ -20,7 +20,7 @@ export const DATA = {
     "AI/ML Engineer building agentic AI systems, backend infrastructure, and production-ready RAG workflows.",
   summary: [
     "I got into tech for the fun of it. I still like trying things just to see what happens.",
-    "After work, I’ll open X for five minutes and somehow end up reading an entire thread about the latest drama. If you’ve got a good one, send it my way.",
+    "After work, “five minutes on X” usually turns into a whole thread.",
   ].join("\n\n"),
   avatarUrl: "/profile-desk.jpg",
   openSource: [

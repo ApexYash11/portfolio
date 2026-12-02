@@ -104,8 +104,9 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="light">
           <TooltipProvider delayDuration={0}>
             <MotionGate />
+            <a className="skip-link" href="#page-content">Skip to content</a>
             <Navbar />
-            <div className="site-shell">{children}</div>
+            <div id="page-content" tabIndex={-1} className="site-shell">{children}</div>
             <Analytics />
           </TooltipProvider>
         </ThemeProvider>

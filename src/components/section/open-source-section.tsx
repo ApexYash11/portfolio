@@ -121,7 +121,7 @@ export default function OpenSourceSection() {
             onClick={() => setShowAll((value) => !value)}
             aria-expanded={showAll}
             aria-controls="open-source-full-list"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border/60 bg-card/40 px-4 text-sm font-medium text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border/60 bg-card/40 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
           >
             {showAll ? "Show less" : "Show all contributions"}
           </button>
