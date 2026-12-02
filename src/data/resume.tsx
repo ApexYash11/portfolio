@@ -17,9 +17,9 @@ export const DATA = {
   location: "INDIA / Open to Remote",
   locationLink: "https://www.google.com/maps/place/India",
   description:
-    "Hey, I’m Yash. Surat is home, and I’m in Bangalore these days. Glad you’re here.",
+    "AI/ML Engineer building agentic AI systems, backend infrastructure, and production-ready RAG workflows.",
   summary: [
-    "I got into tech for the fun of it. I still like trying things just to see what happens.",
+    "Hey, I’m Yash. I’m from Surat, and I’m in Bangalore for work these days. I got into tech for the fun of it. I still like trying things just to see what happens.",
     "After work, I’ll open X for five minutes and somehow end up reading an entire thread about the latest drama. If you’ve got a good one, send it my way.",
   ].join("\n\n"),
   avatarUrl: "/profile-desk.jpg",

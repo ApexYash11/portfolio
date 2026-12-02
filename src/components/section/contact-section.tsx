@@ -11,8 +11,8 @@ export default function ContactSection() {
       <div>
         <h2 id="contact-title">Get in <em>touch.</em></h2>
         <p className="contact-note">
-          Want to say hi? Email is the quickest way to reach me.
-          I’m also open to AI and backend internships.
+          Have a question about something I’ve built, or an AI or backend role in mind?
+          Send me a note. Email is the quickest way to reach me.
         </p>
         <Button data-cal-link="yash-maheshwari-qklkhu/30min"
           data-cal-config={JSON.stringify({ layout: "month_view" })} className="mt-4 h-11 rounded-sm px-5">

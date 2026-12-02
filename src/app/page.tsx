@@ -27,17 +27,21 @@ export default async function Page() {
       <PortfolioMotion />
       <section id="hero" className="paper-hero" aria-labelledby="hero-name">
         <div className="hero-intro" data-reveal>
+          <span className="paper-label availability">Open to AI and backend internships</span>
           <h1 id="hero-name">{firstName} <em>{lastName.join(" ")}</em></h1>
-          <p className="hero-description">{DATA.description}</p>
+          <p className="hero-description">
+            Hey, I’m Yash. Surat is home, and I’m in Bangalore these days. Glad you’re here.
+          </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a className="hero-link" href={`mailto:${DATA.contact.email}`}>Say hi <ArrowUpRight size={15} aria-hidden /></a>
             <a className="hero-link" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
               Download Resume <Download size={15} aria-hidden />
             </a>
+            <a className="hero-link" href={`mailto:${DATA.contact.email}`}>Email</a>
           </div>
         </div>
         <figure className="hero-portrait" data-reveal>
           <img src={DATA.avatarUrl} width="400" height="400" fetchPriority="high" alt={`${DATA.name} at his desk`} />
+          <figcaption className="paper-label"><span>WSP AI Intern</span><span>B.Tech 2027</span></figcaption>
           <div className="portrait-socials">
             {Object.values(DATA.contact.social).filter(social => social.navbar).map(social => (
               <a key={social.name} aria-label={social.name} href={social.url} target="_blank" rel="noopener noreferrer">
