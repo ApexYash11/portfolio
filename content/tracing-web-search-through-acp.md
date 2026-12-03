@@ -233,7 +233,9 @@ sequenceDiagram
     A-->>C: session/prompt response (stopReason)
 ```
 
-**Initialization.** The client opens with `initialize`, sending an integer protocol version and the capabilities it supports, such as `fs` and `terminal`. The agent replies with the version it will use and its own capabilities:
+### Initialization
+
+The client opens with `initialize`, sending an integer protocol version and the capabilities it supports, such as `fs` and `terminal`. The agent replies with the version it will use and its own capabilities:
 
 ```json
 {
@@ -253,7 +255,9 @@ sequenceDiagram
 
 Two rules do most of the work. The version is a single integer that only changes for breaking changes, and an agent that supports the requested version echoes it back. Capabilities that are omitted are treated as unsupported, which is how the protocol grows without breaking old clients: a new feature is a new capability, and nobody uses it until both sides have said they can. For this story, `loadSession` is the capability that makes replay possible at all.
 
-**Creating or loading a session.** A session is one conversation with its own context and history. `session/new` takes an absolute working directory and the MCP servers the agent should connect to:
+### Creating or loading a session
+
+A session is one conversation with its own context and history. `session/new` takes an absolute working directory and the MCP servers the agent should connect to:
 
 ```json
 {
@@ -266,9 +270,13 @@ The agent must reply with a unique session ID, such as `{"sessionId": "sess_abc1
 
 To return to an old conversation, the client calls `session/load`, but only if the agent advertised `loadSession`. The agent must replay the entire conversation as ordinary `session/update` notifications, then answer the load request itself. The replayed `tool_call` shown earlier is exactly what arrives on that path. Agents that advertise `sessionCapabilities.resume` also support `session/resume`, which reconnects without replaying anything.
 
-**Prompting and streamed updates.** `session/prompt` carries the user's message as an array of content blocks. Clients may only send the types the agent advertised in `promptCapabilities`, with text and resource links as the baseline. Until the turn ends, the agent narrates through `session/update` notifications: message chunks, thought chunks, plans, `tool_call` and `tool_call_update`. A tool call moves through `pending`, `in_progress`, and then `completed` or `failed`, which is the stream that `started` and `completed` feed. The turn is over when the agent answers the original prompt request with a stop reason such as `end_turn`. If the user cancels, the client sends a `session/cancel` notification. The agent may still send updates, but must do so before it answers the prompt with the `cancelled` stop reason.
+### Prompting and streamed updates
 
-**Permissions.** Some tool calls shouldn't run without a human saying yes. For those, the agent calls a method on the client, `session/request_permission`, with the tool call and a set of options:
+`session/prompt` carries the user's message as an array of content blocks. Clients may only send the types the agent advertised in `promptCapabilities`, with text and resource links as the baseline. Until the turn ends, the agent narrates through `session/update` notifications: message chunks, thought chunks, plans, `tool_call` and `tool_call_update`. A tool call moves through `pending`, `in_progress`, and then `completed` or `failed`, which is the stream that `started` and `completed` feed. The turn is over when the agent answers the original prompt request with a stop reason such as `end_turn`. If the user cancels, the client sends a `session/cancel` notification. The agent may still send updates, but must do so before it answers the prompt with the `cancelled` stop reason.
+
+### Permissions
+
+Some tool calls shouldn't run without a human saying yes. For those, the agent calls a method on the client, `session/request_permission`, with the tool call and a set of options:
 
 ```json
 {
@@ -294,15 +302,25 @@ The web search fixtures never exercise this path. I'm showing the spec's own exa
 
 The protocol fixes the envelope. A surprising amount of real behavior is left open on purpose, and each decision belongs to a specific party. The bug in this post lived in the first item.
 
-**The shape of `rawOutput`.** The spec accepts any JSON. Whether to forward a provider's payload as it came or reshape it is the adapter's call, and PR #819 chose pass-through. Every field stays available to clients that know what to do with it, and the adapter vouches for none of it. That is why the links are built separately, from only the entries it can validate.
+### The shape of `rawOutput`
 
-**What counts as a link.** Content from the agent is untrusted, so deciding which URLs become links is a real decision. The PR draws the line at valid HTTP(S) URLs and keeps the rest in the raw data. A client can still apply its own policy on top.
+The spec accepts any JSON. Whether to forward a provider's payload as it came or reshape it is the adapter's call, and PR #819 chose pass-through. Every field stays available to clients that know what to do with it, and the adapter vouches for none of it. That is why the links are built separately, from only the entries it can validate.
 
-**Remembered permissions.** When a user picks an `allow_always` option, the spec says the agent stores that decision and chooses its scope and duration. The `kind` is only a UI hint, and the option's `name` is meant to describe the scope. Two agents can honor the same click differently.
+### What counts as a link
 
-**Presentation.** Tool `kind` helps a client choose an icon, but the client decides what the tool call looks like. Even the existing snapshots in this PR show two client profiles receiving slightly different `rawInput` for the same search: the Zed-style profile includes the original item's `type` and `id`, and the AIR profile sends only `query` and `action`. I didn't trace why they differ, and I'm not claiming a cause. It's a reminder that one adapter serves clients with different expectations.
+Content from the agent is untrusted, so deciding which URLs become links is a real decision. The PR draws the line at valid HTTP(S) URLs and keeps the rest in the raw data. A client can still apply its own policy on top.
 
-**Fallbacks for missing capabilities.** If a client doesn't advertise support for notices, the spec lets the agent use an ordinary message instead. Every combination of capabilities has to be survivable, and that burden sits with the implementer.
+### Remembered permissions
+
+When a user picks an `allow_always` option, the spec says the agent stores that decision and chooses its scope and duration. The `kind` is only a UI hint, and the option's `name` is meant to describe the scope. Two agents can honor the same click differently.
+
+### Presentation
+
+Tool `kind` helps a client choose an icon, but the client decides what the tool call looks like. Even the existing snapshots in this PR show two client profiles receiving slightly different `rawInput` for the same search: the Zed-style profile includes the original item's `type` and `id`, and the AIR profile sends only `query` and `action`. I didn't trace why they differ, and I'm not claiming a cause. It's a reminder that one adapter serves clients with different expectations.
+
+### Fallbacks for missing capabilities
+
+If a client doesn't advertise support for notices, the spec lets the agent use an ordinary message instead. Every combination of capabilities has to be survivable, and that burden sits with the implementer.
 
 The pattern is that ACP tells you what a valid message looks like. It doesn't tell you what a good one carries. The failure in this post was a completed tool call with no results, which is a perfectly valid message, and nothing in the protocol complains about it.
 

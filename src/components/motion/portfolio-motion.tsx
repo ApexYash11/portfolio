@@ -26,5 +26,5 @@ export default function PortfolioMotion() {
     return () => observer.disconnect();
   }, []);
 
-  return <div ref={marker} className="reading-progress" aria-hidden="true" />;
+  return <div ref={marker} hidden />;
 }

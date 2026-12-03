@@ -18,7 +18,7 @@ export function extractToc(markdown: string): TocItem[] {
   const tree = processor.runSync(processor.parse(markdown));
   const items: TocItem[] = [];
   visit(tree, "element", (heading) => {
-    if (!/^h[2-4]$/.test(heading.tagName)) return;
+    if (!/^h[2-6]$/.test(heading.tagName)) return;
     const text = toString(heading).trim();
     if (text && text.toLowerCase() !== "table of contents" && typeof heading.properties.id === "string") {
       items.push({ level: Number(heading.tagName.slice(1)), text, id: heading.properties.id });

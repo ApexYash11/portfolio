@@ -6,9 +6,10 @@ import { notFound } from "next/navigation";
 import { MDXContent } from "@content-collections/mdx/react";
 import { mdxComponents } from "@/mdx-components";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { MarkdownRenderer } from "@/components/mdx/markdown-renderer";
 import { TableOfContents } from "@/components/blog/table-of-contents";
+
 function getSortedPosts() {
   return [...allPosts].sort((a, b) => {
     if (new Date(a.publishedAt) > new Date(b.publishedAt)) {
@@ -99,7 +100,6 @@ export default async function Blog({
   const previousPost = currentIndex > 0 ? sortedPosts[currentIndex - 1] : null;
   const nextPost = currentIndex < sortedPosts.length - 1 ? sortedPosts[currentIndex + 1] : null;
   const { tocItems, mdx } = post;
-  const hasArticleNav = mdx === null;
 
   const getSlug = (post: (typeof sortedPosts)[0]) =>
     post._meta.path.replace(/\.mdx$/, "");
@@ -124,138 +124,30 @@ export default async function Blog({
     },
   }).replace(/</g, "\\u003c");
 
-  const blogShellClassName = hasArticleNav
-    ? "relative left-1/2 w-screen -translate-x-1/2 px-6 sm:px-8"
-    : "";
-
-  const blogInnerClassName = hasArticleNav
-    ? "mx-auto w-full max-w-6xl"
-    : "";
-
   return (
-    <section id="blog">
-      <div className={blogShellClassName}>
-        <div className={blogInnerClassName}>
-          <script
-            type="application/ld+json"
-            suppressHydrationWarning
-            dangerouslySetInnerHTML={{
-              __html: jsonLdContent,
-            }}
-          />
-          <div className="flex justify-start gap-4 items-center">
-            <Link href="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-2 py-1 inline-flex items-center gap-1 mb-6 group" aria-label="Back to Blog">
-              <ChevronLeft className="size-3 group-hover:-translate-x-px transition-transform" />
-              Back to Blog
-            </Link>
-          </div>
-          <div className="flex flex-col gap-4">
-            <h1 className="title font-semibold text-3xl md:text-4xl tracking-tighter leading-tight">
-              {post.title}
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              {formatDate(post.publishedAt)} Â· {post.readTime} min read
-            </p>
-          </div>
-          <div className="my-6 flex w-full items-center">
-            <div
-              className="flex-1 h-px bg-border"
-              style={{
-                maskImage:
-                  "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
-                WebkitMaskImage:
-                  "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
-              }}
-            />
-          </div>
-          {hasArticleNav ? (
-        <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
-          <div className="min-w-0">
-            {tocItems.length > 0 && (
-              <details className="group lg:hidden rounded-2xl border border-border bg-background/80 p-4 backdrop-blur-sm">
-                <summary className="cursor-pointer list-none text-sm font-medium text-foreground">
-                  On this page
-                </summary>
-                <nav aria-label="Table of contents" className="mt-4">
-                  <ol className="space-y-2 text-sm leading-6">
-                    {tocItems.map((item) => (
-                      <li
-                        key={`${item.id}-mobile-${item.level}`}
-                        className={item.level === 3 ? "pl-4" : item.level === 4 ? "pl-8" : ""}
-                      >
-                        <a
-                          href={`#${item.id}`}
-                          className="text-muted-foreground transition-colors hover:text-foreground"
-                        >
-                          {item.text}
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
-              </details>
-            )}
-            <article className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-              <MarkdownRenderer markdown={post.content} />
-            </article>
-          </div>
-
-          {tocItems.length > 0 && (
-            <aside className="hidden lg:block lg:pl-2">
-              <div className="sticky top-24 flex max-h-[calc(100vh-7rem)] flex-col overflow-hidden rounded-2xl border border-border bg-background/80 p-5 backdrop-blur-sm animate-in fade-in-0 slide-in-from-right-4 duration-700">
-                <div className="mb-4 text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-muted-foreground">
-                  On this page
-                </div>
-                <TableOfContents items={tocItems} className="min-h-0 flex-1 overflow-y-auto pr-2" />
-              </div>
-            </aside>
-          )}
-        </div>
-      ) : (
-        <article className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-          <MDXContent code={mdx} components={mdxComponents} />
+    <main className="reader">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdContent }} />
+      <header className="reader-header">
+        <Link className="reader-back" href="/blog"><ArrowLeft size={16} aria-hidden /> Writing</Link>
+        <h1>{post.title}</h1>
+        <p className="reader-meta">
+          <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+          <span aria-hidden>·</span>{post.readTime} min read
+        </p>
+      </header>
+      <div className="reader-layout">
+        {tocItems.length > 0 && <TableOfContents items={tocItems} />}
+        <article className="reader-body prose">
+          {mdx === null ? <MarkdownRenderer markdown={post.content} /> : <MDXContent code={mdx} components={mdxComponents} />}
         </article>
-      )}
-
-          <nav className="mt-12 pt-8 max-w-2xl">
-        <div className="flex flex-col sm:flex-row justify-between gap-4">
-          {previousPost ? (
-            <Link
-              href={`/blog/${getSlug(previousPost)}`}
-              className="group flex-1 flex flex-col gap-1 p-4 rounded-lg border border-border hover:bg-accent/50 transition-colors"
-            >
-              <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                <ChevronLeft className="size-3" />
-                Previous
-              </span>
-              <span className="text-sm font-medium group-hover:text-foreground transition-colors whitespace-normal wrap-break-word">
-                {previousPost.title}
-              </span>
-            </Link>
-          ) : (
-            <div className="hidden sm:block flex-1" />
-          )}
-
-          {nextPost ? (
-            <Link
-              href={`/blog/${getSlug(nextPost)}`}
-              className="group flex-1 flex flex-col gap-1 p-4 rounded-lg border border-border hover:bg-accent/50 transition-colors text-right"
-            >
-              <span className="flex items-center justify-end gap-1 text-xs text-muted-foreground">
-                Next
-                <ChevronRight className="size-3" />
-              </span>
-              <span className="text-sm font-medium group-hover:text-foreground transition-colors whitespace-normal wrap-break-word">
-                {nextPost.title}
-              </span>
-            </Link>
-          ) : (
-            <div className="hidden sm:block flex-1" />
-          )}
-        </div>
-          </nav>
-        </div>
       </div>
-    </section>
+      <nav className="reader-pagination" aria-label="More articles">
+        {[{ post: previousPost, label: "Newer article" }, { post: nextPost, label: "Older article" }].map(({ post: related, label }) =>
+          related && <Link key={related._meta.path} href={`/blog/${getSlug(related)}`}>
+            <span>{label}</span>{related.title}
+          </Link>
+        )}
+      </nav>
+    </main>
   );
 }

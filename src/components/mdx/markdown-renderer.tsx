@@ -14,6 +14,7 @@ export function MarkdownRenderer({ markdown }: MarkdownRendererProps) {
       remarkPlugins={[remarkGfm]}
       rehypePlugins={[rehypeSlug]}
       components={{
+        table: ({ children }) => <div className="reader-table"><table>{children}</table></div>,
         pre: ({ node, children, ...props }) => {
           const code = node?.children.find(child => child.type === "element" && child.tagName === "code");
           const source = code?.type === "element" ? {

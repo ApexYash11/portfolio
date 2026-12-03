@@ -1,5 +1,6 @@
 import { defineCollection, defineConfig } from "@content-collections/core";
 import { compileMDX } from "@content-collections/mdx";
+import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import { z } from "zod";
 import { remarkCodeMeta } from "./src/lib/remark-code-meta";
@@ -20,13 +21,13 @@ const posts = defineCollection({
     }),
     transform: async (document, context) => {
         const mdx = document._meta.extension === "mdx"
-            ? await compileMDX(context, document, { remarkPlugins: [remarkGfm, remarkCodeMeta] })
+            ? await compileMDX(context, document, { remarkPlugins: [remarkGfm, remarkCodeMeta], rehypePlugins: [rehypeSlug] })
             : null;
         const wordCount = document.content.trim().split(/\s+/).length;
         const readTime = Math.max(1, Math.ceil(wordCount / 200));
         return {
             ...document,
-            tocItems: mdx === null ? extractToc(document.content) : [],
+            tocItems: extractToc(document.content),
             readTime,
             mdx,
         };

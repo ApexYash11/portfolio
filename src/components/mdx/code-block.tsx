@@ -107,8 +107,8 @@ export function CodeBlock({ children, source, ...props }: CodeBlockProps) {
     void codeToHtml(codeText, {
       lang: lang as any,
       themes: {
-        light: "github-light",
-        dark: "github-dark",
+        light: "github-light-high-contrast",
+        dark: "github-dark-high-contrast",
       },
       defaultColor: false,
     })
@@ -179,7 +179,7 @@ export function CodeBlock({ children, source, ...props }: CodeBlockProps) {
             variant="outline"
             size="icon"
             className={cn(
-              "absolute size-8 text-primary cursor-pointer right-3 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity rounded-md border border-border shadow-none",
+              "absolute size-8 text-primary cursor-pointer right-3 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity rounded-md border border-border shadow-none",
               codeTitle ? "top-13" : "top-3",
               props.className
             )}

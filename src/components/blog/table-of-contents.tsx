@@ -1,105 +1,88 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ListTree } from "lucide-react";
 import type { TocItem } from "@/lib/article-markdown";
 
-type TableOfContentsProps = {
-  items: TocItem[];
-  className?: string;
-};
-
-function getIndentClass(level: number) {
-  if (level === 3) return "pl-4";
-  if (level === 4) return "pl-8";
-  if (level >= 5) return "pl-10";
-  return "";
-}
-
-export function TableOfContents({ items, className }: TableOfContentsProps) {
-  const [activeId, setActiveId] = useState<string>(items[0]?.id ?? "");
-  const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
-
-  const itemIds = useMemo(() => items.map((item) => item.id), [items]);
+export function TableOfContents({ items }: { items: TocItem[] }) {
+  const nav = useRef<HTMLElement>(null);
+  const [activeId, setActiveId] = useState("");
+  const [fits, setFits] = useState(true);
 
   useEffect(() => {
-    if (itemIds.length === 0) {
-      return;
-    }
-
-    const headingElements = itemIds
-      .map((id) => document.getElementById(id))
-      .filter((element): element is HTMLElement => Boolean(element));
-
-    if (headingElements.length === 0) {
-      return;
-    }
-
-    const activationLine = 140;
-    let frameId = 0;
-
-    const updateActiveHeading = () => {
-      const headingsInView = headingElements.filter(
-        (element) => element.getBoundingClientRect().top <= activationLine
-      );
-
-      const nextActiveHeading = headingsInView.at(-1) ?? headingElements[0];
-
-      if (nextActiveHeading?.id) {
-        setActiveId(nextActiveHeading.id);
+    const rail = nav.current;
+    const article = document.querySelector(".reader-body");
+    if (!rail || !article) return;
+    const headings = items.flatMap(({ id }) => {
+      const heading = document.getElementById(id);
+      return heading ? [heading] : [];
+    });
+    let frame = 0;
+    const update = () => {
+      const activationLine = (parseFloat(getComputedStyle(headings[0]).scrollMarginTop) || 0) + 2;
+      let current = "";
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top > activationLine) break;
+        current = heading.id;
       }
+      setActiveId(current);
+      setFits(rail.offsetHeight + 48 < window.innerHeight);
     };
-
-    const scheduleUpdate = () => {
-      window.cancelAnimationFrame(frameId);
-      frameId = window.requestAnimationFrame(updateActiveHeading);
+    if (!headings.length) return;
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
     };
-
-    updateActiveHeading();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-
+    const observer = new ResizeObserver(schedule);
+    observer.observe(rail);
+    observer.observe(article);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
     return () => {
-      window.cancelAnimationFrame(frameId);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
-  }, [itemIds]);
+  }, [items]);
 
-  useEffect(() => {
-    const activeElement = itemRefs.current[activeId];
-
-    if (activeElement) {
-      activeElement.scrollIntoView({ block: "nearest" });
-    }
-  }, [activeId]);
+  const groups: TocItem[][] = [];
+  for (const item of items) {
+    if (!groups.length || item.level === 2) groups.push([]);
+    groups[groups.length - 1].push(item);
+  }
+  const current = groups.find(group => group.some(item => item.id === activeId)) ?? groups[0];
+  if (!current) return null;
+  const visibleLinks = activeId ? current : groups.slice(0, 4).map(group => group[0]);
 
   return (
-    <nav aria-label="Table of contents" className={className}>
-      <ol className="space-y-2 text-sm leading-6">
-        {items.map((item) => {
-          const isActive = activeId === item.id;
-
-          return (
-            <li key={`${item.id}-${item.level}`} className={getIndentClass(item.level)}>
-              <a
-                ref={(node) => {
-                  itemRefs.current[item.id] = node;
-                }}
-                href={`#${item.id}`}
-                aria-current={isActive ? "location" : undefined}
-                className={[
-                  "block rounded-md border-l-2 pl-3 transition-colors",
-                  isActive
-                    ? "border-foreground text-foreground font-medium"
-                    : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
-                ].join(" ")}
-              >
-                {item.text}
-              </a>
-            </li>
-          );
-        })}
+    <nav ref={nav} className="reader-nav" data-fits={fits} aria-label="Article contents">
+      <label htmlFor="article-heading"><ListTree size={16} aria-hidden /> On this page</label>
+      <select id="article-heading" value={activeId} onChange={event => {
+        const id = event.target.value;
+        const heading = document.getElementById(id);
+        if (!heading) return;
+        heading.tabIndex = -1;
+        window.location.hash = encodeURIComponent(id);
+        heading.scrollIntoView({ block: "start" });
+        heading.focus({ preventScroll: true });
+      }}>
+        <option value="" disabled>Jump to a heading</option>
+        {groups.map(group => (
+          <optgroup key={group[0].id} label={group[0].text}>
+            {group.map(item => <option key={item.id} value={item.id}>{item.text}</option>)}
+          </optgroup>
+        ))}
+      </select>
+      <ol className="reader-outline">
+        {visibleLinks.map(item => <li key={item.id} data-level={item.level}>
+          <a href={`#${item.id}`} aria-current={item.id === activeId ? "location" : undefined}>{item.text}</a>
+        </li>)}
       </ol>
+      <noscript><details><summary>All headings</summary>
+        <ol>{items.map(item => <li key={item.id}><a href={`#${item.id}`}>{item.text}</a></li>)}</ol>
+      </details></noscript>
     </nav>
   );
 }

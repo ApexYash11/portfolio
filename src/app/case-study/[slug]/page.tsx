@@ -44,7 +44,7 @@ export default async function CaseStudyPage({
     item.links.some(link => link.href === `/case-study/${slug}`));
 
   return (
-    <section id="case-study">
+    <main id="case-study">
       <div className="mx-auto w-full max-w-4xl">
         <a
           href={`/#project-${slug}`}
@@ -153,7 +153,7 @@ export default async function CaseStudyPage({
                     </p>
                   </div>
                   <div>
-                    <span className="text-foreground/60 font-medium text-xs uppercase tracking-wider">Solution</span>
+                    <span className="text-muted-foreground font-medium text-xs uppercase tracking-wider">Solution</span>
                     <p className="text-muted-foreground mt-1 leading-relaxed">
                       {challenge.solution}
                     </p>
@@ -172,6 +172,6 @@ export default async function CaseStudyPage({
           </p>
         </div>
       </div>
-    </section>
+    </main>
   );
 }
