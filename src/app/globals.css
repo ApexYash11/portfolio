@@ -321,8 +321,7 @@
   display: flex; align-items: center;
 }
 .site-nav { justify-content: space-between; min-height: 5rem; gap: 1rem; }
-.wordmark { gap: .75rem; }
-.wordmark i { font: italic 2.5rem/1 "Instrument Serif", Georgia, serif; letter-spacing: -.06em; color: var(--primary); }
+.wordmark { font: italic 2.5rem/1 "Instrument Serif", Georgia, serif; letter-spacing: -.03em; color: var(--primary); min-height: 2.75rem; }
 .paper-label, .project-tags {
   font: 400 .78rem/1.5 "IBM Plex Mono", monospace; letter-spacing: .055em;
   text-transform: uppercase; color: var(--muted-foreground);
@@ -511,7 +510,7 @@
   .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .footer-main { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .site-nav { min-height: 3.75rem; gap: .5rem; }
-  .wordmark span { display: none; }
+  .wordmark { font-size: 2rem; }
   .nav-links { gap: .8rem; font-size: .88rem; }
   .paper-hero, .about-layout, .section-rail, .project-entry, .project-feature { grid-template-columns: minmax(0, 1fr); }
   .paper-hero { gap: 1.75rem; }

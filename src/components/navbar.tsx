@@ -7,8 +7,7 @@ export default function Navbar() {
     <header id="top" className="site-header">
       <nav className="site-nav" aria-label="Main navigation">
         <Link href="/" className="wordmark" aria-label={`${DATA.name} — Home`}>
-          <i>{DATA.initials.toLowerCase()}.</i>
-          <span className="paper-label">Portfolio</span>
+          Yash
         </Link>
         <div className="nav-links">
           <Link href="/#projects">Projects</Link>

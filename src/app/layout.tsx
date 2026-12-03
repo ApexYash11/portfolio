@@ -12,8 +12,8 @@ const SITE_URL = "https://yashmaheshwari.is-a.dev";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Yash Maheshwari | AI/ML Engineer — Agentic AI, RAG & Backend",
-    template: `%s | ${DATA.name}`,
+    default: "Yash",
+    template: "%s | Yash",
   },
   description: DATA.description,
   alternates: {
