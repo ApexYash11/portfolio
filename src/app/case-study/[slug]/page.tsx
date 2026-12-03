@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import Image from "next/image";
+import { DATA } from "@/data/resume";
 import { ChevronLeft } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { getCaseStudy, getAllCaseStudySlugs } from "@/data/case-studies";
@@ -34,6 +36,8 @@ export default async function CaseStudyPage({
   if (!study) {
     notFound();
   }
+  const project = DATA.projects.find(item => "homepageSummary" in item &&
+    item.links.some(link => link.href === `/case-study/${slug}`));
 
   return (
     <section id="case-study">
@@ -51,9 +55,28 @@ export default async function CaseStudyPage({
             {study.title}
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            {study.summary}
+            {project?.description ?? study.summary}
           </p>
         </div>
+
+        {project && (
+          <figure className="mb-8">
+            {project.video ? (
+              <video controls playsInline preload="none" poster={project.image}
+                aria-label={`${project.title} demo`} className="aspect-video w-full bg-secondary">
+                <source src={project.video} type="video/mp4" />
+              </video>
+            ) : (
+              <Image src={project.image} alt={`${project.title} interface`} width={960} height={540}
+                className="aspect-video w-full object-contain bg-secondary" />
+            )}
+            <figcaption>
+              <a className="hero-link w-fit text-primary underline underline-offset-4" href={project.href}>
+                View source on GitHub
+              </a>
+            </figcaption>
+          </figure>
+        )}
 
         <div className="h-px bg-border mb-10" style={{ maskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)", WebkitMaskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)" }} />
 

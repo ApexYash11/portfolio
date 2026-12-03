@@ -1,12 +1,32 @@
 import { ProjectCard } from "@/components/project-card";
 import { DATA } from "@/data/resume";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 export default function ProjectsSection() {
   const selected: React.ReactElement[] = [];
   const archive: React.ReactElement[] = [];
   for (const project of DATA.projects) {
     const featured = "featured" in project && project.featured;
-    const list = featured || ("selected" in project && project.selected) ? selected : archive;
+    const caseStudy = project.links.find(link => link.type === "Case Study");
+    if ("homepageSummary" in project && caseStudy) {
+      selected.push(
+        <article key={project.href} id={`project-${caseStudy.href.split("/").pop()}`}
+          className="project-brief" data-reveal>
+          <Image src={project.image} alt="" width={176} height={99} />
+          <div>
+            <h3>{project.title}</h3>
+            <p>{project.homepageSummary}</p>
+            <Link href={caseStudy.href} className="hero-link" aria-label={`Read the ${project.title} case study`}>
+              Read case study <ArrowRight size={15} aria-hidden />
+            </Link>
+          </div>
+        </article>
+      );
+      continue;
+    }
+    const list = featured ? selected : archive;
     list.push(
       <ProjectCard
         key={project.href}

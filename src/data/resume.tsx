@@ -181,7 +181,7 @@ export const DATA = {
       title: "Open Source Contributor",
       showInExperience: true,
       logoUrl: "/agentwrapper.svg",
-      start: "2026",
+      start: "May 2026",
       end: "Present",
       description:
         "Fixed session controls that could affect the wrong coding agent after a tab switch. Also corrected the tmux liveness check so an exited agent can be detected even when its pane stays open. • Fixed instruction loading for Cursor and Copilot and surfaced OpenCode tool executions as distinct events in the activity stream. • Improved recovery across restarts so a chat can reconnect when an agent is waiting for an answer. • Added reviewer preflight checks for missing binaries and unavailable read-only sandboxes. Recorded prompt byte counts at spawn so developers can inspect what the orchestrator sent.",
@@ -337,7 +337,7 @@ export const DATA = {
     },
     {
       title: "StockIQ",
-      selected: true,
+      homepageSummary: "Forecasts what to reorder and how much stock each warehouse needs.",
       href: "https://github.com/ApexYash11/StockIQ",
       dates: "",
       active: false,
@@ -362,7 +362,7 @@ export const DATA = {
     },
     {
       title: "ClaimWise",
-      selected: true,
+      homepageSummary: "Compares insurance policies side by side and shows which terms answer your coverage questions.",
       href: "https://github.com/ApexYash11/Claimwise",
       dates: "",
       active: false,
