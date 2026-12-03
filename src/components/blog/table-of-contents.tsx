@@ -69,7 +69,24 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
         <p className="reader-nav-title">On this page</p>
         <ol ref={outline} className="reader-outline">{links}</ol>
       </div>
-      <details ref={mobileMenu} className="reader-mobile-menu">
+      <details ref={mobileMenu} className="reader-mobile-menu"
+        onToggle={event => {
+          const menu = event.currentTarget;
+          if (!menu.open) return;
+          const list = menu.querySelector("ol");
+          const link = list?.querySelector('[aria-current="location"]');
+          if (list && link) {
+            list.scrollTop += link.getBoundingClientRect().top - list.getBoundingClientRect().top
+              - (list.clientHeight - link.clientHeight) / 2;
+          }
+        }}
+        onKeyDown={event => {
+          if (event.key === "Escape" && event.currentTarget.open) {
+            event.currentTarget.open = false;
+            event.currentTarget.querySelector("summary")?.focus({ preventScroll: true });
+          }
+        }}
+      >
         <summary>On this page</summary>
         <ol className="reader-outline" onClick={event => {
           if (event.target instanceof Element && event.target.closest("a") && mobileMenu.current) {
