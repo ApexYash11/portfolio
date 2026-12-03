@@ -19,6 +19,8 @@ Here is the problem as the PR describes it. ACP clients could show the query Cod
 
 In an editor, that would look like this (reconstructed from the PR description and the fixtures, not captured from a live client). You ask the agent something that needs the web. A tool call appears, titled something like "Web search: acp." It runs, it finishes, and you can read the query. There is nothing to open: no source list, no links, no way to check where an answer came from.
 
+[![Reconstructed editor views for the same completed search. Before the change only the query is visible. With the fixture’s results forwarded, the editor can also show Protocol docs and a second link named after its URL.](/blog/acp/search-views.png)](/blog/acp/search-views.png)
+
 Nothing in that sequence is an error. The search ran, the status says it completed, and the query is correct. A tool call that succeeded and carried no results is a perfectly valid thing for a tool call to be. A failure that announces itself gives you a place to start. An absence gives you nothing to grep for.
 
 ## Who Is Talking to Whom
@@ -36,7 +38,7 @@ So the bug is not "search doesn't return sources." It is "the adapter received s
 Here is the adapter opened up, using the names that appear in the PR's tests:
 
 ```mermaid
-graph LR
+flowchart TB
     X["Codex app-server<br/>webSearch item with results"] --> R
     subgraph A["Adapter (codex-acp)"]
         R["WebSearchReporter<br/>started · completed · history"] -->|ToolFacts| T["AcpToolCallRenderer<br/>shapes updates per client profile"]
@@ -124,7 +126,16 @@ Here is the completed update the AIR snapshot expects. The Zed snapshot has the 
       "uri": "https://example.com/other", "name": "https://example.com/other"}}
   ],
   "rawInput": {"query": "acp", "action": null},
-  "rawOutput": {"results": [ /* the same six entries, unchanged */ ]}
+  "rawOutput": {
+    "results": [
+      {"url": "https://example.com/protocol", "title": "Protocol docs", "providerField": true},
+      {"url": "https://example.com/other"},
+      {"url": "invalid"},
+      {"url": "file:///private"},
+      {"snippet": "No URL"},
+      null
+    ]
+  }
 }
 ```
 
@@ -133,6 +144,8 @@ The spec is consistent with this shape. A tool call's `rawOutput` is defined as 
 ## Why `rawOutput.results` Has to Be There Twice
 
 A tool call has two lives in ACP, and a client can meet either one first. Fixing only one of them would pass a demo and fail the next morning.
+
+[![A live session calls completed and sends a tool_call_update. Reopening the session calls history and sends a tool_call. Both messages carry the search results and the two source links.](/blog/acp/completion-and-replay.png)](/blog/acp/completion-and-replay.png)
 
 ### Live updates
 
@@ -183,6 +196,34 @@ The second life starts when the person closes the editor and opens it again. If 
 The envelope differs, as it should. The substance has to match. Before the fix, the reporter dropped the results on both paths. After it, the same `rawOutput.results` and the same two links arrive whether you watched the search happen or opened the session a week later. The v2 snapshot checks this too: both moments come out as `tool_call_update` entries carrying the same links and the same raw results.
 
 Replay is the path most likely to rot. Live updates get exercised constantly because people watch them. Replay gets exercised when someone reopens a session, which is rarer, and which is exactly when a missing source list makes an old answer impossible to check.
+
+### Checking a captured update
+
+Save the completed AIR update above as `completed.json`. This small check reads that file with Node and tests the two things a reader of the search depends on. Save it as `check-search.mjs` and run `node check-search.mjs` in the same directory.
+
+```js
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const update = JSON.parse(readFileSync("completed.json", "utf8"));
+const results = update.rawOutput.results;
+const links = update.content
+  .filter(block => block.type === "content")
+  .map(block => block.content)
+  .filter(item => item.type === "resource_link");
+
+assert.equal(results.length, 6);
+assert.equal(results[0].providerField, true);
+assert.deepEqual(
+  links.map(({ name, uri }) => [name, uri]),
+  [
+    ["Protocol docs", "https://example.com/protocol"],
+    ["https://example.com/other", "https://example.com/other"],
+  ],
+);
+```
+
+Try deleting the second link from `content` while keeping all six raw results. The first two assertions still pass. The last one identifies exactly which source the editor lost. To check replay, save the corresponding replayed tool call as a second file and run the same assertions against it. Its message type changes, but these fields should agree.
 
 ## What Was Tested (and What Wasn't)
 

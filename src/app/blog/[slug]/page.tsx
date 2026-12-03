@@ -9,6 +9,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { MarkdownRenderer } from "@/components/mdx/markdown-renderer";
 import { TableOfContents } from "@/components/blog/table-of-contents";
+import PortfolioMotion from "@/components/motion/portfolio-motion";
 
 function getSortedPosts() {
   return [...allPosts].sort((a, b) => {
@@ -126,6 +127,7 @@ export default async function Blog({
 
   return (
     <main className="reader">
+      <PortfolioMotion />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdContent }} />
       <header className="reader-header">
         <Link className="reader-back" href="/blog"><ArrowLeft size={16} aria-hidden /> Writing</Link>

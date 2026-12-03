@@ -351,8 +351,21 @@
   from { opacity: .35; transform: translateY(22px); }
   to { opacity: 1; transform: none; }
 }
+.reading-progress { display: none; }
+@keyframes paper-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal].has-entered { animation: paper-enter 640ms cubic-bezier(.2,.7,.2,1) backwards; }
+  .reader-body > .has-entered { animation: paper-enter 400ms ease-out backwards; }
+  @supports (animation-timeline: scroll()) {
+    .reading-progress {
+      display: block; position: fixed; inset: 0 0 auto; z-index: 40;
+      height: 3px; background: var(--primary); pointer-events: none;
+      transform-origin: left; animation: paper-progress linear both; animation-timeline: scroll(root);
+    }
+  }
   .hero-portrait.has-entered { animation-delay: 90ms; }
   .project-heading svg { transition: transform 180ms ease-out; }
   .project-heading a:is(:hover, :focus-visible) svg { transform: translateX(.18em); }
@@ -455,7 +468,8 @@
 
 /* Long-form reading and the writing archive share the site's sans-serif face. */
 .reader { max-width: 66rem; margin-inline: auto; }
-.reader-header { max-width: 56rem; margin-bottom: clamp(1.75rem, 4vw, 3.25rem); }
+.site-shell > .reader { padding-block-start: clamp(1.25rem, 3vw, 2.75rem); }
+.reader-header { max-width: 56rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .reader-back { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; color: var(--primary); font-size: .95rem; font-weight: 600; }
 .reader-back:hover { text-decoration: underline; }
 .reader-header h1, .writing-index h1 {
@@ -473,7 +487,7 @@
 .reader-body > :first-child { margin-top: 0; }
 .reader-body p { margin-block: 0 1.05em; }
 .reader-body :is(h1,h2,h3,h4,h5,h6) { scroll-margin-top: 2rem; text-wrap: pretty; color: var(--foreground); line-height: 1.25; }
-.reader-body :is(h1,h2) { margin: 2.15em 0 .65em; font-size: 1.6em; letter-spacing: -.025em; }
+.reader-body :is(h1,h2) { margin: clamp(2.25rem, 4vw, 3.25rem) 0 .55em; font-size: 1.6em; letter-spacing: -.025em; }
 .reader-body :is(h3,h4,h5,h6) { margin: 1.65em 0 .5em; font-size: 1.2em; font-weight: 650; }
 .reader-body a { color: var(--primary); text-decoration: underline; text-underline-offset: .18em; }
 .reader-body :not(pre) > code:not(.shiki) { border: 0; margin-inline: 0 !important; font-weight: 500; background: var(--secondary); overflow-wrap: anywhere; }
@@ -481,6 +495,8 @@
 .reader-body pre code { border: 0; padding: 0; background: transparent; color: inherit; font-weight: 400; }
 .reader-body div:has(> pre) { background: var(--card); margin-block: 1.25em; }
 .reader-body img[src^="data:image/svg+xml"] { background: #fff; border-radius: .4rem; margin: 0; }
+.reader-body a:has(> img:only-child) { display: block; cursor: zoom-in; }
+.reader-body a > img:only-child { width: 100%; height: auto; margin: 0; border: 1px solid var(--border); border-radius: .5rem; }
 .reader-body blockquote { border-color: var(--primary) !important; }
 .reader-table { max-width: 100%; overflow-x: auto; margin-block: 1.5em; }
 .reader-body table { width: 100%; font-size: .9em; line-height: 1.55; margin: 0; }
