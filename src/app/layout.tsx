@@ -7,22 +7,23 @@ import "./globals.css";
 import MotionGate from "@/components/motion-gate";
 import { Analytics } from "@vercel/analytics/react";
 
-const SITE_URL = "https://yashmaheshwari.is-a.dev";
+const indexable = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production";
+const description = "Yash Maheshwari’s portfolio, with AI and backend engineering work, open-source contributions, project case studies and technical writing.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(DATA.url),
   title: {
     default: "Yash",
     template: "%s | Yash",
   },
-  description: DATA.description,
+  description,
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Yash Maheshwari | AI/ML Engineer — Agentic AI, RAG & Backend",
-    description: DATA.description,
-    url: SITE_URL,
+    description,
+    url: DATA.url,
     siteName: `${DATA.name}`,
     locale: "en_US",
     type: "website",
@@ -36,10 +37,10 @@ export const metadata: Metadata = {
     ],
   },
   robots: {
-    index: true,
+    index: indexable,
     follow: true,
     googleBot: {
-      index: true,
+      index: indexable,
       follow: true,
       "max-video-preview": -1,
       "max-image-preview": "large",
@@ -48,12 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     title: "Yash Maheshwari | AI/ML Engineer — Agentic AI, RAG & Backend",
+    description,
     card: "summary_large_image",
     images: ["/og-image.jpg"],
-  },
-  verification: {
-    google: "",
-    yandex: "",
   },
 };
 
@@ -65,7 +63,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta httpEquiv="Content-Security-Policy" content="frame-ancestors 'none';" />
         <script
           dangerouslySetInnerHTML={{
             __html: `window.__motionFallback=setTimeout(function(){document.documentElement.setAttribute('data-motion-fallback','')},2500);`,
@@ -89,16 +86,15 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
-              name: "Yash Maheshwari",
+              "@id": `${DATA.url}/#yash`,
+              name: DATA.name,
+              url: DATA.url,
+              image: new URL(DATA.avatarUrl, DATA.url).href,
               jobTitle: "AI/ML Engineer",
-              alumniOf: "Manipal University Jaipur",
-              sameAs: [
-                "https://github.com/ApexYash11",
-                "https://linkedin.com/in/yash-maheshwari-3b891a307",
-                "https://x.com/YashMah11",
-                "https://instagram.com/yash_maheshwari_11",
-              ],
-            }),
+              sameAs: Object.values(DATA.contact.social)
+                .map((profile) => profile.url)
+                .filter((url) => url.startsWith("https://")),
+            }).replace(/</g, "\\u003c"),
           }}
         />
         <ThemeProvider attribute="class" defaultTheme="light">

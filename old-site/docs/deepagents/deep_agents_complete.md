@@ -2545,7 +2545,7 @@ gantt
     Task Start           :milestone, 0, 0s
     5 Tool Calls (Quick) :active, 0, 30s
     Response             :milestone, 30, 30s
-    Total: $0.05, 45sec  :crit, 0, 45s
+    Total $0.05, 45sec   :crit, 0, 45s
 
     section Deep Agent
     Task Start            :milestone, 0, 0s
@@ -2555,7 +2555,7 @@ gantt
     File Ops (12 calls)   :active, 90, 20s
     Synthesis (2 calls)   :active, 110, 10s
     Response              :milestone, 120, 120s
-    Total: $0.85, 2.5min  :crit, 0, 150s
+    Total $0.85, 2.5min   :crit, 0, 150s
 ```
 
 **Thoroughness Tradeoff:** Deep agents cost 17x more but achieve 85% success on complex tasks vs 40% for traditional agents.

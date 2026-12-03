@@ -38,7 +38,7 @@ test("fetchGithubSnapshot paginates all owned public repositories, including for
     fork: index === 0,
     stargazers_count: index === 0 ? 5 : 0,
     forks_count: index === 0 ? 2 : 0,
-    languages_url: `https://api.github.test/repos/${index + 1}/languages`,
+    languages_url: `https://api.github.com/repos/${index + 1}/languages`,
   }));
   const secondPage = [
     {
@@ -46,7 +46,7 @@ test("fetchGithubSnapshot paginates all owned public repositories, including for
       fork: false,
       stargazers_count: 7,
       forks_count: 3,
-      languages_url: "https://api.github.test/repos/101/languages",
+      languages_url: "https://api.github.com/repos/101/languages",
     },
   ];
 
@@ -215,9 +215,11 @@ test("fetchGithubSnapshot uses a single GraphQL request when a token is provided
   );
 });
 
-test("fetchGithubSnapshot falls back to REST when GraphQL fails with a token", async () => {
+test("authenticated REST fallback skips off-origin language URLs", async () => {
+  const requests = [];
   const fetchImpl = async (url, init) => {
     const value = String(url);
+    requests.push({ url: new URL(value), redirect: init.redirect });
     if (init?.method === "POST") {
       return jsonResponse({ message: "Bad credentials" }, 401);
     }
@@ -234,7 +236,14 @@ test("fetchGithubSnapshot falls back to REST when GraphQL fails with a token", a
           fork: false,
           stargazers_count: 1,
           forks_count: 0,
-          languages_url: "https://api.github.test/repos/1/languages",
+          languages_url: "https://api.github.com/repos/1/languages",
+        },
+        {
+          id: 2,
+          fork: false,
+          stargazers_count: 0,
+          forks_count: 0,
+          languages_url: "https://example.invalid/languages",
         },
       ]);
     }
@@ -252,7 +261,9 @@ test("fetchGithubSnapshot falls back to REST when GraphQL fails with a token", a
     warn: (message) => warnings.push(message),
   });
 
-  assert.equal(snapshot.publicRepositoryCount, 1);
+  assert.equal(snapshot.publicRepositoryCount, 2);
+  assert.ok(requests.every(({ url, redirect }) => url.origin === "https://api.github.com" && redirect === "error"));
+  assert.ok(warnings.some(message => message.includes("outside the GitHub API origin")));
   assert.equal(snapshot.languages[0].name, "Python");
   assert.equal(
     warnings.some((message) => message.includes("falling back to REST")),
@@ -304,7 +315,7 @@ test("fetchGithubSnapshot skips individual language failures instead of failing 
           fork: false,
           stargazers_count: 1,
           forks_count: 0,
-          languages_url: "https://api.github.test/repos/1/languages",
+          languages_url: "https://api.github.com/repos/1/languages",
         },
         {
           id: 2,
@@ -312,7 +323,7 @@ test("fetchGithubSnapshot skips individual language failures instead of failing 
           fork: false,
           stargazers_count: 2,
           forks_count: 1,
-          languages_url: "https://api.github.test/repos/2/languages",
+          languages_url: "https://api.github.com/repos/2/languages",
         },
       ]);
     }
@@ -365,7 +376,7 @@ test("fetchGithubSnapshot rejects when every language fetch fails", async () => 
           fork: false,
           stargazers_count: 1,
           forks_count: 0,
-          languages_url: "https://api.github.test/repos/1/languages",
+          languages_url: "https://api.github.com/repos/1/languages",
         },
       ]);
     }

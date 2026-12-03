@@ -49,6 +49,9 @@ function responseError(url, response) {
 }
 
 async function requestJson(fetchImpl, url, token) {
+  if (new URL(url).origin !== API_ROOT) {
+    throw new Error("Skipped a URL outside the GitHub API origin");
+  }
   const headers = {
     Accept: "application/vnd.github+json",
     "User-Agent": "ApexYash11-portfolio-stats",
@@ -56,7 +59,7 @@ async function requestJson(fetchImpl, url, token) {
   };
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const response = await fetchImpl(url, { headers });
+  const response = await fetchImpl(url, { headers, redirect: "error" });
   if (!response.ok) throw responseError(url, response);
   return response.json();
 }
@@ -224,9 +227,11 @@ function parseContributionsCollection(collection) {
   };
 }
 
-async function graphqlRequest(fetchImpl, url, token, body) {
+async function graphqlRequest(fetchImpl, token, body) {
+  const url = `${API_ROOT}/graphql`;
   const response = await fetchImpl(url, {
     method: "POST",
+    redirect: "error",
     headers: {
       Authorization: `Bearer ${token}`,
       "User-Agent": "ApexYash11-portfolio-stats",
@@ -243,7 +248,7 @@ async function graphqlRequest(fetchImpl, url, token, body) {
 async function fetchContributions({ fetchImpl, username, token, warn }) {
   if (!token) return null;
   try {
-    const data = await graphqlRequest(fetchImpl, "https://api.github.com/graphql", token, {
+    const data = await graphqlRequest(fetchImpl, token, {
       query: CONTRIBUTIONS_QUERY,
       variables: { login: username },
     });
@@ -372,7 +377,7 @@ async function fetchGithubSnapshotGraphQL({ fetchImpl, username, token, warn, no
   let cursor = null;
 
   for (let page = 1; ; page += 1) {
-    const data = await graphqlRequest(fetchImpl, "https://api.github.com/graphql", token, {
+    const data = await graphqlRequest(fetchImpl, token, {
       query: snapshotQuery(username),
       variables: { login: username, cursor },
     });

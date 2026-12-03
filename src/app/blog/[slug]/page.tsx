@@ -48,7 +48,7 @@ export async function generateMetadata({
     return undefined;
   }
 
-  let {
+  const {
     title,
     publishedAt: publishedTime,
     summary: description,
@@ -66,6 +66,8 @@ export async function generateMetadata({
       description,
       type: "article",
       publishedTime,
+      modifiedTime: post.updatedAt,
+      authors: [DATA.url],
       url: `${DATA.url}/blog/${slug}`,
       ...(image && {
         images: [
@@ -121,15 +123,18 @@ export default async function Blog({
     "@type": "BlogPosting",
     headline: post.title,
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
+    dateModified: post.updatedAt ?? post.publishedAt,
     description: post.summary,
     image: post.image
       ? `${DATA.url}${post.image}`
       : `${DATA.url}/blog/${slug}/opengraph-image`,
     url: `${DATA.url}/blog/${slug}`,
+    mainEntityOfPage: `${DATA.url}/blog/${slug}`,
     author: {
       "@type": "Person",
+      "@id": `${DATA.url}/#yash`,
       name: DATA.name,
+      url: DATA.url,
     },
   }).replace(/</g, "\\u003c");
 

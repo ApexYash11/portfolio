@@ -16,12 +16,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) return {};
+  const title = `${study.title} — Case Study`;
+  const url = `/case-study/${slug}`;
+  const project = DATA.projects.find((item) => item.links.some((link) => link.href === url));
+  const image = project?.image || "/og-image.jpg";
   return {
-    title: `${study.title} — Case Study`,
+    title,
     description: study.summary,
-    alternates: {
-      canonical: `/case-study/${slug}`,
-    },
+    alternates: { canonical: url },
+    openGraph: { title, description: study.summary, url, type: "article", authors: [DATA.url], images: [image] },
+    twitter: { title, description: study.summary, card: "summary_large_image", images: [image] },
   };
 }
 

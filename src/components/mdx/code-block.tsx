@@ -34,30 +34,38 @@ function getCodeDetails(children: React.ReactNode) {
   };
 }
 
-async function ensureMermaid() {
-  if (typeof window === "undefined") return null;
+type MermaidRenderer = {
+  initialize(config: { startOnLoad: boolean; securityLevel: "strict" }): void;
+  render(id: string, text: string): Promise<{ svg: string }>;
+};
 
-  const existing = (window as typeof window & { mermaid?: any }).mermaid;
-  if (existing) return existing;
+let mermaidLoader: Promise<MermaidRenderer> | undefined;
 
-  await new Promise<void>((resolve, reject) => {
+function ensureMermaid() {
+  if (mermaidLoader) return mermaidLoader;
+  mermaidLoader = new Promise<MermaidRenderer>((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = "https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js";
-    script.async = true;
-    script.onload = () => resolve();
+    script.src = "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js";
+    script.integrity = "sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO";
+    script.crossOrigin = "anonymous";
+    script.onload = () => {
+      const renderer = (window as Window & { mermaid?: MermaidRenderer }).mermaid;
+      if (!renderer) return reject(new Error("Mermaid unavailable"));
+      renderer.initialize({ startOnLoad: false, securityLevel: "strict" });
+      resolve(renderer);
+    };
     script.onerror = () => reject(new Error("Failed to load Mermaid"));
     document.head.appendChild(script);
+  }).catch(error => {
+    mermaidLoader = undefined;
+    throw error;
   });
-
-  return (window as typeof window & { mermaid?: any }).mermaid ?? null;
+  return mermaidLoader;
 }
-
-type MermaidStatus = "loading" | "ready" | "error";
 
 export function CodeBlock({ children, ...props }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
-  const [mermaidStatus, setMermaidStatus] = useState<MermaidStatus>("loading");
-  const [mermaidHtml, setMermaidHtml] = useState("");
+  const [diagramResult, setDiagramResult] = useState<{ code: string; src: string | null } | null>(null);
   const [renderState, setRenderState] = useState<{
     html: string;
     className: string;
@@ -65,42 +73,32 @@ export function CodeBlock({ children, ...props }: CodeBlockProps) {
   }>({ html: "", className: "", title: null });
   const { html, className: codeClassName, title: codeTitle } = renderState;
   const preRef = useRef<HTMLPreElement>(null);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const codeDetails = getCodeDetails(children);
   const { text: codeText, language: lang, title: nextTitle, className: nextClassName } = codeDetails;
+  const diagram = diagramResult?.code === codeText ? diagramResult : null;
 
   useEffect(() => {
     if (lang === "mermaid") {
-      setMermaidStatus("loading");
-      setMermaidHtml("");
-
-      timeoutRef.current = setTimeout(() => {
-        setMermaidStatus("error");
-      }, 5000);
-
+      let active = true;
       void ensureMermaid()
-        .then((mermaid) => {
-          if (!mermaid) throw new Error("Mermaid not available");
-          mermaid.initialize({ startOnLoad: false, securityLevel: "loose" });
-          return mermaid.render(`mermaid-${Math.random().toString(36).slice(2)}`, codeText);
-        })
-        .then(({ svg }: { svg: string }) => {
-          if (timeoutRef.current) clearTimeout(timeoutRef.current);
-          setMermaidHtml(svg);
-          setMermaidStatus("ready");
+        .then(mermaid => mermaid.render(`mermaid-${Math.random().toString(36).slice(2)}`, codeText))
+        .then(({ svg }) => {
+          if (!active) return;
+          // Mermaid emits HTML-serialized labels. A standalone SVG image needs XML.
+          const document = new DOMParser().parseFromString(svg, "text/html");
+          const diagram = document.querySelector("svg");
+          if (!diagram) throw new Error("Diagram SVG missing");
+          const xml = new XMLSerializer().serializeToString(diagram);
+          setDiagramResult({ code: codeText, src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(xml)}` });
         })
         .catch(() => {
-          if (timeoutRef.current) clearTimeout(timeoutRef.current);
-          setMermaidStatus("error");
+          if (active) setDiagramResult({ code: codeText, src: null });
         });
 
       return () => {
-        if (timeoutRef.current) clearTimeout(timeoutRef.current);
+        active = false;
       };
     }
-
-    setMermaidStatus("loading");
-    setMermaidHtml("");
 
     void codeToHtml(codeText, {
       lang: lang as any,
@@ -145,12 +143,12 @@ export function CodeBlock({ children, ...props }: CodeBlockProps) {
               {codeDetails.title}
             </div>
           )}
-          {mermaidStatus === "ready" ? (
-            <div
-              className="p-4 overflow-x-auto"
-              dangerouslySetInnerHTML={{ __html: mermaidHtml }}
-            />
-          ) : mermaidStatus === "error" ? (
+          {diagram?.src ? (
+            <div className="p-4 overflow-x-auto">
+              {/* eslint-disable-next-line @next/next/no-img-element -- Render the diagram as an isolated SVG image. */}
+              <img src={diagram.src} alt={codeDetails.title ?? "Article diagram"} className="w-full h-auto" />
+            </div>
+          ) : diagram ? (
             <div className="p-4 text-sm text-muted-foreground">
               Diagram unavailable
             </div>
