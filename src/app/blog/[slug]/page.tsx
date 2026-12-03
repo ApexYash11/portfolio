@@ -7,18 +7,8 @@ import { MDXContent } from "@content-collections/mdx/react";
 import { mdxComponents } from "@/mdx-components";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { extractToc, readMarkdownFile } from "@/lib/article-markdown";
 import { MarkdownRenderer } from "@/components/mdx/markdown-renderer";
 import { TableOfContents } from "@/components/blog/table-of-contents";
-import { join } from "path";
-
-const DOC_BACKED_BLOGS: Record<string, string> = {
-  "deep-agents": join("old-site", "docs", "deepagents", "deep_agents_complete.md"),
-  "mcp": join("old-site", "docs", "mcp", "mcp_blog_plan.md"),
-  "rag-langsmith": join("old-site", "docs", "langsmith-rag", "rag_langsmith_blog_plan.md"),
-  "llm-evals": join("old-site", "docs", "llm evals", "llmeval.md"),
-};
-
 function getSortedPosts() {
   return [...allPosts].sort((a, b) => {
     if (new Date(a.publishedAt) > new Date(b.publishedAt)) {
@@ -108,12 +98,8 @@ export default async function Blog({
 
   const previousPost = currentIndex > 0 ? sortedPosts[currentIndex - 1] : null;
   const nextPost = currentIndex < sortedPosts.length - 1 ? sortedPosts[currentIndex + 1] : null;
-  const docsRelativePath = DOC_BACKED_BLOGS[slug];
-  const isDocBackedPost = Boolean(docsRelativePath);
-  const docBackedMarkdown = isDocBackedPost
-    ? readMarkdownFile(join(process.cwd(), docsRelativePath))
-    : "";
-  const tocItems = isDocBackedPost ? extractToc(docBackedMarkdown) : [];
+  const { tocItems, mdx } = post;
+  const hasArticleNav = mdx === null;
 
   const getSlug = (post: (typeof sortedPosts)[0]) =>
     post._meta.path.replace(/\.mdx$/, "");
@@ -138,11 +124,11 @@ export default async function Blog({
     },
   }).replace(/</g, "\\u003c");
 
-  const blogShellClassName = isDocBackedPost
+  const blogShellClassName = hasArticleNav
     ? "relative left-1/2 w-screen -translate-x-1/2 px-6 sm:px-8"
     : "";
 
-  const blogInnerClassName = isDocBackedPost
+  const blogInnerClassName = hasArticleNav
     ? "mx-auto w-full max-w-6xl"
     : "";
 
@@ -168,7 +154,7 @@ export default async function Blog({
               {post.title}
             </h1>
             <p className="text-sm text-muted-foreground">
-              {formatDate(post.publishedAt)} · {post.readTime} min read
+              {formatDate(post.publishedAt)} Â· {post.readTime} min read
             </p>
           </div>
           <div className="my-6 flex w-full items-center">
@@ -182,7 +168,7 @@ export default async function Blog({
               }}
             />
           </div>
-          {isDocBackedPost ? (
+          {hasArticleNav ? (
         <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
           <div className="min-w-0">
             {tocItems.length > 0 && (
@@ -210,7 +196,7 @@ export default async function Blog({
               </details>
             )}
             <article className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-              <MarkdownRenderer markdown={docBackedMarkdown} />
+              <MarkdownRenderer markdown={post.content} />
             </article>
           </div>
 
@@ -227,7 +213,7 @@ export default async function Blog({
         </div>
       ) : (
         <article className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-          <MDXContent code={post.mdx} components={mdxComponents} />
+          <MDXContent code={mdx} components={mdxComponents} />
         </article>
       )}
 

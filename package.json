@@ -9,7 +9,6 @@
   },
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/github-stats.mjs",
     "build": "next build",
     "start": "next start",
     "stats:refresh": "node scripts/github-stats.mjs",
@@ -65,9 +64,14 @@
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.2",
     "eslint-config-next": "16.5.0",
+    "hast-util-to-string": "3.0.1",
     "postcss": "^8.5.34",
+    "remark-parse": "11.0.0",
+    "remark-rehype": "11.1.2",
     "sharp": "^0.35.6",
     "typescript": "^5.9.3",
+    "unified": "11.0.5",
+    "unist-util-visit": "5.2.0",
     "zod": "^4.6.7"
   }
 }

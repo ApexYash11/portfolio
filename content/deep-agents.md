@@ -1,24 +1,11 @@
 ---
 title: "Deep Agents: Why Most AI Agents Are Shallow (And How to Fix It)"
-date: "2026-01-24"
+publishedAt: "2026-01-24"
+summary: "A complete guide to building AI agents that actually plan, delegate, and remember. Learn the architecture behind Claude Code, Deep Research, and how to build production-ready deep agents with LangChain."
 author: "Yash Maheshwari"
-tags:
-  [
-    "Deep Agents",
-    "LangChain",
-    "LangGraph",
-    "AI Agents",
-    "LLMs",
-    "Context Engineering",
-    "Multi-Agent Systems",
-    "Claude Code",
-  ]
-description: "A complete guide to building AI agents that actually plan, delegate, and remember. Learn the architecture behind Claude Code, Deep Research, and how to build production-ready deep agents with LangChain."
-readTime: "22 min"
-coverImage: "../assets/images/deep-agents-hero.png"
 ---
 
-![Deep Agents Architecture](../assets/images/deep-agents-hero.png)
+![Deep Agents Architecture](/images-deep-agents/deep-agents-hero.webp)
 
 A complete guide to building AI agents that actually plan, delegate, and remember. Learn the architecture behind Claude Code, Deep Research, and how to build production-ready deep agents with LangChain.
 
@@ -117,7 +104,7 @@ Applications like Claude Code, OpenAI's Deep Research, and Manus have proven thi
 
 ## What Makes an Agent "Deep"?
 
-![The Four Pillars of Deep Agents](../assets/images/four-pillars.png)
+![The Four Pillars of Deep Agents](/images-deep-agents/four-pillars.webp)
 
 Let me show you the difference in code.
 
@@ -314,7 +301,7 @@ graph TB
 
 ### Shallow vs Deep: Side by Side
 
-![Shallow vs Deep Agent Workflow Comparison](../assets/images/workflow-comparison.png)
+![Shallow vs Deep Agent Workflow Comparison](/images-deep-agents/workflow-comparison.webp)
 
 | Capability                 | Shallow Agent                  | Deep Agent                     |
 | -------------------------- | ------------------------------ | ------------------------------ |
@@ -846,6 +833,8 @@ result = agent.internet_search("quantum computing")
 
 # Without eviction:
 # Those 40k tokens stay in context forever
+````
+
 ```mermaid
 graph TD
     Main([Main Agent<br/>Orchestrator])
@@ -891,7 +880,7 @@ This is context engineering in action.
 
 ## Pillar 3: Subagents
 
-![Subagent Delegation Architecture](../assets/images/subagent-delegation.png)
+![Subagent Delegation Architecture](/images-deep-agents/subagent-delegation.webp)
 
 Imagine you are a project manager with a complex deadline. You could do all the work yourself, or you could delegate to specialists.
 
@@ -1266,6 +1255,8 @@ For complex tasks (multi-step):
    - Mark completed steps
    - Add new steps based on research
    - Adapt based on learnings
+"""
+````
 
 This prompt structure ensures agents think before acting, adapt as they learn, and manage context effectively.
 
@@ -1485,13 +1476,11 @@ graph LR
     style Core fill:#4a90e2
 ```
 
-````
-
 ---
 
 ## Context Engineering: The Hidden Art
 
-![Context Engineering: Filtering Chaos into Focused Context](../assets/images/context-engineering.png)
+![Context Engineering: Filtering Chaos into Focused Context](/images-deep-agents/context-engineering.webp)
 
 LangChain's blog calls this "the delicate art and science of filling the context window with just the right information for the next step."
 
@@ -2040,7 +2029,7 @@ async for chunk in agent.astream({
 
 ## Deep Agents vs Traditional Agents
 
-![Cost vs Reliability Trade-off](../assets/images/cost-quality.png)
+![Cost vs Reliability Trade-off](/images-deep-agents/cost-quality.webp)
 
 Let me show you the real differences.
 
@@ -3137,7 +3126,7 @@ Most importantly: ship it. The perfect agent architecture does not exist. The on
 
 - [LangChain YouTube](https://www.youtube.com/@LangChain)
 - [DeepLearning.AI: Building Systems with ChatGPT](https://www.deeplearning.ai/short-courses/building-systems-with-chatgpt/)
-- [LangGraph Tutorials](https://www.youtube.com/playlist?list=...)
+- [LangGraph tutorials](https://docs.langchain.com/oss/python/langgraph/quickstart)
 
 ---
 

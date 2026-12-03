@@ -6,7 +6,9 @@ import { Button } from "../ui/button";
 import { codeToHtml } from "shiki/bundle/web";
 import { cn } from "@/lib/utils";
 
-type CodeBlockProps = ComponentProps<"pre">;
+type CodeBlockProps = ComponentProps<"pre"> & {
+  source?: { text: string; className: string };
+};
 
 function extractLanguage(className?: string): string {
   if (!className) return "plaintext";
@@ -63,7 +65,7 @@ function ensureMermaid() {
   return mermaidLoader;
 }
 
-export function CodeBlock({ children, ...props }: CodeBlockProps) {
+export function CodeBlock({ children, source, ...props }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
   const [diagramResult, setDiagramResult] = useState<{ code: string; src: string | null } | null>(null);
   const [renderState, setRenderState] = useState<{
@@ -73,7 +75,9 @@ export function CodeBlock({ children, ...props }: CodeBlockProps) {
   }>({ html: "", className: "", title: null });
   const { html, className: codeClassName, title: codeTitle } = renderState;
   const preRef = useRef<HTMLPreElement>(null);
-  const codeDetails = getCodeDetails(children);
+  const codeDetails = source
+    ? { ...source, language: extractLanguage(source.className), title: null }
+    : getCodeDetails(children);
   const { text: codeText, language: lang, title: nextTitle, className: nextClassName } = codeDetails;
   const diagram = diagramResult?.code === codeText ? diagramResult : null;
 

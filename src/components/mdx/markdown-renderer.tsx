@@ -1,25 +1,30 @@
 import ReactMarkdown from "react-markdown";
+import { toString } from "hast-util-to-string";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import { CodeBlock } from "@/components/mdx/code-block";
-import { stripFrontmatter } from "@/lib/article-markdown";
 
 type MarkdownRendererProps = {
   markdown: string;
 };
 
 export function MarkdownRenderer({ markdown }: MarkdownRendererProps) {
-  const body = stripFrontmatter(markdown);
-
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
       rehypePlugins={[rehypeSlug]}
       components={{
-        pre: (props) => <CodeBlock {...props} />,
+        pre: ({ node, children, ...props }) => {
+          const code = node?.children.find(child => child.type === "element" && child.tagName === "code");
+          const source = code?.type === "element" ? {
+            text: toString(code),
+            className: String(code.properties.className ?? ""),
+          } : undefined;
+          return <CodeBlock {...props} source={source}>{children}</CodeBlock>;
+        },
       }}
     >
-      {body}
+      {markdown}
     </ReactMarkdown>
   );
 }

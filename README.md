@@ -24,7 +24,9 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
-Edit [`src/data/resume.tsx`](./src/data/resume.tsx) to customize all content.
+Edit [`src/data/resume.tsx`](./src/data/resume.tsx) for portfolio details. Each article in [`content/`](./content) contains its metadata and published text. Markdown posts get a table of contents. MDX posts can use React components.
+
+`pnpm build` uses the committed GitHub stats snapshot. To update it, run `pnpm stats:refresh`, review the change to `src/data/github-stats.json`, and commit it. Vercel publishes `main` automatically. The GitHub Pages backup can be deployed manually from Actions.
 
 ## License
 

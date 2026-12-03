@@ -1,4 +1,10 @@
-import { readFileSync } from "fs";
+import { toString } from "hast-util-to-string";
+import rehypeSlug from "rehype-slug";
+import remarkGfm from "remark-gfm";
+import remarkParse from "remark-parse";
+import remarkRehype from "remark-rehype";
+import { unified } from "unified";
+import { visit } from "unist-util-visit";
 
 export type TocItem = {
   level: number;
@@ -6,55 +12,17 @@ export type TocItem = {
   id: string;
 };
 
-export function stripFrontmatter(markdown: string) {
-  return markdown.replace(/^---\s*[\r\n]+[\s\S]*?[\r\n]+---\s*[\r\n]*/, "");
-}
+const processor = unified().use(remarkParse).use(remarkGfm).use(remarkRehype).use(rehypeSlug);
 
-export function slugifyText(text: string) {
-  return text
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");
-}
-
-function cleanHeadingText(text: string) {
-  return text
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1")
-    .replace(/[*_`]/g, "")
-    .replace(/<br\s*\/?>(\s*)/gi, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-export function extractToc(markdown: string) {
-  const body = stripFrontmatter(markdown);
-  const toc: TocItem[] = [];
-
-  for (const line of body.split(/\r?\n/)) {
-    const match = /^(#{2,4})\s+(.+)$/.exec(line);
-    if (!match) continue;
-
-    const level = match[1].length;
-    const text = cleanHeadingText(match[2]);
-
-    if (!text || /^table of contents$/i.test(text)) {
-      continue;
+export function extractToc(markdown: string): TocItem[] {
+  const tree = processor.runSync(processor.parse(markdown));
+  const items: TocItem[] = [];
+  visit(tree, "element", (heading) => {
+    if (!/^h[2-4]$/.test(heading.tagName)) return;
+    const text = toString(heading).trim();
+    if (text && text.toLowerCase() !== "table of contents" && typeof heading.properties.id === "string") {
+      items.push({ level: Number(heading.tagName.slice(1)), text, id: heading.properties.id });
     }
-
-    toc.push({
-      level,
-      text,
-      id: slugifyText(text),
-    });
-  }
-
-  return toc;
-}
-
-export function readMarkdownFile(filePath: string) {
-  return readFileSync(filePath, "utf8");
+  });
+  return items;
 }

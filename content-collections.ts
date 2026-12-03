@@ -3,11 +3,12 @@ import { compileMDX } from "@content-collections/mdx";
 import remarkGfm from "remark-gfm";
 import { z } from "zod";
 import { remarkCodeMeta } from "./src/lib/remark-code-meta";
+import { extractToc } from "./src/lib/article-markdown";
 
 const posts = defineCollection({
     name: "posts",
     directory: "content",
-    include: "**/*.mdx",
+    include: "**/*.{md,mdx}",
     schema: z.object({
         title: z.string(),
         publishedAt: z.string(),
@@ -18,13 +19,14 @@ const posts = defineCollection({
         content: z.string(),
     }),
     transform: async (document, context) => {
-        const mdx = await compileMDX(context, document, {
-            remarkPlugins: [remarkGfm, remarkCodeMeta],
-        });
+        const mdx = document._meta.extension === "mdx"
+            ? await compileMDX(context, document, { remarkPlugins: [remarkGfm, remarkCodeMeta] })
+            : null;
         const wordCount = document.content.trim().split(/\s+/).length;
         const readTime = Math.max(1, Math.ceil(wordCount / 200));
         return {
-        ...document,
+            ...document,
+            tocItems: mdx === null ? extractToc(document.content) : [],
             readTime,
             mdx,
         };

@@ -1,3 +1,11 @@
+---
+title: "RAG Systems in Production: From 40% Accuracy to 95% with LangSmith"
+publishedAt: "2026-02-16"
+summary: "Follow a wrong answer through a LangSmith trace to see which passages the retriever picked."
+image: "/images-rag-langsmith/cover_image_rag.jpg"
+author: "Yash Maheshwari"
+---
+
 **Title:** "RAG Systems in Production: From 40% Accuracy to 95% with LangSmith"
 
 **Subtitle:** "How to trace, evaluate, and optimize Retrieval-Augmented Generation pipelines for production deployment"

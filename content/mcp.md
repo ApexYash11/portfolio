@@ -1,3 +1,11 @@
+---
+title: "Model Context Protocol (MCP): The Universal Bridge for AI Applications"
+publishedAt: "2026-01-28"
+summary: "Discover how the Model Context Protocol (MCP) simplifies AI integrations. Learn why N×M integration problems become N+M solutions, and how to implement MCP in your AI applications."
+image: "/images-mcp/connection.jpg"
+author: "Yash Maheshwari"
+---
+
 ![MCP Hero](/images-mcp/connection.jpg)
 
 ## The Integration Nightmare
