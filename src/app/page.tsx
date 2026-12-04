@@ -13,6 +13,10 @@ import { CalEmbedInit } from "@/components/cal-embed-init";
 import { BlogCard } from "@/components/blog/blog-card";
 import { ArrowUp, ArrowUpRight, Coffee, Download } from "lucide-react";
 
+export const metadata = {
+  verification: { google: "Us9Muu9OcQuE-eGeENAVlbBd0ZsDd6jo9oFdPYXtlzQ" },
+};
+
 export default async function Page() {
   const sortedPosts = [...allPosts].sort(
     (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
