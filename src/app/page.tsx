@@ -14,6 +14,19 @@ import { BlogCard } from "@/components/blog/blog-card";
 import { ArrowUp, ArrowUpRight, Coffee, Download } from "lucide-react";
 
 export const metadata = {
+  title: { absolute: "Yash Maheshwari | AI/ML Engineer Building Agentic AI" },
+  description:
+    "Explore Yash Maheshwari’s work in agentic AI, backend infrastructure, and RAG systems, plus selected projects, open-source contributions, and writing.",
+  openGraph: {
+    title: "Yash Maheshwari | AI/ML Engineer Building Agentic AI",
+    description:
+      "Explore Yash Maheshwari’s work in agentic AI, backend infrastructure, and RAG systems, plus selected projects, open-source contributions, and writing.",
+  },
+  twitter: {
+    title: "Yash Maheshwari | AI/ML Engineer Building Agentic AI",
+    description:
+      "Explore Yash Maheshwari’s work in agentic AI, backend infrastructure, and RAG systems, plus selected projects, open-source contributions, and writing.",
+  },
   verification: { google: "Us9Muu9OcQuE-eGeENAVlbBd0ZsDd6jo9oFdPYXtlzQ" },
 };
 

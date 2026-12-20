@@ -1,7 +1,9 @@
 ---
 title: "RAG Systems in Production: From 40% Accuracy to 95% with LangSmith"
+seoTitle: "How to Evaluate RAG with LangSmith: Tracing & Testing | Yash Maheshwari"
 publishedAt: "2026-02-16"
 summary: "Follow a wrong answer through a LangSmith trace to see which passages the retriever picked."
+seoDescription: "Learn how to trace RAG pipelines, evaluate answer quality, and debug production chains with LangSmith in this practical guide to RAG testing."
 image: "/images-rag-langsmith/cover_image_rag.jpg"
 author: "Yash Maheshwari"
 ---

@@ -1,7 +1,9 @@
 ---
 title: "LLM Evaluation: Your AI Looks Great in Testing But That Means Nothing"
+seoTitle: "LLM Evaluation: Testing, LLM-as-Judge & A/B Tests | Yash Maheshwari"
 publishedAt: "2026-06-19"
 summary: "How do you catch a support bot giving the right answer for the wrong subscription tier?"
+seoDescription: "Build a practical LLM evaluation system with unit tests, human review, LLM-as-Judge, and A/B testing. Learn how to measure model quality beyond demos."
 author: "Yash Maheshwari"
 ---
 
