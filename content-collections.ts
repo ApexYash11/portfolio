@@ -12,10 +12,12 @@ const posts = defineCollection({
     include: "**/*.{md,mdx}",
     schema: z.object({
         title: z.string(),
+        seoTitle: z.string().optional(),
         publishedAt: z.string(),
         updatedAt: z.string().optional(),
         author: z.string().optional(),
         summary: z.string(),
+        seoDescription: z.string().optional(),
         image: z.string().optional(),
         content: z.string(),
     }),

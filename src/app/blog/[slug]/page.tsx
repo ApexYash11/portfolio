@@ -43,18 +43,19 @@ export async function generateMetadata({
   const {
     title,
     publishedAt: publishedTime,
-    summary: description,
     image,
   } = post;
+  const seoTitle = post.seoTitle ?? title;
+  const description = post.seoDescription ?? post.summary;
 
   return {
-    title,
+    title: { absolute: seoTitle },
     description,
     alternates: {
       canonical: `/blog/${slug}`,
     },
     openGraph: {
-      title,
+      title: seoTitle,
       description,
       type: "article",
       publishedTime,
@@ -71,7 +72,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: seoTitle,
       description,
       ...(image && {
         images: [`${DATA.url}${image}`],
