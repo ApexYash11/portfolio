@@ -8,6 +8,7 @@ import StatsSection from "@/components/section/stats-section";
 import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
 import OpenSourceSection from "@/components/section/open-source-section";
+import ProjectDemosSection from "@/components/section/project-demos-section";
 import { allPosts } from "content-collections";
 import { CalEmbedInit } from "@/components/cal-embed-init";
 import { BlogCard } from "@/components/blog/blog-card";
@@ -48,11 +49,13 @@ export default async function Page() {
           <p className="hero-description">
             Hey, I’m Yash. Surat is home, and I’m in Bangalore these days. Glad you’re here.
           </p>
+          <p className="hero-builds">
+            I build agentic AI systems, backend services, and retrieval workflows.
+          </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <a className="hero-link" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
               Download Resume <Download size={15} aria-hidden />
             </a>
-            <a className="hero-link" href={`mailto:${DATA.contact.email}`}>Email</a>
           </div>
         </div>
         <figure className="hero-portrait" data-reveal>
@@ -72,84 +75,11 @@ export default async function Page() {
         <div className="bio-prose" data-reveal><Markdown>{DATA.summary}</Markdown></div>
       </section>
       <ProjectsSection />
+      <ProjectDemosSection />
       <section id="work" className="section-rail">
         <h2>Work experience</h2>
         <WorkSection />
       </section>
-      <section id="open-source">
-        <OpenSourceSection />
-      </section>
-      <section id="education" className="section-rail">
-        <h2>Education</h2>
-        <div className="flex flex-col gap-8">
-          {DATA.education.map(education => (
-            <div key={education.school} data-reveal className="flex flex-wrap items-center gap-x-3 gap-y-1 justify-between">
-              <div className="flex items-center gap-x-3 min-w-0 grow basis-[15rem]">
-                {education.logoUrl ? (
-                  <img
-                    src={education.logoUrl}
-                    alt={education.school}
-                    className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
-                  />
-                ) : (
-                  <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
-                )}
-                <div className="min-w-0 flex-1 flex flex-col gap-0.5">
-                  <div className="leading-snug font-semibold">
-                    {education.school}
-                  </div>
-                  <div className="font-sans text-sm text-muted-foreground">
-                    {education.degree}
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground sm:text-right shrink-0 ml-11 sm:ml-0">
-                <span>
-                  {education.start} - {education.end}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section id="skills" className="section-rail">
-        <h2>Skills</h2>
-        <div className="flex flex-col gap-6">
-          {DATA.skillGroups.map(group => (
-            <div key={group.title} data-reveal>
-              <div className="mb-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <h3 className="text-sm font-semibold tracking-tight text-muted-foreground">
-                  {group.title}
-                </h3>
-                {"caseStudy" in group && (
-                  <Link href={group.caseStudy.href} className="inline-flex items-center gap-1 text-sm text-primary underline underline-offset-4">
-                    {group.caseStudy.label}<ArrowUpRight size={14} aria-hidden />
-                  </Link>
-                )}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="flex items-center gap-2 border-b border-border py-1 pr-3"
-                  >
-                    {skill.icon && (
-                      <skill.icon
-                        aria-hidden="true"
-                        className="size-4 rounded overflow-hidden object-contain"
-                        style={skill.color ? { color: skill.color, fill: skill.color } : undefined}
-                      />
-                    )}
-                    <span className="text-foreground text-sm">{skill.name}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-      <StatsSection />
-
       <section id="writing" className="section-rail">
         <h2>Latest writing</h2>
         <div>
@@ -168,15 +98,90 @@ export default async function Page() {
           </Link>
         </div>
       </section>
+      <section id="open-source">
+        <OpenSourceSection />
+      </section>
+      <section id="background" className="section-rail" aria-labelledby="background-title">
+        <h2 id="background-title">Background</h2>
+        <details className="background-disclosure">
+          <summary>
+            Education, skills, and GitHub activity
+            <span className="background-hint">Open background details</span>
+          </summary>
+          <div className="background-content">
+            <section id="education" className="background-subsection">
+              <h3>Education</h3>
+              <div className="flex flex-col gap-6">
+                {DATA.education.map(education => (
+                  <div key={education.school} data-reveal className="flex flex-wrap items-center gap-x-3 gap-y-1 justify-between">
+                    <div className="flex items-center gap-x-3 min-w-0 grow basis-[15rem]">
+                      {education.logoUrl ? (
+                        <img
+                          src={education.logoUrl}
+                          alt=""
+                          className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
+                        />
+                      ) : (
+                        <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
+                      )}
+                      <div className="min-w-0 flex-1 flex flex-col gap-0.5">
+                        <div className="leading-snug font-semibold">{education.school}</div>
+                        <div className="font-sans text-sm text-muted-foreground">{education.degree}</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground sm:text-right shrink-0 ml-11 sm:ml-0">
+                      <span>{education.start} - {education.end}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+            <section id="skills" className="background-subsection">
+              <h3>Skills</h3>
+              <div className="flex flex-col gap-6">
+                {DATA.skillGroups.map(group => (
+                  <div key={group.title} data-reveal>
+                    <div className="mb-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                      <h4 className="text-sm font-semibold tracking-tight text-muted-foreground">
+                        {group.title}
+                      </h4>
+                      {"caseStudy" in group && (
+                        <Link href={group.caseStudy.href} className="inline-flex items-center gap-1 text-sm text-primary underline underline-offset-4">
+                          {group.caseStudy.label}<ArrowUpRight size={14} aria-hidden />
+                        </Link>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {group.skills.map((skill) => (
+                        <div
+                          key={skill.name}
+                          className="flex items-center gap-2 border-b border-border py-1 pr-3"
+                        >
+                          {skill.icon && (
+                            <skill.icon
+                              aria-hidden="true"
+                              className="size-4 rounded overflow-hidden object-contain"
+                              style={skill.color ? { color: skill.color, fill: skill.color } : undefined}
+                            />
+                          )}
+                          <span className="text-foreground text-sm">{skill.name}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+            <StatsSection />
+          </div>
+        </details>
+      </section>
 
       <ContactSection />
       <footer id="footer" className="paper-footer">
         <div className="footer-main">
           <div className="min-w-0">
             <p className="footer-name">{firstName} <em>{lastName.join(" ")}</em></p>
-            <a className="footer-email" href={`mailto:${DATA.contact.email}`}>
-              {DATA.contact.email}
-            </a>
           </div>
           <nav aria-label="Social profiles" className="footer-profiles">
             {Object.values(DATA.contact.social).filter(social => social.navbar).map(social => (

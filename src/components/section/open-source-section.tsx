@@ -31,6 +31,14 @@ function formatMergedAt(value?: string) {
   return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 }
 
+function readableTitle(title: string) {
+  const withoutPrefix = title
+    .replace(/^(?:fix|feat|docs|test|refactor|chore|perf|style)(?:\([^)]*\))?:\s*/i, "")
+    .trim();
+
+  return withoutPrefix.charAt(0).toLocaleUpperCase("en-US") + withoutPrefix.slice(1);
+}
+
 export default function OpenSourceSection() {
   const [showAll, setShowAll] = useState(false);
 
@@ -74,8 +82,8 @@ export default function OpenSourceSection() {
       <h2>Open source</h2>
       <div className="min-w-0 space-y-5">
         <p className="text-muted-foreground">
-          My latest merged pull requests. The archive includes {totalMerged} contributions
-          across {repositories.length} open-source projects.
+          Recent merged work from public repositories with at least 200 stars. The archive
+          lists {totalMerged} of my pull requests across {repositories.length} selected projects.
         </p>
         <div>
           {latest.map(({ repository, pr }) => {
@@ -105,7 +113,7 @@ export default function OpenSourceSection() {
                   rel="noopener noreferrer"
                   className="mt-2 block text-sm font-medium text-foreground/90 transition-colors hover:text-primary break-words"
                 >
-                  {pr.title}
+                  {readableTitle(pr.title)}
                 </a>
                 {notes[url] && <p className="mt-1.5 max-w-prose text-base leading-relaxed text-muted-foreground break-words">
                   {notes[url]}
@@ -127,8 +135,7 @@ export default function OpenSourceSection() {
           </button>
         </div>
 
-        {showAll && (
-        <div id="open-source-full-list" className="flex flex-col gap-4">
+        <div id="open-source-full-list" className="flex flex-col gap-4" hidden={!showAll}>
           {repositories.map((repo) => {
             const logo =
               manualLogos[repo.fullName] ??
@@ -197,7 +204,6 @@ export default function OpenSourceSection() {
           );
         })}
       </div>
-      )}
       </div>
     </div>
   );

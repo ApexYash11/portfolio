@@ -4,7 +4,7 @@ import ContributionGraph from "./contribution-graph";
 export default function BentoGrid() {
   const metrics = [
     { label: "Contributions in the past year", value: snapshot.contributions?.totalContributions },
-    { label: "Merged pull requests", value: snapshot.mergedPullRequestCount },
+    { label: "Public merged PRs I authored", value: snapshot.mergedPullRequestCount },
     { label: "Public repositories", value: snapshot.publicRepositoryCount },
   ];
 

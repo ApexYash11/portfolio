@@ -38,15 +38,23 @@ export default function WorkSection() {
 
         const isHeading = (point: string) =>
           /\(#\d+(?:,\s*#\d+)*\)$/.test(point);
+        const featuredContribution =
+          ("featuredContribution" in work && work.featuredContribution) || points[0];
+        const additionalPoints = points.filter(
+          (point) => !featuredContribution || !point.startsWith(featuredContribution),
+        );
         const itemValue = `${work.company}-${work.title}`;
         return (
           <details key={itemValue} className="work-role" data-reveal
-            open={work.end === "Present" && work.title !== "Open Source Contributor"}>
+          >
             <summary>
               <LogoImage src={work.logoUrl} alt="" />
               <span className="work-role-name">
                 <strong>{work.company}</strong>
                 <span>{work.title}</span>
+                {featuredContribution && (
+                  <span className="work-primary">{featuredContribution}</span>
+                )}
               </span>
               <span className="work-dates">{work.start} – {work.end ?? "Present"}</span>
               <ChevronDown className="work-chevron" size={17} aria-hidden />
@@ -58,8 +66,9 @@ export default function WorkSection() {
                   View on GitHub
                 </a>
               )}
-              <ul className="list-disc pl-4 space-y-1 marker:text-muted-foreground">
-                {points.map((point, index) =>
+              {additionalPoints.length > 0 && (
+                <ul className="list-disc pl-4 space-y-1 marker:text-muted-foreground">
+                {additionalPoints.map((point, index) =>
                   isHeading(point) ? (
                     <li
                       key={`${work.company}-${index}`}
@@ -73,7 +82,8 @@ export default function WorkSection() {
                     </li>
                   )
                 )}
-              </ul>
+                </ul>
+              )}
             </div>
           </details>
         );
