@@ -2,111 +2,15 @@
   "username": "ApexYash11",
   "displayName": "Yash Maheshwari",
   "memberSince": 2024,
-  "followers": 21,
-  "publicRepositoryCount": 66,
+  "followers": 22,
+  "publicRepositoryCount": 68,
   "totalStars": 7,
   "totalForks": 4,
   "contributions": {
-    "totalContributions": 1542,
-    "totalPullRequests": 257,
-    "totalIssues": 121,
+    "totalContributions": 1800,
+    "totalPullRequests": 314,
+    "totalIssues": 145,
     "weeks": [
-      {
-        "days": [
-          {
-            "date": "2025-11-30",
-            "count": 6
-          },
-          {
-            "date": "2025-12-01",
-            "count": 2
-          },
-          {
-            "date": "2025-12-02",
-            "count": 1
-          },
-          {
-            "date": "2025-12-03",
-            "count": 0
-          },
-          {
-            "date": "2025-12-04",
-            "count": 0
-          },
-          {
-            "date": "2025-12-05",
-            "count": 0
-          },
-          {
-            "date": "2025-12-06",
-            "count": 1
-          }
-        ]
-      },
-      {
-        "days": [
-          {
-            "date": "2025-12-07",
-            "count": 2
-          },
-          {
-            "date": "2025-12-08",
-            "count": 9
-          },
-          {
-            "date": "2025-12-09",
-            "count": 1
-          },
-          {
-            "date": "2025-12-10",
-            "count": 9
-          },
-          {
-            "date": "2025-12-11",
-            "count": 14
-          },
-          {
-            "date": "2025-12-12",
-            "count": 13
-          },
-          {
-            "date": "2025-12-13",
-            "count": 0
-          }
-        ]
-      },
-      {
-        "days": [
-          {
-            "date": "2025-12-14",
-            "count": 6
-          },
-          {
-            "date": "2025-12-15",
-            "count": 8
-          },
-          {
-            "date": "2025-12-16",
-            "count": 9
-          },
-          {
-            "date": "2025-12-17",
-            "count": 6
-          },
-          {
-            "date": "2025-12-18",
-            "count": 4
-          },
-          {
-            "date": "2025-12-19",
-            "count": 8
-          },
-          {
-            "date": "2025-12-20",
-            "count": 4
-          }
-        ]
-      },
       {
         "days": [
           {
@@ -1375,7 +1279,7 @@
           },
           {
             "date": "2026-09-24",
-            "count": 3
+            "count": 4
           },
           {
             "date": "2026-09-25",
@@ -1495,7 +1399,7 @@
           },
           {
             "date": "2026-10-20",
-            "count": 2
+            "count": 7
           },
           {
             "date": "2026-10-21",
@@ -1687,11 +1591,111 @@
           },
           {
             "date": "2026-12-01",
-            "count": 5
+            "count": 3
           },
           {
             "date": "2026-12-02",
-            "count": 1
+            "count": 15
+          },
+          {
+            "date": "2026-12-03",
+            "count": 32
+          },
+          {
+            "date": "2026-12-04",
+            "count": 55
+          },
+          {
+            "date": "2026-12-05",
+            "count": 30
+          }
+        ]
+      },
+      {
+        "days": [
+          {
+            "date": "2026-12-06",
+            "count": 16
+          },
+          {
+            "date": "2026-12-07",
+            "count": 2
+          },
+          {
+            "date": "2026-12-08",
+            "count": 6
+          },
+          {
+            "date": "2026-12-09",
+            "count": 9
+          },
+          {
+            "date": "2026-12-10",
+            "count": 29
+          },
+          {
+            "date": "2026-12-11",
+            "count": 8
+          },
+          {
+            "date": "2026-12-12",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "days": [
+          {
+            "date": "2026-12-13",
+            "count": 5
+          },
+          {
+            "date": "2026-12-14",
+            "count": 5
+          },
+          {
+            "date": "2026-12-15",
+            "count": 42
+          },
+          {
+            "date": "2026-12-16",
+            "count": 8
+          },
+          {
+            "date": "2026-12-17",
+            "count": 4
+          },
+          {
+            "date": "2026-12-18",
+            "count": 10
+          },
+          {
+            "date": "2026-12-19",
+            "count": 16
+          }
+        ]
+      },
+      {
+        "days": [
+          {
+            "date": "2026-12-20",
+            "count": 16
+          },
+          {
+            "date": "2026-12-21",
+            "count": 12
+          },
+          {
+            "date": "2026-12-22",
+            "count": 15
+          },
+          {
+            "date": "2026-12-23",
+            "count": 11
+          },
+          {
+            "date": "2026-12-24",
+            "count": 8
           }
         ]
       }
@@ -1702,8 +1706,140 @@
       "repo": "agent-orchestrator",
       "fullName": "OrchestratorInc/agent-orchestrator",
       "url": "https://github.com/OrchestratorInc/agent-orchestrator",
-      "stars": 15362,
+      "stars": 16157,
       "prs": [
+        {
+          "id": 12403,
+          "title": "feat(dictation): share language setting across desktop and mobile",
+          "mergedAt": "2026-12-23T21:17:31.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/12403"
+        },
+        {
+          "id": 10653,
+          "title": "fix(workspace): keep Files updates across inaccessible descendants",
+          "mergedAt": "2026-12-23T14:44:45.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/10653"
+        },
+        {
+          "id": 12377,
+          "title": "fix(i18n): translate the dictation language help in nine locales",
+          "mergedAt": "2026-12-23T07:57:35.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/12377"
+        },
+        {
+          "id": 12381,
+          "title": "feat(dictation): expand the GGUF model catalog for multilingual dictation",
+          "mergedAt": "2026-12-23T07:57:09.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/12381"
+        },
+        {
+          "id": 11987,
+          "title": "feat(dictation): overhaul dictation UX across composer, platforms and settings",
+          "mergedAt": "2026-12-21T20:02:48.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/11987"
+        },
+        {
+          "id": 11961,
+          "title": "fix(composer): land the finished dictation transcript at the current caret",
+          "mergedAt": "2026-12-21T17:21:57.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/11961"
+        },
+        {
+          "id": 12057,
+          "title": "fix(chat): report a failed Codex input reply write to the answer caller",
+          "mergedAt": "2026-12-20T18:27:22.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/12057"
+        },
+        {
+          "id": 11811,
+          "title": "feat(windows): add ARM64 desktop build support",
+          "mergedAt": "2026-12-20T15:55:02.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/11811"
+        },
+        {
+          "id": 11906,
+          "title": "fix(chat): attach clipboard images in side chat and keep draft on image insert",
+          "mergedAt": "2026-12-19T18:04:05.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/11906"
+        },
+        {
+          "id": 11695,
+          "title": "fix(modelcatalog): keep ACP effort levels for the selected model",
+          "mergedAt": "2026-12-18T17:50:23.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/11695"
+        },
+        {
+          "id": 11709,
+          "title": "fix(codex): keep a usage-limit reset across sparse rate-limit updates",
+          "mergedAt": "2026-12-18T13:43:01.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/11709"
+        },
+        {
+          "id": 6468,
+          "title": "fix(doctor): probe the spawn-resolved codex binary, not the npm PATH shim",
+          "mergedAt": "2026-12-16T08:25:10.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/6468"
+        },
+        {
+          "id": 9357,
+          "title": "fix(reviewer): launch workspace reviews in the PR checkout",
+          "mergedAt": "2026-12-16T08:23:59.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/9357"
+        },
+        {
+          "id": 11384,
+          "title": "fix(session): give spawn fallback termination its own deadline",
+          "mergedAt": "2026-12-14T19:14:36.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/11384"
+        },
+        {
+          "id": 11092,
+          "title": "fix(systeminstall): resolve managed Windows junctions for ownership",
+          "mergedAt": "2026-12-13T10:51:18.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/11092"
+        },
+        {
+          "id": 10618,
+          "title": "fix: show open-elsewhere notice for Codex active-writer conflicts",
+          "mergedAt": "2026-12-09T19:49:25.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/10618"
+        },
+        {
+          "id": 10684,
+          "title": "Restore Windows Snap Layouts hover on the themed custom title bar",
+          "mergedAt": "2026-12-09T17:47:12.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/10684"
+        },
+        {
+          "id": 9826,
+          "title": "fix(review): skip stale Codex runs before posting",
+          "mergedAt": "2026-12-06T14:00:44.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/9826"
+        },
+        {
+          "id": 9750,
+          "title": "fix(desktop): retire side chats before daemon shutdown",
+          "mergedAt": "2026-12-06T13:44:20.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/9750"
+        },
+        {
+          "id": 9617,
+          "title": "fix(cli): show Paused when creating a disabled automation",
+          "mergedAt": "2026-12-04T15:53:27.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/9617"
+        },
+        {
+          "id": 9476,
+          "title": "fix(review): require the active OpenCode reviewer footer",
+          "mergedAt": "2026-12-03T11:24:15.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/9476"
+        },
+        {
+          "id": 9592,
+          "title": "fix(cli): show Paused for disabled scheduled automations",
+          "mergedAt": "2026-12-03T11:22:21.000Z",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/9592"
+        },
         {
           "id": 6896,
           "title": "fix(cursor,copilot): make AO's generated instruction file actually load",
@@ -2010,7 +2146,7 @@
       "repo": "register",
       "fullName": "is-a-dev/register",
       "url": "https://github.com/is-a-dev/register",
-      "stars": 11962,
+      "stars": 12218,
       "prs": [
         {
           "id": 30259,
@@ -2030,7 +2166,7 @@
       "repo": "OpenBot",
       "fullName": "CopilotKit/OpenBot",
       "url": "https://github.com/CopilotKit/OpenBot",
-      "stars": 14348,
+      "stars": 16762,
       "prs": [
         {
           "id": 625,
@@ -2058,7 +2194,7 @@
       "repo": "NVSentinel",
       "fullName": "NVIDIA/NVSentinel",
       "url": "https://github.com/NVIDIA/NVSentinel",
-      "stars": 455,
+      "stars": 469,
       "prs": [
         {
           "id": 1726,
@@ -2072,7 +2208,7 @@
       "repo": "cognee",
       "fullName": "topoteretes/cognee",
       "url": "https://github.com/topoteretes/cognee",
-      "stars": 33783,
+      "stars": 34158,
       "prs": [
         {
           "id": 4290,
@@ -2086,7 +2222,7 @@
       "repo": "traceroot",
       "fullName": "traceroot-ai/traceroot",
       "url": "https://github.com/traceroot-ai/traceroot",
-      "stars": 1520,
+      "stars": 1722,
       "prs": [
         {
           "id": 1152,
@@ -2100,7 +2236,7 @@
       "repo": "opensre",
       "fullName": "Tracer-Cloud/opensre",
       "url": "https://github.com/Tracer-Cloud/opensre",
-      "stars": 17268,
+      "stars": 18455,
       "prs": [
         {
           "id": 2761,
@@ -2111,24 +2247,24 @@
       ]
     }
   ],
-  "mergedPullRequestCount": 196,
+  "mergedPullRequestCount": 221,
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 203916803,
-      "percentage": 42.1,
+      "bytes": 204679739,
+      "percentage": 41.9,
       "color": "#3178C6"
     },
     {
       "name": "Python",
-      "bytes": 116167711,
-      "percentage": 24,
+      "bytes": 116198961,
+      "percentage": 23.8,
       "color": "#3572A5"
     },
     {
       "name": "JavaScript",
-      "bytes": 53173984,
-      "percentage": 11,
+      "bytes": 53276610,
+      "percentage": 10.9,
       "color": "#F1E05A"
     },
     {
@@ -2140,33 +2276,33 @@
     {
       "name": "Java",
       "bytes": 16772104,
-      "percentage": 3.5,
+      "percentage": 3.4,
       "color": "hsl(26, 55%, 50%)"
     },
     {
       "name": "MDX",
-      "bytes": 13353825,
-      "percentage": 2.8,
+      "bytes": 13276483,
+      "percentage": 2.7,
       "color": "hsl(233, 55%, 50%)"
     },
     {
+      "name": "Rust",
+      "bytes": 8826215,
+      "percentage": 1.8,
+      "color": "hsl(100, 55%, 50%)"
+    },
+    {
       "name": "Shell",
-      "bytes": 6874121,
+      "bytes": 6904222,
       "percentage": 1.4,
       "color": "hsl(144, 55%, 50%)"
     },
     {
-      "name": "Rust",
-      "bytes": 6038145,
-      "percentage": 1.2,
-      "color": "hsl(100, 55%, 50%)"
-    },
-    {
       "name": "Other",
-      "bytes": 15704865,
-      "percentage": 3.2,
+      "bytes": 16354276,
+      "percentage": 3.3,
       "color": "#8B949E"
     }
   ],
-  "generatedAt": "2026-12-01T20:00:33.063Z"
+  "generatedAt": "2026-12-24T08:19:44.385Z"
 }

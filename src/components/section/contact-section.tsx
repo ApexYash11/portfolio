@@ -12,11 +12,16 @@ export default function ContactSection() {
         <h2 id="contact-title">Get in <em>touch.</em></h2>
         <p className="contact-note">
           Have a question about something I’ve built, or an AI or backend role in mind?
-          Send me a note. Email is the quickest way to reach me.
+          Send me a note.
         </p>
-        <Button data-cal-link="yash-maheshwari-qklkhu/30min"
-          data-cal-config={JSON.stringify({ layout: "month_view" })} className="mt-4 h-11 rounded-sm px-5">
-          Schedule a call <ArrowUpRight aria-hidden />
+        <Button
+          data-cal-link="yash-maheshwari-qklkhu/30min"
+          data-cal-config={JSON.stringify({ layout: "month_view" })}
+          aria-label="Prefer a call? Schedule a 30-minute call with Yash"
+          variant="outline"
+          className="mt-4 h-10 rounded-sm px-4"
+        >
+          Prefer a call? <ArrowUpRight aria-hidden />
         </Button>
       </div>
       <div className="contact-links" data-reveal>
