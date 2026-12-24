@@ -40,9 +40,7 @@ export default function WorkSection() {
           /\(#\d+(?:,\s*#\d+)*\)$/.test(point);
         const featuredContribution =
           ("featuredContribution" in work && work.featuredContribution) || points[0];
-        const additionalPoints = points.filter(
-          (point) => !featuredContribution || !point.startsWith(featuredContribution),
-        );
+        const additionalPoints = points.filter((point) => point !== featuredContribution);
         const itemValue = `${work.company}-${work.title}`;
         return (
           <details key={itemValue} className="work-role" data-reveal

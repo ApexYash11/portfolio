@@ -36,6 +36,7 @@ function readableTitle(title: string) {
     .replace(/^(?:fix|feat|docs|test|refactor|chore|perf|style)(?:\([^)]*\))?:\s*/i, "")
     .trim();
 
+  if (!withoutPrefix) return title;
   return withoutPrefix.charAt(0).toLocaleUpperCase("en-US") + withoutPrefix.slice(1);
 }
 
@@ -82,7 +83,7 @@ export default function OpenSourceSection() {
       <h2>Open source</h2>
       <div className="min-w-0 space-y-5">
         <p className="text-muted-foreground">
-          Recent merged work from public repositories with at least 200 stars. The archive
+          Recent merged work from public repositories. The archive
           lists {totalMerged} of my pull requests across {repositories.length} selected projects.
         </p>
         <div>

@@ -17,7 +17,7 @@ export default function ContactSection() {
         <Button
           data-cal-link="yash-maheshwari-qklkhu/30min"
           data-cal-config={JSON.stringify({ layout: "month_view" })}
-          aria-label="Schedule a 30-minute call with Yash"
+          aria-label="Prefer a call? Schedule a 30-minute call with Yash"
           variant="outline"
           className="mt-4 h-10 rounded-sm px-4"
         >
