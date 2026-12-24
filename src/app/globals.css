@@ -353,6 +353,10 @@
   from { opacity: .35; transform: translateY(22px); }
   to { opacity: 1; transform: none; }
 }
+@keyframes interaction-enter {
+  from { opacity: .65; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
 .reading-progress { display: none; }
 @keyframes paper-progress {
   from { transform: scaleX(0); }
@@ -371,7 +375,10 @@
   .hero-portrait.has-entered { animation-delay: 90ms; }
   .project-heading svg { transition: transform 180ms ease-out; }
   .project-heading a:is(:hover, :focus-visible) svg { transform: translateX(.18em); }
-
+  .interaction-reveal, .work-role[open] > .work-notes { animation: interaction-enter 170ms ease-out; }
+  .work-chevron, :is(.writing-entry, .writing-index li a) svg { transition: transform 170ms ease-out; }
+  :is(.writing-entry h3, .writing-index li a h2) { transition: color 170ms ease-out, text-decoration-color 170ms ease-out; }
+  :is(.writing-entry, .writing-index li a):is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
 }
 .project-tags, .project-actions { display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
 .project-tags li + li::before { content: "/"; padding-right: .65rem; color: var(--muted-foreground); }
@@ -396,7 +403,7 @@
 .work-dates { font-variant-numeric: tabular-nums; }
 .work-chevron, .writing-entry svg { color: var(--primary); }
 .work-role[open] .work-chevron { transform: rotate(180deg); }
-.work-role summary:is(:hover, :focus-visible) strong, .writing-entry:is(:hover, :focus-visible) h3 {
+.work-role summary:is(:hover, :focus-visible) strong {
   color: var(--primary); text-decoration: underline; text-underline-offset: .2em;
 }
 .work-notes { max-width: var(--reading-width); margin-left: 3.25rem; padding-bottom: 1.25rem; line-height: 1.65; color: var(--muted-foreground); }
@@ -420,6 +427,14 @@
   gap: .25rem 1rem; border-bottom: 1px solid var(--border); padding-block: 1rem;
 }
 .writing-entry h3 { font: 400 clamp(1.4rem, 2.2vw, 2rem)/1.16 "Instrument Serif", Georgia, serif; }
+:is(.writing-entry h3, .writing-index li a h2) {
+  text-decoration: underline transparent;
+  text-underline-offset: .2em;
+}
+.writing-entry:is(:hover, :focus-visible) h3, .writing-index li a:is(:hover, :focus-visible) h2 {
+  color: var(--primary);
+  text-decoration-color: currentColor;
+}
 .writing-entry .paper-label { white-space: nowrap; }
 .writing-hook { grid-column: 1 / -1; max-width: var(--reading-width); color: var(--muted-foreground); line-height: 1.55; }
 @media (max-width: 38rem) {
@@ -634,7 +649,6 @@
 .writing-index ol { margin-top: 2rem; border-top: 1px solid var(--border); }
 .writing-index li { border-bottom: 1px solid var(--border); }
 .writing-index li a { display: grid; align-items: baseline; grid-template-columns: 9rem 1fr auto; gap: 1.5rem; padding-block: 1.5rem; }
-.writing-index li a:hover h2 { color: var(--primary); text-decoration: underline; }
 .writing-index li svg { align-self: center; color: var(--primary); }
 .writing-index h2 { font-weight: 630; font-size: clamp(1.25rem, 2vw, 1.6rem); letter-spacing: -.02em; line-height: 1.25; }
 .writing-index li p { color: var(--muted-foreground); margin-top: .45rem; line-height: 1.6; }

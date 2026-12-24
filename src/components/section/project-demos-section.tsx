@@ -13,7 +13,8 @@ const demoChoices: { id: DemoId; label: string }[] = [
 ];
 
 export default function ProjectDemosSection() {
-  const [activeDemo, setActiveDemo] = useState<DemoId>("gatewise");
+  const [selectedDemo, setSelectedDemo] = useState<DemoId | null>(null);
+  const activeDemo = selectedDemo ?? "gatewise";
 
   return (
     <section id="demos" className="project-demos" aria-labelledby="demos-heading">
@@ -33,7 +34,9 @@ export default function ProjectDemosSection() {
               type="button"
               aria-pressed={activeDemo === id}
               aria-controls="project-demo-panel"
-              onClick={() => setActiveDemo(id)}
+              onClick={() => {
+                if (id !== activeDemo) setSelectedDemo(id);
+              }}
             >
               {label}
             </button>
@@ -41,9 +44,11 @@ export default function ProjectDemosSection() {
         </div>
 
         <div id="project-demo-panel" className="demo-panel">
-          {activeDemo === "gatewise" && <GatewiseDemo />}
-          {activeDemo === "stockiq" && <StockIQDemo />}
-          {activeDemo === "claimwise" && <ClaimWiseDemo />}
+          <div key={activeDemo} className={selectedDemo ? "interaction-reveal" : undefined}>
+            {activeDemo === "gatewise" && <GatewiseDemo />}
+            {activeDemo === "stockiq" && <StockIQDemo />}
+            {activeDemo === "claimwise" && <ClaimWiseDemo />}
+          </div>
         </div>
       </div>
     </section>
@@ -53,7 +58,8 @@ export default function ProjectDemosSection() {
 type ReviewView = "change" | "risk" | "next";
 
 function GatewiseDemo() {
-  const [view, setView] = useState<ReviewView>("change");
+  const [selectedView, setSelectedView] = useState<ReviewView | null>(null);
+  const view = selectedView ?? "change";
   const example = getCaseStudy("gatewise")?.example;
 
   if (!example) {
@@ -89,37 +95,41 @@ function GatewiseDemo() {
               type="button"
               aria-pressed={view === id}
               aria-controls="gatewise-result"
-              onClick={() => setView(id)}
+              onClick={() => {
+                if (id !== view) setSelectedView(id);
+              }}
             >
               {label}
             </button>
           ))}
         </div>
 
-        <div id="gatewise-result" className="gatewise-result" aria-live="polite">
-          {view === "change" && (
-            <>
-              <span className="paper-label">What changed</span>
-              <p>{example.change}</p>
-            </>
-          )}
-          {view === "risk" && (
-            <>
-              <span className="paper-label">Gatewise decision</span>
-              <p className="risk-rating">L2 <span>Moderate risk</span></p>
-              <p>{example.decision}</p>
-            </>
-          )}
-          {view === "next" && (
-            <>
-              <span className="paper-label">Recorded next steps</span>
-              <ul className="next-step-list">
-                <li>Run extended CI.</li>
-                <li>Request maintainer review.</li>
-              </ul>
-              <p className="demo-muted">Both actions were proposed in run #27.</p>
-            </>
-          )}
+        <div id="gatewise-result" aria-live="polite">
+          <div key={view} className={selectedView ? "gatewise-result interaction-reveal" : "gatewise-result"}>
+            {view === "change" && (
+              <>
+                <span className="paper-label">What changed</span>
+                <p>{example.change}</p>
+              </>
+            )}
+            {view === "risk" && (
+              <>
+                <span className="paper-label">Gatewise decision</span>
+                <p className="risk-rating">L2 <span>Moderate risk</span></p>
+                <p>{example.decision}</p>
+              </>
+            )}
+            {view === "next" && (
+              <>
+                <span className="paper-label">Recorded next steps</span>
+                <ul className="next-step-list">
+                  <li>Run extended CI.</li>
+                  <li>Request maintainer review.</li>
+                </ul>
+                <p className="demo-muted">Both actions were proposed in run #27.</p>
+              </>
+            )}
+          </div>
         </div>
 
         <DemoLinks caseStudyHref="/case-study/gatewise" sourceHref="https://github.com/ApexYash11/Gatewise" />
@@ -331,8 +341,9 @@ const coverageQuestionIds: CoverageQuestionId[] = [
 
 function ClaimWiseDemo() {
   const [selectedQuestion, setSelectedQuestion] =
-    useState<CoverageQuestionId>("physiotherapy");
-  const activeQuestion = coverageQuestions[selectedQuestion];
+    useState<CoverageQuestionId | null>(null);
+  const activeQuestionId = selectedQuestion ?? "physiotherapy";
+  const activeQuestion = coverageQuestions[activeQuestionId];
 
   return (
     <div className="claimwise-demo">
@@ -352,30 +363,36 @@ function ClaimWiseDemo() {
           <button
             key={id}
             type="button"
-            aria-pressed={selectedQuestion === id}
+            aria-pressed={activeQuestionId === id}
             aria-controls="claimwise-evidence"
-            onClick={() => setSelectedQuestion(id)}
+            onClick={() => {
+              if (id !== activeQuestionId) setSelectedQuestion(id);
+            }}
           >
             {coverageQuestions[id].label}
           </button>
         ))}
       </div>
 
-      <h4 className="claimwise-question">{activeQuestion.question}</h4>
-      <div id="claimwise-evidence" className="claimwise-policies">
-        {activeQuestion.policies.map((policy) => (
-          <article key={policy.name} className="policy-card">
-            <div className="policy-card-heading">
-              <h4>{policy.name}</h4>
-              <span className="paper-label">{policy.section}</span>
-            </div>
-            <p className="policy-answer">{policy.answer}</p>
-            <blockquote className="policy-evidence">
-              <span className="paper-label">Highlighted clause · illustrative</span>
-              <p>{policy.excerpt}</p>
-            </blockquote>
-          </article>
-        ))}
+      <div id="claimwise-evidence">
+        <div key={activeQuestionId} className={selectedQuestion ? "interaction-reveal" : undefined}>
+          <h4 className="claimwise-question">{activeQuestion.question}</h4>
+          <div className="claimwise-policies">
+            {activeQuestion.policies.map((policy) => (
+              <article key={policy.name} className="policy-card">
+                <div className="policy-card-heading">
+                  <h4>{policy.name}</h4>
+                  <span className="paper-label">{policy.section}</span>
+                </div>
+                <p className="policy-answer">{policy.answer}</p>
+                <blockquote className="policy-evidence">
+                  <span className="paper-label">Highlighted clause · illustrative</span>
+                  <p>{policy.excerpt}</p>
+                </blockquote>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
 
       <DemoLinks caseStudyHref="/case-study/claimwise" sourceHref="https://github.com/ApexYash11/Claimwise" />
