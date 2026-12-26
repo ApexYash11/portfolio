@@ -8,21 +8,9 @@ image: "/images-rag-langsmith/cover_image_rag.jpg"
 author: "Yash Maheshwari"
 ---
 
-**Title:** "RAG Systems in Production: From 40% Accuracy to 95% with LangSmith"
+How to trace, evaluate, and optimize Retrieval-Augmented Generation pipelines for production deployment.
 
-**Subtitle:** "How to trace, evaluate, and optimize Retrieval-Augmented Generation pipelines for production deployment"
-
-**Target Audience:** Backend engineers, AI developers building production systems
-
-**Estimated Read Time:** 18-22 minutes
-
-**Style:** Same as MCP blog - technical but engaging, diagrams-heavy, production-focused
-
----
-
-## Blog Structure
-
-### 1. Opening Hook: "The RAG Performance Gap"
+## 1. The RAG Performance Gap
 
 **Problem Story:**
 
@@ -52,7 +40,7 @@ LangSmith transforms RAG from "demo magic" to production systems through:
 
 ---
 
-### 2. RAG 101: What You Actually Need to Know
+## 2. RAG 101: What You Actually Need to Know
 
 **The Basics (Quick Refresher):**
 
@@ -82,7 +70,7 @@ You can't fix what you can't see. Traditional logging shows inputs/outputs. Lang
 
 ---
 
-### 3. The Observability Problem
+## 3. The Observability Problem
 
 **What You're Flying Blind On:**
 
@@ -287,7 +275,7 @@ For most teams, LangSmith is the obvious choice. You're building AI apps, not ob
 
 ---
 
-### 4. LangSmith Architecture: How It Actually Works
+## 4. LangSmith Architecture: How It Actually Works
 
 **The Three Components:**
 
@@ -330,7 +318,7 @@ graph TB
 
 ---
 
-### 5. Setting Up Tracing (The 5-Minute Integration)
+## 5. Setting Up Tracing (The 5-Minute Integration)
 
 **Step 1: Install & Configure**
 
@@ -414,7 +402,7 @@ sequenceDiagram
 
 ---
 
-### 6. Understanding Traces: The Anatomy
+## 6. Understanding Traces: The Anatomy
 
 **A Real Production Trace:**
 
@@ -464,7 +452,7 @@ Trace: rag_query
 
 ---
 
-### 7. Building Evaluation Datasets
+## 7. Building Evaluation Datasets
 
 **The Problem:**
 Manual testing doesn't scale. You need systematic evaluation.
@@ -521,7 +509,7 @@ for example in examples:
 
 ---
 
-### 8. The Four Critical Evaluators
+## 8. The Four Critical Evaluators
 
 **1. Correctness (Answer vs Reference)**
 
@@ -600,7 +588,7 @@ def retrieval_evaluator(run, example):
 
 ---
 
-### 9. Running Evaluations
+## 9. Running Evaluations
 
 **Complete Evaluation Pipeline:**
 
@@ -660,7 +648,7 @@ Overall Accuracy: 75%
 
 ---
 
-### 10. Optimization Cycle: Baseline → Production
+## 10. Optimization Cycle: Baseline → Production
 
 **The Systematic Approach:**
 
@@ -964,7 +952,7 @@ Metadata filtering is the rare optimization that improves **accuracy, speed, AND
 
 ---
 
-### 11. Production Monitoring
+## 11. Production Monitoring
 
 **The Three Dashboards:**
 
@@ -1004,7 +992,7 @@ Metadata filtering is the rare optimization that improves **accuracy, speed, AND
 
 ---
 
-### 12. Advanced Patterns
+## 12. Advanced Patterns
 
 **Pattern 1: A/B Testing Prompts**
 
@@ -1058,7 +1046,7 @@ for model in models:
 
 ---
 
-### 13. Common Pitfalls & Solutions
+## 13. Common Pitfalls & Solutions
 
 **Pitfall 1: Evaluation Dataset Drift**
 
@@ -1082,7 +1070,7 @@ for model in models:
 
 ---
 
-### 14. Production Deployment Checklist
+## 14. Production Deployment Checklist
 
 **Pre-Launch:**
 
@@ -1108,7 +1096,7 @@ for model in models:
 
 ---
 
-### 15. Key Takeaways
+## 15. Key Takeaways
 
 **RAG without LangSmith:**
 
@@ -1148,7 +1136,7 @@ for model in models:
 
 ---
 
-### 16. Resources
+## 16. Resources
 
 **Official:**
 
@@ -1156,54 +1144,7 @@ for model in models:
 - [RAG Evaluation Guide](https://docs.langchain.com/langsmith/evaluate-rag-tutorial)
 - [LangSmith Cookbook](https://github.com/langchain-ai/langsmith-cookbook)
 
-**Code Examples:**
-
-- Complete RAG pipeline with tracing
-- Custom evaluators library
-- Production monitoring setup
-- A/B testing framework
-
 **Community:**
 
 - [LangChain Discord](https://discord.gg/langchain)
 - [LangSmith GitHub Discussions](https://github.com/langchain-ai/langsmith-sdk/discussions)
-
----
-
-## Visual Assets Needed
-
-1. **RAG Pipeline Diagram** (with failure modes highlighted)
-2. **LangSmith Architecture** (trace flow)
-3. **Trace Anatomy** (nested execution steps)
-4. **Optimization Cycle** (flowchart)
-5. **Before/After Metrics** (comparison table)
-6. **Production Dashboard** (mockup screenshots)
-
-## Code Repository Structure
-
-```
-rag-langsmith-production/
-├── baseline/
-│   └── simple_rag.py
-├── optimized/
-│   ├── reranking_rag.py
-│   ├── hybrid_search_rag.py
-│   └── final_rag.py
-├── evaluation/
-│   ├── create_dataset.py
-│   ├── evaluators.py
-│   └── run_evaluation.py
-├── monitoring/
-│   └── production_alerts.py
-└── README.md
-```
-
----
-
-**Blog Length:** ~8,000 words
-**Diagrams:** 5-7 Mermaid diagrams
-**Code Examples:** 15-20 snippets
-**Tables:** 5-7 comparison tables
-**Read Time:** 20 minutes
-
-**Target Outcome:** Readers can build production-ready RAG systems with 90%+ accuracy using systematic LangSmith evaluation.

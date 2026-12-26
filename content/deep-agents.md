@@ -3144,9 +3144,7 @@ Special thanks to Harrison Chase and the LangChain team for building and open-so
 
 ---
 
-**Author:** Yash Maheshwari  
-**Date:** January 18, 2026  
-**Last Updated:** January 18, 2026
+**Author:** Yash Maheshwari
 
 ---
 
