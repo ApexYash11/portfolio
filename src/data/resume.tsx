@@ -312,6 +312,7 @@ export const DATA = {
         },
       ],
       image: "/gatewise.jpg",
+      homepagePoster: "gatewise",
       mediaAspectRatio: "16 / 9",
     },
     {
@@ -341,6 +342,7 @@ export const DATA = {
         },
       ],
       image: "/jasper.png",
+      homepagePoster: "jasper",
       mediaAspectRatio: "16 / 9",
     },
     {
@@ -366,6 +368,7 @@ export const DATA = {
         },
       ],
       image: "/stock_IQ.png",
+      homepageThumbnail: "stockiq",
       mediaAspectRatio: "16 / 9",
     },
     {
@@ -391,6 +394,7 @@ export const DATA = {
         },
       ],
       image: "/claimwise.jpg",
+      homepageThumbnail: "claimwise",
       mediaAspectRatio: "16 / 9",
     },
     {

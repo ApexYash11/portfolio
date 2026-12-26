@@ -10,7 +10,6 @@ import WorkSection from "@/components/section/work-section";
 import OpenSourceSection from "@/components/section/open-source-section";
 import ProjectDemosSection from "@/components/section/project-demos-section";
 import { allPosts } from "content-collections";
-import { CalEmbedInit } from "@/components/cal-embed-init";
 import { BlogCard } from "@/components/blog/blog-card";
 import { ArrowUp, ArrowUpRight, Coffee, Download } from "lucide-react";
 
@@ -40,7 +39,6 @@ export default async function Page() {
 
   return (
     <main className="portfolio">
-      <CalEmbedInit />
       <PortfolioMotion />
       <section id="hero" className="paper-hero" aria-labelledby="hero-name">
         <div className="hero-intro" data-reveal>
@@ -119,6 +117,7 @@ export default async function Page() {
                         <img
                           src={education.logoUrl}
                           alt=""
+                          loading="lazy"
                           className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
                         />
                       ) : (

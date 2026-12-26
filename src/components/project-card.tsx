@@ -2,6 +2,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { posterWidths, projectImage } from "@/lib/project-media";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import Markdown from "react-markdown";
@@ -10,15 +11,47 @@ import { ArrowRight } from "lucide-react";
 function ProjectVideo({
   src,
   poster,
+  homepagePoster,
   alt,
   aspectRatio,
 }: {
   src: string;
   poster?: string;
+  homepagePoster?: string;
   alt: string;
   aspectRatio: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !homepagePoster) return;
+
+    function updatePoster() {
+      if (!video || !homepagePoster || !video.clientWidth) return;
+      const displayWidth = video.clientWidth * window.devicePixelRatio;
+      const width = posterWidths.find(width => width >= displayWidth) ?? posterWidths[posterWidths.length - 1];
+      const nextPoster = projectImage(homepagePoster, width);
+      if (video.getAttribute("poster") !== nextPoster) video.poster = nextPoster;
+    }
+
+    if (typeof IntersectionObserver === "undefined") {
+      video.poster = projectImage(homepagePoster, 640);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      updatePoster();
+      window.addEventListener("resize", updatePoster);
+    }, { rootMargin: "240px" });
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updatePoster);
+    };
+  }, [homepagePoster]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -52,23 +85,29 @@ function ProjectVideo({
     };
   }, []);
 
+  const videoProps = {
+    src,
+    controls: true,
+    loop: true,
+    muted: true,
+    playsInline: true,
+    preload: "none",
+    "aria-label": alt,
+    className: "absolute inset-0 h-full w-full object-contain",
+  };
+
   return (
     <div
       className="relative w-full overflow-hidden"
       style={{ aspectRatio }}
     >
-      <video
-        ref={videoRef}
-        src={src}
-        poster={poster}
-        controls
-        loop
-        muted
-        playsInline
-        preload="none"
-        aria-label={alt}
-        className="absolute inset-0 h-full w-full object-contain"
-      />
+      <video {...videoProps} ref={videoRef} poster={homepagePoster ? undefined : poster} />
+      {homepagePoster && (
+        <noscript>
+          <style>{".project-media video:has(+ noscript) { display: none; }"}</style>
+          <video {...videoProps} poster={projectImage(homepagePoster, 640)} />
+        </noscript>
+      )}
     </div>
   );
 }
@@ -119,6 +158,7 @@ interface Props {
   dates: string;
   tags: readonly string[];
   image?: string;
+  homepagePoster?: string;
   video?: string;
   mediaAspectRatio?: string;
   links?: readonly {
@@ -137,6 +177,7 @@ export function ProjectCard({
   dates,
   tags,
   image,
+  homepagePoster,
   video,
   mediaAspectRatio,
   links,
@@ -151,7 +192,7 @@ export function ProjectCard({
       data-reveal className={cn("project-entry", featured && "project-feature", !video && "project-still", className)}>
       <div className="project-media">
         {video ? (
-          <ProjectVideo src={video} poster={image} alt={title} aspectRatio={aspectRatio} />
+          <ProjectVideo src={video} poster={image} homepagePoster={homepagePoster} alt={title} aspectRatio={aspectRatio} />
         ) : (
           <ProjectImage src={image || ""} alt={title} aspectRatio={aspectRatio} />
         )}
