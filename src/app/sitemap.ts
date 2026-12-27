@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: DATA.url },
     { url: `${DATA.url}/blog` },
+    { url: `${DATA.url}/open-source` },
     ...allPosts.map((post) => {
       const slug = post._meta.path.replace(/\.mdx$/, "");
       return {

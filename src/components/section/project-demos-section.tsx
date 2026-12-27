@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { getCaseStudy } from "@/data/case-studies";
+import type { CaseStudy } from "@/data/case-studies";
 
 type DemoId = "gatewise" | "stockiq" | "claimwise";
+type GatewiseExample = Pick<NonNullable<CaseStudy["example"]>, "pullRequest" | "change" | "decision">;
 
 const demoChoices: { id: DemoId; label: string }[] = [
   { id: "gatewise", label: "Gatewise" },
@@ -12,7 +13,7 @@ const demoChoices: { id: DemoId; label: string }[] = [
   { id: "claimwise", label: "ClaimWise" },
 ];
 
-export default function ProjectDemosSection() {
+export default function ProjectDemosSection({ gatewise }: { gatewise: GatewiseExample }) {
   const [selectedDemo, setSelectedDemo] = useState<DemoId | null>(null);
   const activeDemo = selectedDemo ?? "gatewise";
 
@@ -45,7 +46,7 @@ export default function ProjectDemosSection() {
 
         <div id="project-demo-panel" className="demo-panel">
           <div key={activeDemo} className={selectedDemo ? "interaction-reveal" : undefined}>
-            {activeDemo === "gatewise" && <GatewiseDemo />}
+            {activeDemo === "gatewise" && <GatewiseDemo example={gatewise} />}
             {activeDemo === "stockiq" && <StockIQDemo />}
             {activeDemo === "claimwise" && <ClaimWiseDemo />}
           </div>
@@ -57,14 +58,9 @@ export default function ProjectDemosSection() {
 
 type ReviewView = "change" | "risk" | "next";
 
-function GatewiseDemo() {
+function GatewiseDemo({ example }: { example: GatewiseExample }) {
   const [selectedView, setSelectedView] = useState<ReviewView | null>(null);
   const view = selectedView ?? "change";
-  const example = getCaseStudy("gatewise")?.example;
-
-  if (!example) {
-    throw new Error("Gatewise's recorded review example is required for its demo.");
-  }
 
   const views: { id: ReviewView; label: string }[] = [
     { id: "change", label: "Change" },

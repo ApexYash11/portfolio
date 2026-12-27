@@ -1,7 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
 import PortfolioMotion from "@/components/motion/portfolio-motion";
 import { DATA } from "@/data/resume";
+import { getCaseStudy } from "@/data/case-studies";
 import Link from "next/link";
+import { Activity } from "react";
 import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
 import StatsSection from "@/components/section/stats-section";
@@ -36,6 +38,8 @@ export default async function Page() {
   );
   const [firstName, ...lastName] = DATA.name.split(" ");
   const latestPosts = sortedPosts.slice(0, 3);
+  const gatewise = getCaseStudy("gatewise")?.example;
+  if (!gatewise) throw new Error("Gatewise's recorded review example is required for its demo.");
 
   return (
     <main className="portfolio">
@@ -72,8 +76,10 @@ export default async function Page() {
         <h2>About</h2>
         <div className="bio-prose" data-reveal><Markdown>{DATA.summary}</Markdown></div>
       </section>
-      <ProjectsSection />
-      <ProjectDemosSection />
+      <Activity mode="visible"><ProjectsSection /></Activity>
+      <Activity mode="visible">
+        <ProjectDemosSection gatewise={{ pullRequest: gatewise.pullRequest, change: gatewise.change, decision: gatewise.decision }} />
+      </Activity>
       <section id="work" className="section-rail">
         <h2>Work experience</h2>
         <WorkSection />
@@ -97,7 +103,7 @@ export default async function Page() {
         </div>
       </section>
       <section id="open-source">
-        <OpenSourceSection />
+        <Activity mode="visible"><OpenSourceSection /></Activity>
       </section>
       <section id="background" className="section-rail" aria-labelledby="background-title">
         <h2 id="background-title">Background</h2>

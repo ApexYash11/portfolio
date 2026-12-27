@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@source not "../../old-site";
 @plugin "@tailwindcss/typography";
 
 @font-face {
@@ -200,15 +201,6 @@
 }
 
 @layer utilities {
-  /* Progressive reveal fallback: if hydration does not complete in time,
-     force hidden reveal elements back to a readable state. */
-  [data-motion-fallback] [style*="opacity: 0"],
-  [data-motion-fallback] [style*="opacity:0"] {
-    opacity: 1 !important;
-    filter: none !important;
-    transform: none !important;
-  }
-
   .bg-glow {
     background-image:
       radial-gradient(60rem 32rem at 50% -8rem, color-mix(in oklab, var(--foreground) 7%, transparent), transparent 70%),
