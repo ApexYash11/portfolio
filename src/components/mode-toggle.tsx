@@ -1,24 +1,19 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { MoonIcon, SunIcon } from "@radix-ui/react-icons";
 import { useTheme } from "next-themes";
-import { cn } from "@/lib/utils";
+import type { ReactNode } from "react";
 
-export function ModeToggle({ className }: { className?: string }) {
+export function ModeToggle({ className, children }: { className: string; children: ReactNode }) {
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
-    <Button
+    <button
       type="button"
       aria-label="Toggle light and dark theme"
-      variant="link"
-      size="icon"
-      className={cn(className)}
+      className={className}
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
-      <SunIcon className="hidden dark:block" />
-      <MoonIcon className="dark:hidden" />
-    </Button>
+      {children}
+    </button>
   );
 }

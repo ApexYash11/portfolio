@@ -1,5 +1,5 @@
 import snapshot from "@/data/github-stats.json";
-import ContributionGraph from "./contribution-graph";
+import DeferredContributionGraph from "./deferred-contribution-graph";
 
 export default function BentoGrid() {
   const metrics = [
@@ -20,7 +20,7 @@ export default function BentoGrid() {
           </div>
         ))}
       </dl>
-      <ContributionGraph />
+      <DeferredContributionGraph profileUrl={`https://github.com/${snapshot.username}`} />
     </div>
   );
 }

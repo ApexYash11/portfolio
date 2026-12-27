@@ -1,6 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { BookingLink } from "@/components/booking-link";
+import { buttonVariants } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
+import { cn } from "@/lib/utils";
 
 export default function ContactSection() {
   const { email, social } = DATA.contact;
@@ -14,15 +16,9 @@ export default function ContactSection() {
           Have a question about something I’ve built, or an AI or backend role in mind?
           Send me a note.
         </p>
-        <Button
-          data-cal-link="yash-maheshwari-qklkhu/30min"
-          data-cal-config={JSON.stringify({ layout: "month_view" })}
-          aria-label="Prefer a call? Schedule a 30-minute call with Yash"
-          variant="outline"
-          className="mt-4 h-10 rounded-sm px-4"
-        >
+        <BookingLink className={cn(buttonVariants({ variant: "outline", className: "mt-4 h-10 rounded-sm px-4" }))}>
           Prefer a call? <ArrowUpRight aria-hidden />
-        </Button>
+        </BookingLink>
       </div>
       <div className="contact-links" data-reveal>
         <a href={`mailto:${email}`}>

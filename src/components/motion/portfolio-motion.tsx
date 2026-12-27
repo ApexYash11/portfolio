@@ -9,20 +9,23 @@ export default function PortfolioMotion() {
     const page = marker.current?.closest("main");
     if (!page || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    const targets = page.querySelectorAll("[data-reveal], .reader-body > h2, .reader-body > p:has(> a:only-child > img:only-child)");
+    const awaitingInitialBounds = new Set(targets);
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
+        // Content already on screen on startup should stay visible without an entrance animation.
+        const { top, bottom } = entry.boundingClientRect;
+        if (awaitingInitialBounds.delete(entry.target) && bottom > 0 && top < window.innerHeight) {
+          observer.unobserve(entry.target);
+          continue;
+        }
         if (!entry.isIntersecting) continue;
         entry.target.classList.add("has-entered");
         observer.unobserve(entry.target);
       }
     }, { rootMargin: "0px 0px -4% 0px" });
 
-    // A server-rendered entry may already be on screen when hydration finishes.
-    const viewportHeight = document.documentElement.clientHeight;
-    page.querySelectorAll("[data-reveal], .reader-body > h2, .reader-body > p:has(> a:only-child > img:only-child)").forEach(element => {
-      const bounds = element.getBoundingClientRect();
-      if (bounds.bottom <= 0 || bounds.top >= viewportHeight) observer.observe(element);
-    });
+    targets.forEach(element => observer.observe(element));
     return () => observer.disconnect();
   }, []);
 

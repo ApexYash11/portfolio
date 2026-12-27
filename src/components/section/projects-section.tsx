@@ -1,6 +1,7 @@
+/* eslint-disable @next/next/no-img-element */
 import { ProjectCard } from "@/components/project-card";
 import { DATA } from "@/data/resume";
-import Image from "next/image";
+import { projectImage, thumbnailWidths } from "@/lib/project-media";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -14,7 +15,16 @@ export default function ProjectsSection() {
       selected.push(
         <article key={project.href} id={`project-${caseStudy.href.split("/").pop()}`}
           className="project-brief" data-reveal>
-          <Image src={project.image} alt="" width={176} height={99} />
+          <img
+            src={projectImage(project.homepageThumbnail, 176)}
+            srcSet={thumbnailWidths.map(width => `${projectImage(project.homepageThumbnail, width)} ${width}w`).join(", ")}
+            sizes="clamp(72px, 17vw, 176px)"
+            alt=""
+            width={176}
+            height={99}
+            loading="lazy"
+            decoding="async"
+          />
           <div>
             <h3>{project.title}</h3>
             <p>{project.homepageSummary}</p>
@@ -37,6 +47,7 @@ export default function ProjectsSection() {
         dates={project.dates}
         tags={project.technologies}
         image={project.image}
+        homepagePoster={"homepagePoster" in project ? project.homepagePoster : undefined}
         video={project.video}
         mediaAspectRatio={project.mediaAspectRatio}
         links={project.links}

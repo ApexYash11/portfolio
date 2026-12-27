@@ -1,10 +1,8 @@
 import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import type { Metadata } from "next";
 import "./globals.css";
-import MotionGate from "@/components/motion-gate";
 import { Analytics } from "@vercel/analytics/react";
 
 const indexable = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production";
@@ -62,23 +60,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.__motionFallback=setTimeout(function(){document.documentElement.setAttribute('data-motion-fallback','')},2500);`,
-          }}
-        />
-        <noscript>
-          <style>{`
-            [style*="opacity: 0"], [style*="opacity:0"] {
-              opacity: 1 !important;
-              filter: none !important;
-              transform: none !important;
-            }
-          `}</style>
-        </noscript>
-      </head>
       <body className="min-h-screen bg-background font-sans antialiased">
+        <link rel="preload" href="/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script
           type="application/ld+json"
           suppressHydrationWarning
@@ -97,15 +82,12 @@ export default function RootLayout({
             }).replace(/</g, "\\u003c"),
           }}
         />
+        <a className="skip-link" href="#page-content">Skip to content</a>
         <ThemeProvider attribute="class" defaultTheme="light">
-          <TooltipProvider delayDuration={0}>
-            <MotionGate />
-            <a className="skip-link" href="#page-content">Skip to content</a>
-            <Navbar />
-            <div id="page-content" tabIndex={-1} className="site-shell">{children}</div>
-            <Analytics />
-          </TooltipProvider>
+          <Navbar />
         </ThemeProvider>
+        <div id="page-content" tabIndex={-1} className="site-shell">{children}</div>
+        <Analytics />
       </body>
     </html>
   );

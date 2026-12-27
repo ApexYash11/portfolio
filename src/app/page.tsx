@@ -1,7 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
 import PortfolioMotion from "@/components/motion/portfolio-motion";
 import { DATA } from "@/data/resume";
+import { getCaseStudy } from "@/data/case-studies";
 import Link from "next/link";
+import { Activity } from "react";
 import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
 import StatsSection from "@/components/section/stats-section";
@@ -10,7 +12,6 @@ import WorkSection from "@/components/section/work-section";
 import OpenSourceSection from "@/components/section/open-source-section";
 import ProjectDemosSection from "@/components/section/project-demos-section";
 import { allPosts } from "content-collections";
-import { CalEmbedInit } from "@/components/cal-embed-init";
 import { BlogCard } from "@/components/blog/blog-card";
 import { ArrowUp, ArrowUpRight, Coffee, Download } from "lucide-react";
 
@@ -37,10 +38,11 @@ export default async function Page() {
   );
   const [firstName, ...lastName] = DATA.name.split(" ");
   const latestPosts = sortedPosts.slice(0, 3);
+  const gatewise = getCaseStudy("gatewise")?.example;
+  if (!gatewise) throw new Error("Gatewise's recorded review example is required for its demo.");
 
   return (
     <main className="portfolio">
-      <CalEmbedInit />
       <PortfolioMotion />
       <section id="hero" className="paper-hero" aria-labelledby="hero-name">
         <div className="hero-intro" data-reveal>
@@ -74,8 +76,10 @@ export default async function Page() {
         <h2>About</h2>
         <div className="bio-prose" data-reveal><Markdown>{DATA.summary}</Markdown></div>
       </section>
-      <ProjectsSection />
-      <ProjectDemosSection />
+      <Activity mode="visible"><ProjectsSection /></Activity>
+      <Activity mode="visible">
+        <ProjectDemosSection gatewise={{ pullRequest: gatewise.pullRequest, change: gatewise.change, decision: gatewise.decision }} />
+      </Activity>
       <section id="work" className="section-rail">
         <h2>Work experience</h2>
         <WorkSection />
@@ -99,7 +103,7 @@ export default async function Page() {
         </div>
       </section>
       <section id="open-source">
-        <OpenSourceSection />
+        <Activity mode="visible"><OpenSourceSection /></Activity>
       </section>
       <section id="background" className="section-rail" aria-labelledby="background-title">
         <h2 id="background-title">Background</h2>
@@ -119,6 +123,7 @@ export default async function Page() {
                         <img
                           src={education.logoUrl}
                           alt=""
+                          loading="lazy"
                           className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
                         />
                       ) : (
