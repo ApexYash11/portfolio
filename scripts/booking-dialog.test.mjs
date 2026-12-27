@@ -5,6 +5,10 @@ class Element {
   constructor(localName) {
     this.localName = localName;
   }
+
+  setAttribute(name, value) {
+    this[name] = value;
+  }
 }
 
 class Script extends Element {}
@@ -57,7 +61,7 @@ function mockEmbed(t) {
 
 const trigger = { href: "https://cal.com/example/30min", isConnected: true, focus() {} };
 
-test("canceled script waits never open a modal and dismissals remove pending listeners", async t => {
+test("canceled script waits never open a modal and late readiness keeps a dismissed modal closed", async t => {
   const embed = mockEmbed(t);
   const { openBookingDialog } = await import("../src/components/booking-dialog.ts");
   const controller = new AbortController();
@@ -85,12 +89,33 @@ test("canceled script waits never open a modal and dismissals remove pending lis
   assert.equal(embed.commands.at(-1), "modal");
   embed.dispatch("close", new Element("dialog"));
   assert.equal(onDismiss.mock.callCount(), 0);
-  embed.dispatch("close", new Element("cal-modal-box"));
-  embed.dispatch("close", new Element("cal-modal-box"));
+  const modal = new Element("cal-modal-box");
+  embed.dispatch("close", modal);
+  embed.dispatch("close", modal);
   assert.equal(onDismiss.mock.callCount(), 1);
+  assert.notEqual(embed.callbacks.get("linkReady"), onReady);
+  assert.notEqual(embed.callbacks.get("linkFailed"), onFailure);
+
+  modal.setAttribute("state", "loaded");
+  embed.callbacks.get("linkReady")();
+  assert.equal(modal.state, "closed");
   assert.equal(embed.callbacks.size, 0);
   assert.equal(onReady.mock.callCount(), 0);
   assert.equal(onFailure.mock.callCount(), 0);
+
+  const retry = new AbortController();
+  await openBookingDialog(trigger, {
+    signal: retry.signal, calendarReady: false, onReady, onFailure, onDismiss: () => retry.abort(),
+  });
+  embed.dispatch("close", modal);
+  const next = new AbortController();
+  await openBookingDialog(trigger, {
+    signal: next.signal, calendarReady: false, onReady, onFailure, onDismiss,
+  });
+  assert.equal(embed.callbacks.get("linkReady"), onReady);
+  assert.equal(embed.callbacks.get("linkFailed"), onFailure);
+  next.abort();
+  assert.equal(embed.callbacks.size, 0);
 });
 
 test("an embed script error rejects the pending open for the direct-link fallback", async t => {

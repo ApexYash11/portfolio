@@ -2,6 +2,7 @@ import { getCalApi } from "@calcom/embed-react";
 
 const embedUrl = "https://app.cal.com/embed/embed.js";
 let calApi: ReturnType<typeof getCalApi> | undefined;
+let clearDismissedModal: (() => void) | undefined;
 
 function loadCalApi() {
   if (calApi) return calApi;
@@ -41,10 +42,29 @@ export async function openBookingDialog(trigger: HTMLAnchorElement, callbacks: B
   const cal = await loadCalApi();
   if (signal.aborted || !trigger.isConnected) return;
 
+  clearDismissedModal?.();
   if (!calendarReady) {
     // Cal dispatches a non-bubbling close event on its host element.
     document.addEventListener("close", event => {
-      if (event.target instanceof HTMLElement && event.target.localName === "cal-modal-box") onDismiss();
+      const modal = event.target;
+      if (!(modal instanceof HTMLElement) || modal.localName !== "cal-modal-box") return;
+      onDismiss();
+
+      function clear() {
+        cal("off", { action: "linkReady", callback: closeAfterReady });
+        cal("off", { action: "linkFailed", callback: clear });
+        clearDismissedModal = undefined;
+      }
+
+      const closeAfterReady = () => {
+        clear();
+        // Cal's own readiness handler opens the host again before this runs.
+        modal.setAttribute("state", "closed");
+      };
+
+      clearDismissedModal = clear;
+      cal("on", { action: "linkReady", callback: closeAfterReady });
+      cal("on", { action: "linkFailed", callback: clear });
     }, { capture: true, signal });
     cal("on", { action: "linkReady", callback: onReady });
     cal("on", { action: "linkFailed", callback: onFailure });
