@@ -1,3 +1,4 @@
+import "../reading.css";
 import { formatDate } from "@/lib/utils";
 import { allPosts } from "content-collections";
 import Link from "next/link";

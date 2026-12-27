@@ -63,6 +63,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-background font-sans antialiased">
         <link rel="preload" href="/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script
           type="application/ld+json"
           suppressHydrationWarning
@@ -81,12 +82,12 @@ export default function RootLayout({
             }).replace(/</g, "\\u003c"),
           }}
         />
+        <a className="skip-link" href="#page-content">Skip to content</a>
         <ThemeProvider attribute="class" defaultTheme="light">
-          <a className="skip-link" href="#page-content">Skip to content</a>
           <Navbar />
-          <div id="page-content" tabIndex={-1} className="site-shell">{children}</div>
-          <Analytics />
         </ThemeProvider>
+        <div id="page-content" tabIndex={-1} className="site-shell">{children}</div>
+        <Analytics />
       </body>
     </html>
   );

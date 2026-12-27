@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OpenSourceList } from "@/components/section/open-source-list";
+import "../reading.css";
 
 export const metadata: Metadata = {
   title: "Open-source contributions",

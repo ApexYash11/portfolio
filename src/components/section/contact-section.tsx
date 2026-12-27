@@ -1,6 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import { BookingLink } from "@/components/booking-link";
+import { buttonVariants } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
+import { cn } from "@/lib/utils";
 
 export default function ContactSection() {
   const { email, social } = DATA.contact;
@@ -14,7 +16,9 @@ export default function ContactSection() {
           Have a question about something I’ve built, or an AI or backend role in mind?
           Send me a note.
         </p>
-        <BookingLink />
+        <BookingLink className={cn(buttonVariants({ variant: "outline", className: "mt-4 h-10 rounded-sm px-4" }))}>
+          Prefer a call? <ArrowUpRight aria-hidden />
+        </BookingLink>
       </div>
       <div className="contact-links" data-reveal>
         <a href={`mailto:${email}`}>

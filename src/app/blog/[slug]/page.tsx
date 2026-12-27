@@ -1,3 +1,4 @@
+import "../../reading.css";
 import { allPosts } from "content-collections";
 import { formatDate } from "@/lib/utils";
 import { DATA } from "@/data/resume";
