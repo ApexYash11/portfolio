@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { trackDemoInteraction } from "@/components/portfolio-analytics";
 import { DemoLinks } from "./demo-links";
 
 type CoverageQuestionId = "physiotherapy" | "pre-existing" | "emergency";
@@ -111,8 +112,10 @@ export default function ClaimWiseDemo() {
             type="button"
             aria-pressed={activeQuestionId === id}
             aria-controls="claimwise-evidence"
-            onClick={() => {
-              if (id !== activeQuestionId) setSelectedQuestion(id);
+            onClick={event => {
+              if (id === activeQuestionId) return;
+              setSelectedQuestion(id);
+              if (event.nativeEvent.isTrusted) trackDemoInteraction("claimwise");
             }}
           >
             {coverageQuestions[id].label}

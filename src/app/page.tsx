@@ -15,19 +15,20 @@ import { allPosts } from "content-collections";
 import { BlogCard } from "@/components/blog/blog-card";
 import { ArrowUp, ArrowUpRight, Coffee, Download } from "lucide-react";
 
+const title = "Yash Maheshwari | AI/ML and Backend Engineer";
+const description = "Yash Maheshwari builds AI agents, retrieval systems, and backend services. Explore project demos, engineering case studies, and open-source contributions.";
+
 export const metadata = {
-  title: { absolute: "Yash Maheshwari | AI/ML Engineer Building Agentic AI" },
-  description:
-    "Explore Yash Maheshwari’s work in agentic AI, backend infrastructure, and RAG systems, plus selected projects, open-source contributions, and writing.",
+  title: { absolute: title },
+  description,
   openGraph: {
-    title: "Yash Maheshwari | AI/ML Engineer Building Agentic AI",
-    description:
-      "Explore Yash Maheshwari’s work in agentic AI, backend infrastructure, and RAG systems, plus selected projects, open-source contributions, and writing.",
+    title,
+    description,
+    url: DATA.url,
   },
   twitter: {
-    title: "Yash Maheshwari | AI/ML Engineer Building Agentic AI",
-    description:
-      "Explore Yash Maheshwari’s work in agentic AI, backend infrastructure, and RAG systems, plus selected projects, open-source contributions, and writing.",
+    title,
+    description,
   },
   verification: { google: "Us9Muu9OcQuE-eGeENAVlbBd0ZsDd6jo9oFdPYXtlzQ" },
 };
@@ -55,13 +56,21 @@ export default async function Page() {
             I build agentic AI systems, backend services, and retrieval workflows.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a className="hero-link" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+            <a className="hero-link" href="/resume.pdf" download>
               Download Resume <Download size={15} aria-hidden />
             </a>
           </div>
         </div>
         <figure className="hero-portrait" data-reveal>
-          <img src={DATA.avatarUrl} width="400" height="400" fetchPriority="high" alt={`${DATA.name} at his desk`} />
+          <img
+            src={DATA.avatarUrl}
+            srcSet={`/profile-desk-272.jpg 272w, ${DATA.avatarUrl} 400w`}
+            sizes="(max-width: 47.99rem) 17rem, (max-width: 60rem) 15rem, min(25.1vw, 22.6rem)"
+            width="400"
+            height="400"
+            fetchPriority="high"
+            alt={`${DATA.name} at his desk`}
+          />
           <figcaption className="paper-label"><span>WSP AI Intern</span><span>B.Tech 2027</span></figcaption>
           <div className="portrait-socials">
             {Object.values(DATA.contact.social).filter(social => social.navbar).map(social => (
@@ -162,13 +171,14 @@ export default async function Page() {
                           key={skill.name}
                           className="flex items-center gap-2 border-b border-border py-1 pr-3"
                         >
-                          {skill.icon && (
-                            <skill.icon
-                              aria-hidden="true"
-                              className="size-4 rounded overflow-hidden object-contain"
-                              style={skill.color ? { color: skill.color, fill: skill.color } : undefined}
-                            />
-                          )}
+                          <img
+                            src={`/skill-icons.svg#${skill.icon}`}
+                            alt=""
+                            width={16}
+                            height={16}
+                            loading="lazy"
+                            className="size-4 rounded object-contain"
+                          />
                           <span className="text-foreground text-sm">{skill.name}</span>
                         </div>
                       ))}

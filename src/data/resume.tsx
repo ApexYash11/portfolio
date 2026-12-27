@@ -1,15 +1,7 @@
 import { openSourceRepositories } from "./open-source-repositories";
 import { Icons } from "@/components/icons";
 import { HomeIcon, NotebookIcon } from "lucide-react";
-import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
-import { Typescript } from "@/components/ui/svgs/typescript";
-import { Python } from "@/components/ui/svgs/python";
-import { Golang } from "@/components/ui/svgs/golang";
-import { Postgresql } from "@/components/ui/svgs/postgresql";
-import { Java } from "@/components/ui/svgs/java";
-import { SiDocker, SiFastapi, SiGit, SiGithubactions, SiInstagram, SiLangchain, SiLanggraph, SiModelcontextprotocol, SiNumpy, SiPandas, SiPytest, SiScikitlearn, SiSupabase } from "react-icons/si";
-import { FaProjectDiagram } from "react-icons/fa";
-import { FaBookmark, FaChartBar, FaChartLine, FaLanguage, FaListCheck, FaListOl, FaMagnifyingGlass, FaNetworkWired, FaPlug } from "react-icons/fa6";
+import { SiInstagram } from "react-icons/si";
 
 export const DATA = {
   name: "Yash Maheshwari",
@@ -29,58 +21,58 @@ export const DATA = {
     {
       title: "Languages",
       skills: [
-        { name: "Python", icon: Python, color: "#3776AB" },
-        { name: "Java", icon: Java, color: "#F89820" },
-        { name: "SQL", icon: Postgresql, color: "#336791" },
-        { name: "TypeScript", icon: Typescript, color: "#3178C6" },
-        { name: "Go", icon: Golang, color: "#00ADD8" },
+        { name: "Python", icon: "python" },
+        { name: "Java", icon: "java" },
+        { name: "SQL", icon: "postgresql" },
+        { name: "TypeScript", icon: "typescript" },
+        { name: "Go", icon: "go" },
       ],
     },
     {
       title: "AI agents & retrieval",
       skills: [
-        { name: "LangGraph", icon: SiLanggraph, color: "#1C3C5A" },
-        { name: "LangChain", icon: SiLangchain, color: "#1C3C5A" },
-        { name: "Tool calling", icon: FaPlug, color: "#336791" },
-        { name: "RAG", icon: FaProjectDiagram, color: "#A94C38" },
-        { name: "Semantic search", icon: FaMagnifyingGlass, color: "#3178C6" },
-        { name: "Retrieval reranking", icon: FaListOl, color: "#3178C6" },
-        { name: "Workflow checkpointing", icon: FaBookmark, color: "#1C3C5A" },
-        { name: "MCP", icon: SiModelcontextprotocol, color: "#595E70" },
+        { name: "LangGraph", icon: "langgraph" },
+        { name: "LangChain", icon: "langchain" },
+        { name: "Tool calling", icon: "tool-calling" },
+        { name: "RAG", icon: "rag" },
+        { name: "Semantic search", icon: "semantic-search" },
+        { name: "Retrieval reranking", icon: "retrieval-reranking" },
+        { name: "Workflow checkpointing", icon: "workflow-checkpointing" },
+        { name: "MCP", icon: "mcp" },
       ],
     },
     {
       title: "Machine learning & data",
       skills: [
-        { name: "Scikit-learn", icon: SiScikitlearn, color: "#F7931E" },
-        { name: "Pandas", icon: SiPandas, color: "#150458" },
-        { name: "NumPy", icon: SiNumpy, color: "#4D77CF" },
-        { name: "Time series forecasting", icon: FaChartLine, color: "#3776AB" },
-        { name: "Matplotlib", icon: FaChartLine, color: "#11557C" },
-        { name: "Power BI", icon: FaChartBar, color: "#F2C811" },
-        { name: "NLP", icon: FaLanguage, color: "#5EEAD4" },
+        { name: "Scikit-learn", icon: "scikit-learn" },
+        { name: "Pandas", icon: "pandas" },
+        { name: "NumPy", icon: "numpy" },
+        { name: "Time series forecasting", icon: "time-series-forecasting" },
+        { name: "Matplotlib", icon: "matplotlib" },
+        { name: "Power BI", icon: "power-bi" },
+        { name: "NLP", icon: "nlp" },
       ],
     },
     {
       title: "Web, APIs & databases",
       skills: [
-        { name: "FastAPI", icon: SiFastapi, color: "#009688" },
-        { name: "Async Python", icon: Python, color: "#3776AB" },
-        { name: "WebSockets", icon: FaNetworkWired, color: "#336791" },
-        { name: "PostgreSQL", icon: Postgresql, color: "#336791" },
-        { name: "Next.js", icon: NextjsIconDark, color: "#000000" },
-        { name: "Supabase", icon: SiSupabase, color: "#3ECF8E" },
+        { name: "FastAPI", icon: "fastapi" },
+        { name: "Async Python", icon: "python" },
+        { name: "WebSockets", icon: "websockets" },
+        { name: "PostgreSQL", icon: "postgresql" },
+        { name: "Next.js", icon: "next-js" },
+        { name: "Supabase", icon: "supabase" },
       ],
     },
     {
       title: "Testing & delivery",
       caseStudy: { label: "Used in Gatewise", href: "/case-study/gatewise" },
       skills: [
-        { name: "LLM evaluation", icon: FaListCheck, color: "#3776AB" },
-        { name: "pytest", icon: SiPytest, color: "#3776AB" },
-        { name: "GitHub Actions", icon: SiGithubactions, color: "#2088FF" },
-        { name: "Docker", icon: SiDocker, color: "#2496ED" },
-        { name: "Git", icon: SiGit, color: "#F05032" },
+        { name: "LLM evaluation", icon: "llm-evaluation" },
+        { name: "pytest", icon: "pytest" },
+        { name: "GitHub Actions", icon: "github-actions" },
+        { name: "Docker", icon: "docker" },
+        { name: "Git", icon: "git" },
       ],
     },
   ],

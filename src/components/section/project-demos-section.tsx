@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { CaseStudy } from "@/data/case-studies";
 import { ProjectDemoSwitcher } from "./project-demos/project-demo-switcher";
 
@@ -13,6 +14,14 @@ export default function ProjectDemosSection({ gatewise }: { gatewise: GatewiseEx
         </div>
         <p>Illustrative data only. These demos make no external requests.</p>
       </header>
+      <noscript>
+        <p className="demo-muted pb-4">
+          Interactive demos require JavaScript. Explore the{" "}
+          <Link className="underline" href="/case-study/gatewise" prefetch={false}>Gatewise</Link>,{" "}
+          <Link className="underline" href="/case-study/stockiq" prefetch={false}>StockIQ</Link>, and{" "}
+          <Link className="underline" href="/case-study/claimwise" prefetch={false}>ClaimWise</Link> case studies.
+        </p>
+      </noscript>
       <ProjectDemoSwitcher gatewise={gatewise} />
     </section>
   );

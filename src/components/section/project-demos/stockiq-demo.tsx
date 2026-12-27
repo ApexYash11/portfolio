@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { trackDemoInteraction } from "@/components/portfolio-analytics";
 import { DemoLinks } from "./demo-links";
 
 const baselineForecast = [36, 38, 41, 43, 44, 47, 52];
@@ -38,7 +39,12 @@ export default function StockIQDemo() {
             max="65"
             step="1"
             value={averageDailyDemand}
-            onChange={(event) => setAverageDailyDemand(Number(event.currentTarget.value))}
+            onChange={event => {
+              const demand = Number(event.currentTarget.value);
+              if (demand === averageDailyDemand) return;
+              setAverageDailyDemand(demand);
+              if (event.nativeEvent.isTrusted) trackDemoInteraction("stockiq");
+            }}
           />
           <div className="range-limits" aria-hidden="true">
             <span>25 units/day</span>

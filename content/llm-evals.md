@@ -1,25 +1,15 @@
 ---
-title: "LLM Evaluation: Your AI Looks Great in Testing But That Means Nothing"
-seoTitle: "LLM Evaluation: Testing, LLM-as-Judge & A/B Tests | Yash Maheshwari"
+title: "LLM Testing and Evaluation for AI Applications"
+seoTitle: "LLM Testing and Evaluation: Unit Tests, Judges & A/B Tests"
 publishedAt: "2026-06-19"
 summary: "How do you catch a support bot giving the right answer for the wrong subscription tier?"
-seoDescription: "Build a practical LLM evaluation system with unit tests, human review, LLM-as-Judge, and A/B testing. Learn how to measure model quality beyond demos."
+seoDescription: "Learn how to test LLM applications using a support bot example. Build regression tests, review traces, use an LLM judge, and compare changes with A/B tests."
 author: "Yash Maheshwari"
 ---
 
-You've built something cool. A RAG pipeline, a support bot, a document analyzer. It works perfectly in your test cases. You demo it to your team and it's smooth. You ship it.
+LLM testing helps you tell whether a prompt or model change fixes a failure without breaking another case. A support bot might quote the correct refund policy for the wrong subscription tier. A fluent answer can still fail the task, so you need checks that reflect what users actually ask.
 
-Then real users show up.
-
-One weird message trips it up. You patch the prompt. Something else breaks. You patch that. The system prompt balloons to 3,000 tokens and you're not entirely sure what's load-bearing anymore. You switch from GPT-4o to Claude to Gemini hoping the new model just... fixes it. Sometimes it helps. Mostly it shifts where the failures happen.
-
-A few weeks in, you're playing whack-a-mole with edge cases, the prompt has become a wall of special instructions, and you genuinely can't tell if version 14 is better than version 8.
-
-This isn't a model problem.
-
-It's a measurement problem. You can't systematically improve something you can't systematically evaluate.
-
-This post is about fixing that — not with a fancy observability platform or a PhD in NLP, but with a practical framework you can start using this week. We'll go from "how do I even know if this is working" to a real eval system in three levels.
+This guide follows a support bot through three levels of evaluation. Start with unit tests for known failures, use human review and an LLM judge to score harder cases, then use A/B tests to compare changes in production.
 
 ---
 
@@ -76,6 +66,8 @@ Evaluate → Debug → Improve → repeat
 Evaluation is what makes the other two steps meaningful. Without it, you're not running a loop — you're just making changes and hoping.
 
 Here's the thing that makes this more actionable: **eval infrastructure and debugging infrastructure are almost the same thing.** When you build a system to log and review traces for evaluation, you've also built the system you need to debug production issues. When you build unit tests for evaluation, you've also built a regression suite. The upfront investment pays off in multiple ways simultaneously.
+
+For a concrete example of a recorded AI decision, [try the Gatewise demo](/?demo=gatewise#demos). You can inspect the pull request change, the risk decision, and the proposed checks from one run. The [Gatewise case study](/case-study/gatewise) explains how the evaluation harness uses recorded decisions.
 
 The goal of this post is to get you through each level of that loop, starting from zero.
 

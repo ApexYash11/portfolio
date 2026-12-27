@@ -2,6 +2,8 @@ import { getCalApi } from "@calcom/embed-react";
 
 const embedUrl = "https://app.cal.com/embed/embed.js";
 let calApi: ReturnType<typeof getCalApi> | undefined;
+let subscribedToConfirmations = false;
+const confirmedBookings = new Set<string>();
 
 function loadCalApi() {
   if (calApi) return calApi;
@@ -32,10 +34,11 @@ interface BookingCallbacks {
   onReady: () => void;
   onFailure: () => void;
   onDismiss: () => void;
+  onConfirmed?: () => void;
 }
 
 export async function openBookingDialog(trigger: HTMLAnchorElement, callbacks: BookingCallbacks) {
-  const { signal, calendarReady, onReady, onFailure, onDismiss } = callbacks;
+  const { signal, calendarReady, onReady, onFailure, onDismiss, onConfirmed } = callbacks;
   if (signal.aborted) return;
 
   const cal = await loadCalApi();
@@ -69,6 +72,21 @@ export async function openBookingDialog(trigger: HTMLAnchorElement, callbacks: B
       cal("off", { action: "linkFailed", callback: onFailure });
     }, { once: true });
     cal("ui", { theme: "dark", styles: { branding: { brandColor: "#000000" } } });
+  }
+
+  if (onConfirmed && !subscribedToConfirmations) {
+    // The opening signal ends at linkReady. Confirmations arrive later in the same embed.
+    cal("on", {
+      action: "bookingSuccessfulV2",
+      callback: (event: CustomEvent<{ data?: { uid?: unknown; status?: unknown } }>) => {
+        const { uid, status } = event.detail?.data ?? {};
+        if (typeof status !== "string" || status.toLowerCase() !== "accepted") return;
+        if (typeof uid !== "string" || !uid || confirmedBookings.has(uid)) return;
+        confirmedBookings.add(uid);
+        onConfirmed();
+      },
+    });
+    subscribedToConfirmations = true;
   }
 
   // Cal.com restores focus to the element focused when the popup opens.
