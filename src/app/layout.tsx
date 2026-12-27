@@ -1,6 +1,5 @@
 import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import type { Metadata } from "next";
 import "./globals.css";
@@ -63,6 +62,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script
           dangerouslySetInnerHTML={{
             __html: `window.__motionFallback=setTimeout(function(){document.documentElement.setAttribute('data-motion-fallback','')},2500);`,
@@ -98,13 +100,11 @@ export default function RootLayout({
           }}
         />
         <ThemeProvider attribute="class" defaultTheme="light">
-          <TooltipProvider delayDuration={0}>
-            <MotionGate />
-            <a className="skip-link" href="#page-content">Skip to content</a>
-            <Navbar />
-            <div id="page-content" tabIndex={-1} className="site-shell">{children}</div>
-            <Analytics />
-          </TooltipProvider>
+          <MotionGate />
+          <a className="skip-link" href="#page-content">Skip to content</a>
+          <Navbar />
+          <div id="page-content" tabIndex={-1} className="site-shell">{children}</div>
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>

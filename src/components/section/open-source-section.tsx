@@ -1,7 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-"use client";
-
-import { useMemo, useState } from "react";
+import { OpenSourceArchive } from "./open-source-archive";
 import { DATA } from "@/data/resume";
 import githubStats from "@/data/github-stats.json";
 import contributionNotes from "@/data/contribution-notes.json";
@@ -41,34 +39,22 @@ function readableTitle(title: string) {
 }
 
 export default function OpenSourceSection() {
-  const [showAll, setShowAll] = useState(false);
+  const manualLogos = new Map<string, string>(DATA.openSource.map(repo => [repo.fullName, repo.logoUrl]));
+  manualLogos.set("OrchestratorInc/agent-orchestrator", "/agentwrapper.svg");
 
-  const manualLogos = useMemo(() => {
-    const logos: Record<string, string> = {};
-    for (const repo of DATA.openSource) {
-      logos[repo.fullName] = repo.logoUrl;
-    }
-    logos["OrchestratorInc/agent-orchestrator"] = "/agentwrapper.svg";
-    return logos;
-  }, []);
-
-  const repositories: OpenSourceRepo[] = useMemo(() => {
-    const fromGitHub = githubStats.openSource;
-    if (Array.isArray(fromGitHub) && fromGitHub.length > 0) {
-      return fromGitHub as OpenSourceRepo[];
-    }
-
-    // Fallback to the hand-maintained list when the snapshot has no data yet.
-    return DATA.openSource
-      .map((repo) => ({
-        repo: repo.repo,
-        fullName: repo.fullName,
-        url: repo.url,
-        stars: 0,
-        prs: repo.prs.filter((pr) => pr.merged),
-      }))
-      .filter((repo) => repo.prs.length > 0);
-  }, []);
+  const fromGitHub = githubStats.openSource;
+  // Fall back to the hand-maintained list when the snapshot has no data yet.
+  const repositories: OpenSourceRepo[] = Array.isArray(fromGitHub) && fromGitHub.length > 0
+    ? fromGitHub
+    : DATA.openSource
+        .map(repo => ({
+          repo: repo.repo,
+          fullName: repo.fullName,
+          url: repo.url,
+          stars: 0,
+          prs: repo.prs.filter(pr => pr.merged),
+        }))
+        .filter(repo => repo.prs.length > 0);
 
   const totalMerged = repositories.reduce(
     (sum, repository) => sum + repository.prs.length,
@@ -124,22 +110,10 @@ export default function OpenSourceSection() {
           })}
         </div>
 
-        <div>
-          <button
-            type="button"
-            onClick={() => setShowAll((value) => !value)}
-            aria-expanded={showAll}
-            aria-controls="open-source-full-list"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border/60 bg-card/40 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
-          >
-            {showAll ? "Show less" : "Show all contributions"}
-          </button>
-        </div>
-
-        <div id="open-source-full-list" className="flex flex-col gap-4" hidden={!showAll}>
+        <OpenSourceArchive>
           {repositories.map((repo) => {
             const logo =
-              manualLogos[repo.fullName] ??
+              manualLogos.get(repo.fullName) ??
               `https://github.com/${repo.fullName.split("/")[0]}.png?size=80`;
             return (
               <div key={repo.fullName} className="border-t border-border py-4">
@@ -203,8 +177,8 @@ export default function OpenSourceSection() {
                 </ul>
             </div>
           );
-        })}
-      </div>
+          })}
+        </OpenSourceArchive>
       </div>
     </div>
   );
