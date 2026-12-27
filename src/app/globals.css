@@ -209,6 +209,42 @@
 :is(.nav-links, .project-story, .portrait-socials, .project-actions) a:hover, .hero-link:hover { color: var(--primary); text-decoration: underline; text-underline-offset: .25em; }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 .portfolio > section { padding-block: clamp(2.25rem, 4.3vw, 4rem); border-bottom: 1px solid var(--border); }
+
+@supports (content-visibility: auto) and (contain-intrinsic-block-size: auto 1px) {
+  /* These estimates reserve the closed sections' space until their real size is known. */
+  .portfolio > :is(#demos, #work, #writing, #open-source) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--section-height);
+    overflow-clip-margin: 6px;
+  }
+
+  .portfolio > #demos { --section-height: 55rem; }
+  .portfolio > #work { --section-height: 49rem; }
+  .portfolio > #writing { --section-height: 44rem; }
+  .portfolio > #open-source { --section-height: 35.25rem; }
+
+  @media (max-width: 23rem) {
+    .portfolio > #demos { --section-height: 57rem; }
+    .portfolio > #work { --section-height: 53rem; }
+    .portfolio > #writing { --section-height: 47.5rem; }
+    .portfolio > #open-source { --section-height: 39rem; }
+  }
+
+  @media (min-width: 35rem) and (max-width: 47.99rem) {
+    .portfolio > #demos { --section-height: 49rem; }
+    .portfolio > #work { --section-height: 42rem; }
+    .portfolio > #writing { --section-height: 35rem; }
+    .portfolio > #open-source { --section-height: 29.25rem; }
+  }
+
+  @media (min-width: 48rem) {
+    .portfolio > #demos { --section-height: 37rem; }
+    .portfolio > #work { --section-height: clamp(30rem, calc(58.5rem - 39vw), 41rem); }
+    .portfolio > #writing { --section-height: clamp(29.5rem, calc(24rem + 9.5vw), 34rem); }
+    .portfolio > #open-source { --section-height: clamp(25.25rem, calc(54.5rem - 53vw), 29rem); }
+  }
+}
+
 .paper-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 28%); align-items: center; gap: 5%; }
 .hero-intro { display: grid; justify-items: start; gap: 1rem; }
 .availability { display: inline-flex; align-items: center; gap: .65rem; font-size: .9rem; color: var(--muted-foreground); }
