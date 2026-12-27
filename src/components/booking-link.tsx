@@ -1,20 +1,22 @@
 "use client";
 
 import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
+import { trackPortfolioEvent } from "@/components/portfolio-analytics";
 
 const bookingUrl = "https://cal.com/yash-maheshwari-qklkhu/30min";
+
+function trackConfirmedBooking() {
+  trackPortfolioEvent("booking_confirmed");
+}
 
 export function BookingLink({ className, children }: { className: string; children: ReactNode }) {
   const cancelOpening = useRef<(() => void) | null>(null);
   const calendarReady = useRef(false);
   useEffect(() => () => cancelOpening.current?.(), []);
 
-  function openBooking(event: MouseEvent<HTMLAnchorElement>) {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    event.preventDefault();
+  function openBooking(trigger: HTMLAnchorElement, isTrusted: boolean) {
     if (cancelOpening.current) return;
-    const trigger = event.currentTarget;
+    if (isTrusted) trackPortfolioEvent("booking_start");
     const controller = new AbortController();
 
     function cleanup() {
@@ -46,8 +48,19 @@ export function BookingLink({ className, children }: { className: string; childr
         onReady,
         onFailure: openDirectLink,
         onDismiss: cleanup,
+        onConfirmed: trackConfirmedBooking,
       }))
       .catch(openDirectLink);
+  }
+
+  function handleClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      if (event.nativeEvent.isTrusted) trackPortfolioEvent("booking_start");
+      return;
+    }
+    event.preventDefault();
+    openBooking(event.currentTarget, event.nativeEvent.isTrusted);
   }
 
   return (
@@ -55,11 +68,14 @@ export function BookingLink({ className, children }: { className: string; childr
       href={bookingUrl}
       className={className}
       aria-label="Prefer a call? Schedule a 30-minute call with Yash"
-      onClick={openBooking}
+      onClick={handleClick}
+      onAuxClick={event => {
+        if (event.button === 1 && event.nativeEvent.isTrusted) trackPortfolioEvent("booking_start");
+      }}
       onKeyDown={event => {
         if (event.key !== " ") return;
         event.preventDefault();
-        if (!event.repeat) event.currentTarget.click();
+        if (!event.repeat) openBooking(event.currentTarget, event.nativeEvent.isTrusted);
       }}
     >
       {children}

@@ -3,7 +3,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { DATA } from "@/data/resume";
 import type { Metadata } from "next";
 import "./globals.css";
-import { Analytics } from "@vercel/analytics/react";
+import { PortfolioAnalytics } from "@/components/portfolio-analytics";
 
 const indexable = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production";
 const description = "Yash Maheshwari’s portfolio, with AI and backend engineering work, open-source contributions, project case studies and technical writing.";
@@ -87,7 +87,7 @@ export default function RootLayout({
           <Navbar />
         </ThemeProvider>
         <div id="page-content" tabIndex={-1} className="site-shell">{children}</div>
-        <Analytics />
+        {process.env.VERCEL_ENV === "production" && <PortfolioAnalytics />}
       </body>
     </html>
   );

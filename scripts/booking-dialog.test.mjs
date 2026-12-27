@@ -71,8 +71,8 @@ function mockEmbed(t) {
     return modal;
   }
 
-  function emit(iframe, action) {
-    if (frames.has(iframe) && !iframe.removed) callbacks.get(action)?.();
+  function emit(iframe, action, data) {
+    if (frames.has(iframe) && !iframe.removed) callbacks.get(action)?.({ detail: { data } });
   }
 
   return { commands, callbacks, dispatch, load, frames, attachModal, emit };
@@ -133,6 +133,37 @@ test("a dismissed iframe cannot deliver readiness or failure to a booking retry"
   assert.equal(onFailure.mock.callCount(), 1);
   retry.abort();
   assert.equal(embed.callbacks.size, 0);
+});
+
+test("only a fresh accepted booking confirms once, including after the calendar becomes ready", async t => {
+  const embed = mockEmbed(t);
+  const { openBookingDialog } = await import("../src/components/booking-dialog.ts?confirmation");
+  const opening = new AbortController();
+  const onConfirmed = t.mock.fn();
+  const callbacks = {
+    signal: opening.signal, calendarReady: false, onReady: () => opening.abort(),
+    onFailure: () => assert.fail("Failed embed"), onDismiss: () => opening.abort(), onConfirmed,
+  };
+  const pending = openBookingDialog(trigger, callbacks);
+  embed.load();
+  await pending;
+
+  const { child: iframe } = embed.attachModal();
+  embed.emit(iframe, "linkReady");
+  assert.equal(onConfirmed.mock.callCount(), 0);
+  embed.emit(iframe, "bookingSuccessfulV2", { uid: "fixture", status: "PENDING" });
+  embed.emit(iframe, "bookingSuccessfulV2", { status: "ACCEPTED" });
+  embed.emit(iframe, "dryRunBookingSuccessfulV2", { uid: "fixture", status: "ACCEPTED" });
+  embed.emit(iframe, "rescheduleBookingSuccessfulV2", { uid: "fixture", status: "ACCEPTED" });
+  assert.equal(onConfirmed.mock.callCount(), 0);
+
+  embed.emit(iframe, "bookingSuccessfulV2", { uid: "fixture", status: "ACCEPTED" });
+  await openBookingDialog(trigger, { ...callbacks, calendarReady: true, signal: new AbortController().signal });
+  embed.emit(iframe, "bookingSuccessfulV2", { uid: "fixture", status: "ACCEPTED" });
+  assert.equal(onConfirmed.mock.callCount(), 1);
+  assert.deepEqual(onConfirmed.mock.calls[0].arguments, []);
+  embed.emit(iframe, "bookingSuccessfulV2", { uid: "another-fixture", status: "accepted" });
+  assert.equal(onConfirmed.mock.callCount(), 2);
 });
 
 test("an embed script error rejects the pending open for the direct-link fallback", async t => {

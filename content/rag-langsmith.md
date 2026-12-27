@@ -1,14 +1,14 @@
 ---
-title: "RAG Systems in Production: From 40% Accuracy to 95% with LangSmith"
-seoTitle: "How to Evaluate RAG with LangSmith: Tracing & Testing | Yash Maheshwari"
+title: "How to Trace and Evaluate RAG with LangSmith"
+seoTitle: "LangSmith RAG Evaluation: Tracing, Datasets, and Testing"
 publishedAt: "2026-02-16"
 summary: "Follow a wrong answer through a LangSmith trace to see which passages the retriever picked."
-seoDescription: "Learn how to trace RAG pipelines, evaluate answer quality, and debug production chains with LangSmith in this practical guide to RAG testing."
+seoDescription: "Use LangSmith to trace a RAG pipeline, build an evaluation dataset, and test retrieval quality and answer groundedness before shipping changes."
 image: "/images-rag-langsmith/cover_image_rag.jpg"
 author: "Yash Maheshwari"
 ---
 
-How to trace, evaluate, and optimize Retrieval-Augmented Generation pipelines for production deployment.
+A wrong answer in a retrieval-augmented generation (RAG) system can start with the passages the retriever picked or with how the model used them. This guide shows how to inspect both steps in a LangSmith trace, turn failures into an evaluation dataset, and test retrieval quality and answer groundedness as you change the pipeline.
 
 ## 1. The RAG Performance Gap
 
@@ -542,6 +542,8 @@ relevance = LangChainStringEvaluator(
 **What it checks:** Answer actually addresses the user's question
 
 **3. Groundedness (Answer vs Retrieved Docs)**
+
+To see what grounding looks like to a reader, [try the ClaimWise demo](/?demo=claimwise#demos) and choose a coverage question. It shows each sample answer beside the policy clause that supports it. The [ClaimWise case study](/case-study/claimwise) describes the document workflow behind the project.
 
 ```python
 from langsmith.evaluation import evaluate
