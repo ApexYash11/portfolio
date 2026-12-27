@@ -18,12 +18,14 @@ export function BookingLink({ className, children }: { className: string; childr
     const controller = new AbortController();
 
     function cleanup() {
+      if (controller.signal.aborted) return;
       cancelOpening.current = null;
-      controller.abort();
       clearTimeout(timeout);
+      controller.abort();
     }
 
     function onReady() {
+      if (controller.signal.aborted) return;
       calendarReady.current = true;
       cleanup();
     }
@@ -43,6 +45,7 @@ export function BookingLink({ className, children }: { className: string; childr
         calendarReady: calendarReady.current,
         onReady,
         onFailure: openDirectLink,
+        onDismiss: cleanup,
       }))
       .catch(openDirectLink);
   }

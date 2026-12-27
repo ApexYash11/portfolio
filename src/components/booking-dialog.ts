@@ -1,27 +1,51 @@
 import { getCalApi } from "@calcom/embed-react";
 
 const embedUrl = "https://app.cal.com/embed/embed.js";
+let calApi: ReturnType<typeof getCalApi> | undefined;
+
+function loadCalApi() {
+  if (calApi) return calApi;
+
+  const listeners = new AbortController();
+  const scriptLoaded = new Promise<void>((resolve, reject) => {
+    function onScriptEvent(event: Event) {
+      if (!(event.target instanceof HTMLScriptElement) || event.target.src !== embedUrl) return;
+      if (event.type === "load") resolve();
+      else reject(new Error("Cal embed script failed to load"));
+    }
+
+    const options = { capture: true, signal: listeners.signal };
+    document.addEventListener("load", onScriptEvent, options);
+    document.addEventListener("error", onScriptEvent, options);
+  });
+
+  // getCalApi initializes the queue before the script can execute its commands.
+  calApi = Promise.all([getCalApi({ embedJsUrl: embedUrl }), scriptLoaded])
+    .then(([cal]) => cal)
+    .finally(() => listeners.abort());
+  return calApi;
+}
 
 interface BookingCallbacks {
   signal: AbortSignal;
   calendarReady: boolean;
   onReady: () => void;
   onFailure: () => void;
+  onDismiss: () => void;
 }
 
 export async function openBookingDialog(trigger: HTMLAnchorElement, callbacks: BookingCallbacks) {
-  const { signal, calendarReady, onReady, onFailure } = callbacks;
+  const { signal, calendarReady, onReady, onFailure, onDismiss } = callbacks;
   if (signal.aborted) return;
 
-  function onScriptError(event: Event) {
-    if (event.target instanceof HTMLScriptElement && event.target.src === embedUrl) onFailure();
-  }
-
-  document.addEventListener("error", onScriptError, { capture: true, signal });
-  const cal = await getCalApi({ embedJsUrl: embedUrl });
-  if (signal.aborted) return;
+  const cal = await loadCalApi();
+  if (signal.aborted || !trigger.isConnected) return;
 
   if (!calendarReady) {
+    // Cal dispatches a non-bubbling close event on its host element.
+    document.addEventListener("close", event => {
+      if (event.target instanceof HTMLElement && event.target.localName === "cal-modal-box") onDismiss();
+    }, { capture: true, signal });
     cal("on", { action: "linkReady", callback: onReady });
     cal("on", { action: "linkFailed", callback: onFailure });
     signal.addEventListener("abort", () => {
