@@ -2,7 +2,6 @@ import { getCalApi } from "@calcom/embed-react";
 
 const embedUrl = "https://app.cal.com/embed/embed.js";
 let calApi: ReturnType<typeof getCalApi> | undefined;
-let clearDismissedModal: (() => void) | undefined;
 
 function loadCalApi() {
   if (calApi) return calApi;
@@ -42,29 +41,26 @@ export async function openBookingDialog(trigger: HTMLAnchorElement, callbacks: B
   const cal = await loadCalApi();
   if (signal.aborted || !trigger.isConnected) return;
 
-  clearDismissedModal?.();
   if (!calendarReady) {
     // Cal dispatches a non-bubbling close event on its host element.
     document.addEventListener("close", event => {
       const modal = event.target;
       if (!(modal instanceof HTMLElement) || modal.localName !== "cal-modal-box") return;
-      onDismiss();
 
-      function clear() {
-        cal("off", { action: "linkReady", callback: closeAfterReady });
-        cal("off", { action: "linkFailed", callback: clear });
-        clearDismissedModal = undefined;
+      // Detach the iframe's browsing context before a retry can receive its messages.
+      const iframe = modal.querySelector("iframe");
+      iframe?.remove();
+      modal.remove();
+      if (iframe) {
+        // Cal has no disposal command. Release the detached frame from the
+        // current SDK's message registry when it exposes that registry.
+        const embed = cal as typeof cal & {
+          instance?: { constructor: { iframesByNamespace?: Record<string, Set<HTMLIFrameElement>> } };
+        };
+        const frames = embed.instance?.constructor.iframesByNamespace?.[""];
+        if (frames instanceof Set) frames.delete(iframe);
       }
-
-      const closeAfterReady = () => {
-        clear();
-        // Cal's own readiness handler opens the host again before this runs.
-        modal.setAttribute("state", "closed");
-      };
-
-      clearDismissedModal = clear;
-      cal("on", { action: "linkReady", callback: closeAfterReady });
-      cal("on", { action: "linkFailed", callback: clear });
+      onDismiss();
     }, { capture: true, signal });
     cal("on", { action: "linkReady", callback: onReady });
     cal("on", { action: "linkFailed", callback: onFailure });

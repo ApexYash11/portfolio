@@ -6,8 +6,12 @@ class Element {
     this.localName = localName;
   }
 
-  setAttribute(name, value) {
-    this[name] = value;
+  querySelector(name) {
+    return this.child?.localName === name ? this.child : null;
+  }
+
+  remove() {
+    this.removed = true;
   }
 }
 
@@ -43,25 +47,40 @@ function mockEmbed(t) {
 
   const commands = [];
   const callbacks = new Map();
+  const frames = new Set();
   function load() {
     // The embed drains the SDK stub and forwards subsequent pushes to its API.
     const queue = window.Cal.q;
     const execute = ([action, argument]) => {
       commands.push(action);
       if (action === "on") callbacks.set(argument.action, argument.callback);
-      if (action === "off") callbacks.delete(argument.action);
+      if (action === "off" && callbacks.get(argument.action) === argument.callback) {
+        callbacks.delete(argument.action);
+      }
     };
+    window.Cal.instance = { constructor: { iframesByNamespace: { "": frames } } };
     queue.splice(0).forEach(execute);
     queue.push = execute;
     dispatch("load");
   }
 
-  return { commands, callbacks, dispatch, load };
+  function attachModal() {
+    const modal = new Element("cal-modal-box");
+    modal.child = new Element("iframe");
+    frames.add(modal.child);
+    return modal;
+  }
+
+  function emit(iframe, action) {
+    if (frames.has(iframe) && !iframe.removed) callbacks.get(action)?.();
+  }
+
+  return { commands, callbacks, dispatch, load, frames, attachModal, emit };
 }
 
 const trigger = { href: "https://cal.com/example/30min", isConnected: true, focus() {} };
 
-test("canceled script waits never open a modal and late readiness keeps a dismissed modal closed", async t => {
+test("a dismissed iframe cannot deliver readiness or failure to a booking retry", async t => {
   const embed = mockEmbed(t);
   const { openBookingDialog } = await import("../src/components/booking-dialog.ts");
   const controller = new AbortController();
@@ -89,32 +108,30 @@ test("canceled script waits never open a modal and late readiness keeps a dismis
   assert.equal(embed.commands.at(-1), "modal");
   embed.dispatch("close", new Element("dialog"));
   assert.equal(onDismiss.mock.callCount(), 0);
-  const modal = new Element("cal-modal-box");
+  const modal = embed.attachModal();
   embed.dispatch("close", modal);
   embed.dispatch("close", modal);
   assert.equal(onDismiss.mock.callCount(), 1);
-  assert.notEqual(embed.callbacks.get("linkReady"), onReady);
-  assert.notEqual(embed.callbacks.get("linkFailed"), onFailure);
-
-  modal.setAttribute("state", "loaded");
-  embed.callbacks.get("linkReady")();
-  assert.equal(modal.state, "closed");
+  assert.equal(modal.removed, true);
+  assert.equal(modal.child.removed, true);
+  assert.equal(embed.frames.size, 0);
   assert.equal(embed.callbacks.size, 0);
-  assert.equal(onReady.mock.callCount(), 0);
-  assert.equal(onFailure.mock.callCount(), 0);
 
   const retry = new AbortController();
   await openBookingDialog(trigger, {
     signal: retry.signal, calendarReady: false, onReady, onFailure, onDismiss: () => retry.abort(),
   });
-  embed.dispatch("close", modal);
-  const next = new AbortController();
-  await openBookingDialog(trigger, {
-    signal: next.signal, calendarReady: false, onReady, onFailure, onDismiss,
-  });
-  assert.equal(embed.callbacks.get("linkReady"), onReady);
-  assert.equal(embed.callbacks.get("linkFailed"), onFailure);
-  next.abort();
+  const activeModal = embed.attachModal();
+  embed.emit(modal.child, "linkFailed");
+  embed.emit(modal.child, "linkReady");
+  assert.equal(onReady.mock.callCount(), 0);
+  assert.equal(onFailure.mock.callCount(), 0);
+  assert.equal(activeModal.removed, undefined);
+  embed.emit(activeModal.child, "linkReady");
+  embed.emit(activeModal.child, "linkFailed");
+  assert.equal(onReady.mock.callCount(), 1);
+  assert.equal(onFailure.mock.callCount(), 1);
+  retry.abort();
   assert.equal(embed.callbacks.size, 0);
 });
 
