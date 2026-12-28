@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { trackDemoInteraction } from "@/components/portfolio-analytics";
+import { shouldFocusDemoOnRestore } from "@/lib/demo-navigation.mjs";
 import { DemoLinks } from "./demo-links";
 import type { GatewiseExample } from "../project-demos-section";
 
@@ -57,7 +58,7 @@ export function ProjectDemoSwitcher({ gatewise }: { gatewise: GatewiseExample })
       const choice = demoChoices.find(demo => demo.id === id);
       void selectDemo(choice?.id ?? "gatewise");
       cancelAnimationFrame(scrollFrame);
-      if (!choice) return;
+      if (!choice || !shouldFocusDemoOnRestore(window.location.hash)) return;
 
       scrollFrame = requestAnimationFrame(() => {
         shell.current?.closest("section")?.scrollIntoView({ block: "start", behavior: "instant" });

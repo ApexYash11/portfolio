@@ -12,7 +12,7 @@ export default function ProjectDemosSection({ gatewise }: { gatewise: GatewiseEx
           <p className="paper-label">Three local prototypes</p>
           <h2 id="demos-heading">Try a project</h2>
         </div>
-        <p>Illustrative data only. These demos make no external requests.</p>
+        <p>Illustrative data only. These demos use local sample data. We measure which demo is used, not choices or inputs.</p>
       </header>
       <noscript>
         <p className="demo-muted pb-4">
