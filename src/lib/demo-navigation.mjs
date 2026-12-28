@@ -1,3 +1,8 @@
 export function shouldFocusDemoOnRestore(hash) {
-  return hash === "" || hash === "#demos";
+  if (hash === "") return true;
+  try {
+    return decodeURIComponent(hash) === "#demos";
+  } catch {
+    return false;
+  }
 }
