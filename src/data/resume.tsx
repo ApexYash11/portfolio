@@ -236,7 +236,6 @@ export const DATA = {
     {
       title: "Gatewise",
       featured: true,
-      homepageSummary: "Reviews pull requests for risk and missing checks, then saves its decisions and proposed next steps for maintainers.",
       href: "https://github.com/ApexYash11/Gatewise",
       dates: "2026",
       active: false,
@@ -262,7 +261,6 @@ export const DATA = {
     },
     {
       title: "Jasper Finance",
-      homepageSummary: "Plans multi-step financial research, validates tool results, and saves reports with confidence scores and an audit trail.",
       href: "https://github.com/ApexYash11/jasper",
       dates: "",
       active: false,

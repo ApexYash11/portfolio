@@ -15,13 +15,12 @@ export default function ProjectsSection() {
     const caseStudy = project.links.find(link => link.type === "Case Study");
     const demoId = caseStudy?.href.split("/").pop();
     if ("homepageSummary" in project && caseStudy) {
-      const thumbnail = "homepageThumbnail" in project ? project.homepageThumbnail : undefined;
       selected.push(
         <article key={project.href} id={`project-${caseStudy.href.split("/").pop()}`}
           className="project-brief" data-reveal>
           <img
-            src={thumbnail ? projectImage(thumbnail, 176) : project.image}
-            srcSet={thumbnail ? thumbnailWidths.map(width => `${projectImage(thumbnail, width)} ${width}w`).join(", ") : undefined}
+            src={projectImage(project.homepageThumbnail, 176)}
+            srcSet={thumbnailWidths.map(width => `${projectImage(project.homepageThumbnail, width)} ${width}w`).join(", ")}
             sizes="clamp(72px, 17vw, 176px)"
             alt=""
             width={176}
