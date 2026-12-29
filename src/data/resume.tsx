@@ -142,9 +142,9 @@ export const DATA = {
       start: "Jul 2026",
       end: "Present",
       featuredContribution:
-        "Led two projects for the finance department at WSP.",
+        "Led projects for the finance department at WSP.",
       description:
-        "Led two projects for the finance department at WSP. • Work with internal teams and subject matter experts to identify repetitive tasks and integrate AI into existing workflows. • Streamlined multi-step AI agent workflows on Azure using PostgreSQL, Azure database services and cloud infrastructure. • Connected internal systems so teams can share knowledge, find answers and learn from one another in one place. • Build backend APIs and data pipelines that let LLMs coordinate tools across engineering workflows.",
+        "Led projects for the finance department at WSP. • Work with internal teams and subject matter experts to identify repetitive tasks and integrate AI into existing workflows. • Streamlined multi-step AI agent workflows on Azure using PostgreSQL, Azure database services and cloud infrastructure. • Connected internal systems so teams can share knowledge, find answers and learn from one another in one place. • Build backend APIs and data pipelines that let LLMs coordinate tools across engineering workflows.",
     },
     {
       company: "Orydle",
