@@ -59,6 +59,9 @@ export default async function Page() {
             <a className="hero-link" href="/resume.pdf" download>
               Download Resume <Download size={15} aria-hidden />
             </a>
+            <a className="hero-link" href="#contact">
+              Get in touch <ArrowUpRight size={15} aria-hidden />
+            </a>
           </div>
         </div>
         <figure className="hero-portrait" data-reveal>

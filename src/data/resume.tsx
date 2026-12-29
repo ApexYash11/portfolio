@@ -128,9 +128,9 @@ export const DATA = {
       start: "May 2026",
       end: "Present",
       featuredContribution:
-        "Fixed session controls that could affect the wrong coding agent after a tab switch.",
+        "Fixed a bug that could send a command to the wrong coding agent after a tab switch.",
       description:
-        "Fixed session controls that could affect the wrong coding agent after a tab switch. Also corrected the tmux liveness check so an exited agent can be detected even when its pane stays open. • Fixed instruction loading for Cursor and Copilot and surfaced OpenCode tool executions as distinct events in the activity stream. • Improved recovery across restarts so a chat can reconnect when an agent is waiting for an answer. • Added reviewer preflight checks for missing binaries and unavailable read-only sandboxes. Recorded prompt byte counts at spawn so developers can inspect what the orchestrator sent.",
+        "Fixed a bug that could send a command to the wrong coding agent after a tab switch. • Corrected the tmux liveness check so an exited agent can be detected even when its pane stays open. • Fixed instruction loading for Cursor and Copilot and surfaced OpenCode tool executions as distinct events in the activity stream. • Improved recovery across restarts so a chat can reconnect when an agent is waiting for an answer. • Added reviewer preflight checks for missing binaries and unavailable read-only sandboxes. • Recorded prompt byte counts at spawn so developers can inspect what the orchestrator sent.",
     },
     {
       company: "WSP",
@@ -142,9 +142,9 @@ export const DATA = {
       start: "Jul 2026",
       end: "Present",
       featuredContribution:
-        "Building internal automation tools for repeatable engineering tasks, including LLM workflows that coordinate tools across several steps.",
+        "Led projects for the finance department at WSP.",
       description:
-        "Working with WSP’s engineering teams in Bengaluru to bring AI into their day-to-day workflows. • Building internal automation tools for repeatable engineering tasks, including LLM workflows that coordinate tools across several steps. • Developing the backend APIs and data-processing pipelines that those workflows rely on.",
+        "Led projects for the finance department at WSP. • Work with internal teams and subject matter experts to identify repetitive tasks and integrate AI into existing workflows. • Streamlined multi-step AI agent workflows on Azure using PostgreSQL, Azure database services and cloud infrastructure. • Connected internal systems so teams can share knowledge, find answers and learn from one another in one place. • Build backend APIs and data pipelines that let LLMs coordinate tools across engineering workflows.",
     },
     {
       company: "Orydle",
@@ -156,9 +156,9 @@ export const DATA = {
       start: "Jan 2026",
       end:"Apr 2026",
       featuredContribution:
-        "Built the FastAPI and PostgreSQL backend for an AI-powered cloud IDE.",
+        "Increased backend throughput by 30% by moving work to asynchronous services.",
       description:
-        "Built the FastAPI and PostgreSQL backend for an AI-powered cloud IDE. Integrated the GitHub API to ingest repositories and index individual branches for code search and contextual suggestions. • Implemented chunking, vector indexing and reranking for semantic retrieval. Async services improved backend throughput by 30%. • Added checkpointing and streamed workflow updates over WebSockets so clients could follow distributed jobs as they ran. • Reduced external LLM costs by 25% through prompt changes and structured response schemas. Added retries and fallback paths for failed agent calls.",
+        "Increased backend throughput by 30% by moving work to asynchronous services. • Cut external LLM costs by 25% with prompt changes and structured response schemas. • Built the FastAPI and PostgreSQL backend for an AI-powered cloud IDE. • Integrated the GitHub API to ingest repositories and index individual branches for code search and contextual suggestions. • Implemented chunking, vector indexing and reranking for semantic retrieval. • Added checkpointing and streamed workflow updates over WebSockets so clients could follow distributed jobs as they ran. • Added retries and fallback paths for failed agent calls.",
     },
     {
       company: "devx AI labs",
@@ -170,9 +170,9 @@ export const DATA = {
       start: "Dec 2025",
       end: "Jan 2026",
       featuredContribution:
-        "Built a forecasting engine for D2C inventory planning using SARIMAX and scikit-learn.",
+        "Improved demand forecast accuracy by about 70% through feature engineering and model calibration.",
       description:
-        "Built a forecasting engine for D2C inventory planning using SARIMAX and scikit-learn. Feature engineering and model calibration improved prediction accuracy by about 70%. • Produced P10, P50 and P90 forecasts so planners could compare low, median and high demand before reordering. • Cut preprocessing time by 40% using Pandas and NumPy, and served predictions through asynchronous FastAPI endpoints with sub-100ms latency. • Maintained evaluation datasets and regression tests to catch drift before deployment. Automated business report generation using Hugging Face Transformers.",
+        "Improved demand forecast accuracy by about 70% through feature engineering and model calibration. • Cut preprocessing time by 40% with Pandas and NumPy. • Built a forecasting engine for D2C inventory planning using SARIMAX and scikit-learn. • Produced P10, P50 and P90 forecasts so planners could compare low, median and high demand before reordering. • Served predictions through asynchronous FastAPI endpoints with sub-100ms latency. • Maintained evaluation datasets and regression tests to catch drift before deployment. • Automated business report generation using Hugging Face Transformers.",
     },
     {
       company: "Traceroot AI",
@@ -291,7 +291,7 @@ export const DATA = {
     },
     {
       title: "StockIQ",
-      homepageSummary: "Forecasts what to reorder and how much stock each warehouse needs.",
+      homepageSummary: "Forecasts weekly demand and turns low, median, and high estimates into reorder and warehouse allocation recommendations.",
       href: "https://github.com/ApexYash11/StockIQ",
       dates: "",
       active: false,
@@ -317,7 +317,7 @@ export const DATA = {
     },
     {
       title: "ClaimWise",
-      homepageSummary: "Compares insurance policies side by side and shows which terms answer your coverage questions.",
+      homepageSummary: "Compares insurance policies and answers coverage questions; retrieval-pipeline optimization reduced response latency by about 60%.",
       href: "https://github.com/ApexYash11/Claimwise",
       dates: "",
       active: false,
