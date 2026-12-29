@@ -8,6 +8,7 @@ interface Props {
   featured?: boolean;
   title: string;
   href?: string;
+  demoId?: string;
   description: string;
   dates: string;
   tags: readonly string[];
@@ -27,6 +28,7 @@ export function ProjectCard({
   featured,
   title,
   href,
+  demoId,
   description,
   dates,
   tags,
@@ -66,6 +68,11 @@ export function ProjectCard({
           {tags.map(tag => <li key={tag}>{tag}</li>)}
         </ul>
         <div className="project-actions">
+          {demoId && (
+            <a href={`/?demo=${demoId}#demos`} aria-label={`Try the ${title} demo`}>
+              Try demo <ArrowRight aria-hidden />
+            </a>
+          )}
           {links?.map(link => {
             const external = /^https?:/.test(link.href);
             return (
