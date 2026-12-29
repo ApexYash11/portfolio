@@ -128,9 +128,9 @@ export const DATA = {
       start: "May 2026",
       end: "Present",
       featuredContribution:
-        "Fixed session controls that could affect the wrong coding agent after a tab switch.",
+        "Fixed a bug that could send a command to the wrong coding agent after a tab switch.",
       description:
-        "Fixed session controls that could affect the wrong coding agent after a tab switch. Also corrected the tmux liveness check so an exited agent can be detected even when its pane stays open. • Fixed instruction loading for Cursor and Copilot and surfaced OpenCode tool executions as distinct events in the activity stream. • Improved recovery across restarts so a chat can reconnect when an agent is waiting for an answer. • Added reviewer preflight checks for missing binaries and unavailable read-only sandboxes. Recorded prompt byte counts at spawn so developers can inspect what the orchestrator sent.",
+        "Fixed a bug that could send a command to the wrong coding agent after a tab switch. • Corrected the tmux liveness check so an exited agent can be detected even when its pane stays open. • Fixed instruction loading for Cursor and Copilot and surfaced OpenCode tool executions as distinct events in the activity stream. • Improved recovery across restarts so a chat can reconnect when an agent is waiting for an answer. • Added reviewer preflight checks for missing binaries and unavailable read-only sandboxes. • Recorded prompt byte counts at spawn so developers can inspect what the orchestrator sent.",
     },
     {
       company: "WSP",
@@ -142,9 +142,9 @@ export const DATA = {
       start: "Jul 2026",
       end: "Present",
       featuredContribution:
-        "Building internal automation tools for repeatable engineering tasks, including LLM workflows that coordinate tools across several steps.",
+        "Building LLM workflows that automate repetitive tasks for engineering teams at WSP.",
       description:
-        "Working with WSP’s engineering teams in Bengaluru to bring AI into their day-to-day workflows. • Building internal automation tools for repeatable engineering tasks, including LLM workflows that coordinate tools across several steps. • Developing the backend APIs and data-processing pipelines that those workflows rely on.",
+        "Building LLM workflows that automate repetitive tasks for engineering teams at WSP. • Developing the backend APIs and data-processing pipelines that those workflows rely on.",
     },
     {
       company: "Orydle",
@@ -156,9 +156,9 @@ export const DATA = {
       start: "Jan 2026",
       end:"Apr 2026",
       featuredContribution:
-        "Async services improved backend throughput by 30%; prompt changes and structured response schemas cut external LLM costs by 25%.",
+        "Increased backend throughput by 30% by moving work to asynchronous services.",
       description:
-        "Async services improved backend throughput by 30%; prompt changes and structured response schemas cut external LLM costs by 25%. • Built the FastAPI and PostgreSQL backend for an AI-powered cloud IDE. • Integrated the GitHub API to ingest repositories and index individual branches for code search and contextual suggestions. • Implemented chunking, vector indexing and reranking for semantic retrieval. • Added checkpointing and streamed workflow updates over WebSockets so clients could follow distributed jobs as they ran. • Added retries and fallback paths for failed agent calls.",
+        "Increased backend throughput by 30% by moving work to asynchronous services. • Cut external LLM costs by 25% with prompt changes and structured response schemas. • Built the FastAPI and PostgreSQL backend for an AI-powered cloud IDE. • Integrated the GitHub API to ingest repositories and index individual branches for code search and contextual suggestions. • Implemented chunking, vector indexing and reranking for semantic retrieval. • Added checkpointing and streamed workflow updates over WebSockets so clients could follow distributed jobs as they ran. • Added retries and fallback paths for failed agent calls.",
     },
     {
       company: "devx AI labs",
@@ -170,9 +170,9 @@ export const DATA = {
       start: "Dec 2025",
       end: "Jan 2026",
       featuredContribution:
-        "Feature engineering and model calibration improved forecast accuracy by about 70%; Pandas and NumPy cut preprocessing time by 40%.",
+        "Improved demand forecast accuracy by about 70% through feature engineering and model calibration.",
       description:
-        "Feature engineering and model calibration improved forecast accuracy by about 70%; Pandas and NumPy cut preprocessing time by 40%. • Built a forecasting engine for D2C inventory planning using SARIMAX and scikit-learn. • Produced P10, P50 and P90 forecasts so planners could compare low, median and high demand before reordering. • Served predictions through asynchronous FastAPI endpoints with sub-100ms latency. • Maintained evaluation datasets and regression tests to catch drift before deployment. • Automated business report generation using Hugging Face Transformers.",
+        "Improved demand forecast accuracy by about 70% through feature engineering and model calibration. • Cut preprocessing time by 40% with Pandas and NumPy. • Built a forecasting engine for D2C inventory planning using SARIMAX and scikit-learn. • Produced P10, P50 and P90 forecasts so planners could compare low, median and high demand before reordering. • Served predictions through asynchronous FastAPI endpoints with sub-100ms latency. • Maintained evaluation datasets and regression tests to catch drift before deployment. • Automated business report generation using Hugging Face Transformers.",
     },
     {
       company: "Traceroot AI",
