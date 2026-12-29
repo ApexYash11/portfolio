@@ -53,11 +53,14 @@ export default async function Page() {
             Hey, I’m Yash. Surat is home, and I’m in Bangalore these days. Glad you’re here.
           </p>
           <p className="hero-builds">
-            I build agentic AI systems, backend services, and retrieval workflows.
+            I focus on agentic AI and backend engineering. At WSP, I’m building LLM workflows and the APIs behind them.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <a className="hero-link" href="/resume.pdf" download>
               Download Resume <Download size={15} aria-hidden />
+            </a>
+            <a className="hero-link" href="#contact">
+              Get in touch <ArrowUpRight size={15} aria-hidden />
             </a>
           </div>
         </div>
