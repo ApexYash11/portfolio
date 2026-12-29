@@ -35,7 +35,7 @@ export default function ProjectsSection() {
               Read case study <ArrowRight size={15} aria-hidden />
             </Link>
             {demoId && demoProjectIds.has(demoId) && (
-              <Link href={`/?demo=${demoId}#demos`} className="hero-link" aria-label={`Try the ${project.title} demo`}>
+              <Link href={`/?demo=${demoId}#demos`} data-demo-link={demoId} className="hero-link" aria-label={`Try the ${project.title} demo`}>
                 Try demo <ArrowRight size={15} aria-hidden />
               </Link>
             )}

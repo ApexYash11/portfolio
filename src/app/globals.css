@@ -207,7 +207,7 @@
 .nav-links a, .portrait-socials a, .hero-link, .project-actions a { min-height: 2.75rem; align-content: center; }
 .nav-menu-toggle { display: none; min-width: 2.75rem; min-height: 2.75rem; align-items: center; justify-content: center; transition: background-color 120ms ease-out, transform 120ms ease-out; }
 .nav-menu-toggle svg { width: 1.25rem; height: 1.25rem; }
-.mobile-nav { display: contents; }
+.mobile-nav { display: none; }
 .nav-menu-toggle { list-style: none; cursor: pointer; }
 .nav-menu-toggle::-webkit-details-marker { display: none; }
 .nav-menu-close, .mobile-nav[open] .nav-menu-open { display: none; }
@@ -457,6 +457,8 @@
   .footer-main { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .site-nav { min-height: 3.75rem; gap: .5rem; flex-wrap: wrap; }
   .wordmark { font-size: 2rem; }
+  .desktop-nav-links { display: none; }
+  .mobile-nav { display: contents; }
   .nav-menu-toggle { display: inline-flex; margin-left: auto; }
   .nav-links { display: none; flex-basis: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .75rem; padding-block: .25rem .75rem; font-size: .95rem; }
   .mobile-nav[open] .nav-links { display: grid; }

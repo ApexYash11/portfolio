@@ -69,7 +69,7 @@ export function ProjectCard({
         </ul>
         <div className="project-actions">
           {demoId && (
-            <a href={`/?demo=${demoId}#demos`} aria-label={`Try the ${title} demo`}>
+            <a href={`/?demo=${demoId}#demos`} data-demo-link={demoId} aria-label={`Try the ${title} demo`}>
               Try demo <ArrowRight aria-hidden />
             </a>
           )}

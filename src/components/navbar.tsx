@@ -13,24 +13,31 @@ export default function Navbar() {
         <Link href="/" prefetch={false} className="wordmark" aria-label={`${DATA.name} — Home`}>
           Yash
         </Link>
+        <NavigationLinks className="desktop-nav-links" />
         <details className="mobile-nav">
-          <summary className="nav-menu-toggle" aria-label="Toggle navigation menu" aria-controls="site-nav-links">
+          <summary className="nav-menu-toggle" aria-label="Toggle navigation menu" aria-controls="mobile-site-nav-links">
             <span className="sr-only">Navigation menu</span>
             <Menu className="nav-menu-open" aria-hidden />
             <X className="nav-menu-close" aria-hidden />
           </summary>
-          <div id="site-nav-links" className="nav-links">
-            <Link href="/#projects" prefetch={false}>Projects</Link>
-            <Link href="/#work" prefetch={false}><span className="sm:hidden">Work</span><span className="hidden sm:inline">Experience</span></Link>
-            <Link href="/blog" prefetch={false}>Writing</Link>
-            <a className="text-primary" href={`mailto:${DATA.contact.email}`}>Email ↗</a>
-            <ModeToggle className={cn(buttonVariants({ variant: "link", size: "icon" }))}>
-              <SunIcon className="hidden dark:block" />
-              <MoonIcon className="dark:hidden" />
-            </ModeToggle>
-          </div>
+          <NavigationLinks id="mobile-site-nav-links" />
         </details>
       </nav>
     </header>
+  );
+}
+
+function NavigationLinks({ id, className }: { id?: string; className?: string }) {
+  return (
+    <div id={id} className={cn("nav-links", className)}>
+      <Link href="/#projects" prefetch={false}>Projects</Link>
+      <Link href="/#work" prefetch={false}><span className="sm:hidden">Work</span><span className="hidden sm:inline">Experience</span></Link>
+      <Link href="/blog" prefetch={false}>Writing</Link>
+      <a className="text-primary" href={`mailto:${DATA.contact.email}`}>Email ↗</a>
+      <ModeToggle className={cn(buttonVariants({ variant: "link", size: "icon" }))}>
+        <SunIcon className="hidden dark:block" />
+        <MoonIcon className="dark:hidden" />
+      </ModeToggle>
+    </div>
   );
 }
