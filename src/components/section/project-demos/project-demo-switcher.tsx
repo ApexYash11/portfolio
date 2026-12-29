@@ -66,10 +66,27 @@ export function ProjectDemoSwitcher({ gatewise }: { gatewise: GatewiseExample })
       });
     }
 
+    function followProjectShortcut(event: MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>("a[data-demo-link]");
+      const id = demoChoices.find(demo => demo.id === link?.dataset.demoLink)?.id;
+      if (!link || !id || link.target === "_blank") return;
+
+      void selectDemo(id);
+      cancelAnimationFrame(scrollFrame);
+      scrollFrame = requestAnimationFrame(() => {
+        shell.current?.closest("section")?.scrollIntoView({ block: "start", behavior: "instant" });
+        shell.current?.querySelector<HTMLButtonElement>(`[data-demo="${id}"]`)?.focus({ preventScroll: true });
+      });
+    }
+
     if (new URLSearchParams(window.location.search).has("demo")) restoreDemo();
     window.addEventListener("popstate", restoreDemo);
+    document.addEventListener("click", followProjectShortcut, true);
     return () => {
       window.removeEventListener("popstate", restoreDemo);
+      document.removeEventListener("click", followProjectShortcut, true);
       cancelAnimationFrame(scrollFrame);
     };
   }, [selectDemo]);

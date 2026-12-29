@@ -5,12 +5,15 @@ import { projectImage, thumbnailWidths } from "@/lib/project-media";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+const demoProjectIds = new Set(["gatewise", "stockiq", "claimwise"]);
+
 export default function ProjectsSection() {
   const selected: React.ReactElement[] = [];
   const archive: React.ReactElement[] = [];
   for (const project of DATA.projects) {
     const featured = "featured" in project && project.featured;
     const caseStudy = project.links.find(link => link.type === "Case Study");
+    const demoId = caseStudy?.href.split("/").pop();
     if ("homepageSummary" in project && caseStudy) {
       selected.push(
         <article key={project.href} id={`project-${caseStudy.href.split("/").pop()}`}
@@ -31,6 +34,11 @@ export default function ProjectsSection() {
             <Link href={caseStudy.href} className="hero-link" aria-label={`Read the ${project.title} case study`}>
               Read case study <ArrowRight size={15} aria-hidden />
             </Link>
+            {demoId && demoProjectIds.has(demoId) && (
+              <Link href={`/?demo=${demoId}#demos`} data-demo-link={demoId} className="hero-link" aria-label={`Try the ${project.title} demo`}>
+                Try demo <ArrowRight size={15} aria-hidden />
+              </Link>
+            )}
           </div>
         </article>
       );
@@ -43,6 +51,7 @@ export default function ProjectsSection() {
         featured={featured}
         title={project.title}
         href={project.href}
+        demoId={demoId && demoProjectIds.has(demoId) ? demoId : undefined}
         description={project.description}
         dates={project.dates}
         tags={project.technologies}
