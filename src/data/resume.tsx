@@ -317,12 +317,12 @@ export const DATA = {
     },
     {
       title: "ClaimWise",
-      homepageSummary: "Compares insurance policies and answers coverage questions; retrieval-pipeline optimization reduced response latency by about 60%.",
+      homepageSummary: "Illustrative policy comparison with evidence-focused coverage questions.",
       href: "https://github.com/ApexYash11/Claimwise",
       dates: "",
       active: false,
       description:
-        "ClaimWise lets a policyholder upload insurance documents, compare coverage side by side and ask questions about specific terms. The backend parses and chunks each document, retrieves and reranks relevant passages, and extracts coverage details for the comparison view. Optimizing that pipeline reduced response latency by about 60%.",
+        "ClaimWise explores policy uploads, structured coverage comparisons, and source-grounded questions. The portfolio demo uses fictional policies to illustrate the intended flow.",
       technologies: ["Next.js", "FastAPI", "Supabase", "Groq", "Gemini", "RAG"],
       video: undefined,
       links: [
