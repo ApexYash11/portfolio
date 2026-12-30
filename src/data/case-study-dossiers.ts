@@ -113,9 +113,9 @@ export const caseStudyDossiers: Record<string, CaseStudyDossier> = {
       },
     ],
     outcome:
-      "The local demo compares fictional policy clauses. Its architecture below is illustrative; the demo does not run the described policy services.",
+      "Pick a coverage question to see the relevant clauses highlighted side by side.",
     demoNote:
-      "Fictional policies and clauses; no retrieval or model calls. This sample illustrates evidence-first comparison, not coverage advice.",
+      "Fictional policies and clauses; no model or retrieval calls.",
     architectureNote: "Illustrative architecture based on the project description; no live services are connected.",
     stages: [
       { id: "upload", label: "Policy upload", detail: "A user supplies a policy document to the described application." },
