@@ -38,7 +38,7 @@ export const caseStudyDossiers: Record<string, CaseStudyDossier> = {
     outcome:
       "Recorded review: Gatewise run #27 classified kev PR #174 as a bug fix at L2 / moderate risk, and proposed extended CI plus maintainer review. The dashboard keeps decisions and planned actions inspectable.",
     demoNote:
-      "Recorded review replay; controls change the displayed record without calling a model or GitHub.",
+      "The linked demo replays a recorded review; its controls change the displayed record without calling a model or GitHub.",
     architectureNote: "Recorded Gatewise review flow; the portfolio panel replays a saved result.",
     stages: [
       { id: "webhook", label: "Webhook", detail: "A verified, deduplicated GitHub event starts a review run." },
@@ -76,7 +76,7 @@ export const caseStudyDossiers: Record<string, CaseStudyDossier> = {
     outcome:
       "The documented notebook produces weekly P10/P50/P90 forecasts, SKU routes, warehouse shares, MOQ-aware reorder decisions, and CSV review artifacts.",
     demoNote:
-      "Illustrative sample only: the slider changes a fixed-input reorder calculation and is separate from StockIQ’s notebook.",
+      "The linked demo slider changes a fixed-input reorder calculation, separate from StockIQ’s notebook.",
     architectureNote: "Documented notebook pipeline; the slider is an illustrative sample, not a live model.",
     stages: [
       { id: "inputs", label: "CSV inputs", detail: "Orders, inventory events, vendors, and campaigns are generated or supplied as CSV data." },
@@ -113,9 +113,9 @@ export const caseStudyDossiers: Record<string, CaseStudyDossier> = {
       },
     ],
     outcome:
-      "Pick a coverage question to see the relevant clauses highlighted side by side.",
+      "The comparison shows coverage terms beside highlighted policy clauses as evidence.",
     demoNote:
-      "Fictional policies and clauses; no model or retrieval calls.",
+      "The linked demo uses fictional policies and clauses; no model or retrieval calls.",
     architectureNote: "Illustrative architecture based on the project description; no live services are connected.",
     stages: [
       { id: "upload", label: "Policy upload", detail: "A user supplies a policy document to the described application." },

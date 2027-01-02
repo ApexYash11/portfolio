@@ -117,7 +117,12 @@ export default async function CaseStudyPage({
               <span className="paper-label">RESULT</span>
               <h2 id="case-outcome-title">What it shows</h2>
               <p>{dossier.outcome}</p>
-              <p className="case-demo-note">{dossier.demoNote}</p>
+              <p className="case-demo-note">
+                {dossier.demoNote}{" "}
+                <a className="hero-link text-primary underline underline-offset-4" href={`/?demo=${slug}#demos`}>
+                  Try the {study.title} demo
+                </a>
+              </p>
             </section>
 
             <section className="case-evidence" aria-labelledby="case-evidence-title">
