@@ -210,7 +210,7 @@ export default async function Page() {
           </nav>
         </div>
         <div className="footer-bottom">
-          <small>© {new Date().getFullYear()} {DATA.name}</small>
+          <small>© 2027 {DATA.name}</small>
           <a id="support" href="https://buymeacoffee.com/ApexYash11" target="_blank" rel="noopener noreferrer">
             <Coffee size={16} aria-hidden /> Buy me a coffee
           </a>

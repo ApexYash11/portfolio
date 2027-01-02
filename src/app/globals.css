@@ -563,6 +563,57 @@
   :is(.nav-menu-toggle, .demo-switcher button, .demo-segments button, .project-actions a, .hero-link):active { transform: none; }
 }
 
+.case-study-dossier { display: grid; gap: clamp(2.5rem, 6vw, 5rem); }
+.case-study-dossier :is(h2, h3) { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.025em; }
+.case-study-dossier h2 { margin-top: .3rem; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.08; }
+.case-study-dossier p { color: var(--muted-foreground); line-height: 1.7; }
+.case-problem { max-width: 66ch; border-left: 2px solid var(--primary); padding: .25rem 0 .25rem 1.25rem; }
+.case-problem p, .case-outcome > p { margin-top: .75rem; font-size: 1.05rem; }
+.paper-label, .case-choice-index, .architecture-index { font-family: "IBM Plex Mono", monospace; }
+.case-section-heading > p { margin-top: .5rem; }
+.case-section-heading > .architecture-note { margin-top: .65rem; border-left: 2px solid var(--muted-foreground); padding-left: .75rem; font-size: .84rem; }
+.case-choice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1.25rem; }
+.case-choice { min-width: 0; border: 1px solid var(--border); border-top: 2px solid var(--foreground); background: var(--card); padding: clamp(1rem, 2vw, 1.5rem); }
+.case-choice-index { color: var(--primary); font-size: .78rem; }
+.case-choice h3 { margin-top: .8rem; font-size: 1.55rem; line-height: 1.1; }
+.case-choice p { margin-top: .65rem; font-size: .91rem; }
+.case-architecture { min-width: 0; }
+.architecture-flow { display: flex; align-items: stretch; gap: .35rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.architecture-flow-item { display: flex; flex: 1 1 0; min-width: 0; align-items: center; gap: .35rem; }
+.architecture-stage { display: grid; align-content: start; gap: .5rem; flex: 1; min-width: 0; min-height: 5rem; padding: .85rem .9rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--foreground); text-align: left; font-size: .88rem; font-weight: 600; line-height: 1.3; cursor: pointer; transition: border-color .18s ease, background .18s ease, color .18s ease; }
+.architecture-stage:hover { border-color: var(--primary); }
+.architecture-stage[aria-pressed="true"] { border-color: var(--primary); background: var(--accent); box-shadow: inset 0 0 0 1px var(--primary); }
+.architecture-stage:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+.architecture-index { color: var(--muted-foreground); font-size: .72rem; letter-spacing: .06em; }
+.architecture-connector { flex: 0 0 auto; color: var(--primary); font-size: 1.1rem; }
+.architecture-detail { min-height: 8.25rem; margin-top: 1rem; padding: clamp(1rem, 2vw, 1.5rem); border-left: 2px solid var(--primary); background: color-mix(in srgb, var(--accent) 42%, transparent); }
+.architecture-detail h3 { margin-top: .35rem; font-size: 1.7rem; }
+.architecture-detail p { max-width: 68ch; margin-top: .3rem; }
+.case-outcome { padding: clamp(1.15rem, 3vw, 2rem); border: 1px solid var(--border); background: var(--card); }
+.case-demo-note { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--border); font-size: .9rem; }
+.case-evidence { border-top: 1px solid var(--border); padding-top: 1.25rem; }
+.case-evidence > p { margin-top: .4rem; font-size: .9rem; }
+.case-evidence ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .65rem; padding: 0; list-style: none; }
+.case-evidence a { min-height: 2.75rem; }
+
+@media (max-width: 48rem) {
+  .case-choice-grid { grid-template-columns: minmax(0, 1fr); }
+  .architecture-flow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .architecture-flow-item { display: grid; grid-template-columns: minmax(0, 1fr) 1.5rem; gap: .35rem; }
+  .architecture-stage { min-height: 3.75rem; }
+  .architecture-connector { justify-self: center; rotate: 90deg; }
+  .architecture-detail { min-height: 9rem; }
+}
+
+@media (max-width: 23rem) {
+  .case-problem { padding-left: .85rem; }
+  .case-evidence ul { display: grid; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .architecture-stage { transition: none; }
+}
+
 @media (max-width: 47.99rem) {
   .project-still:not(.project-feature) .project-story { display: contents; }
   .project-still:not(.project-feature) :is(.project-copy, .project-tags, .project-actions) { grid-column: 1 / -1; }

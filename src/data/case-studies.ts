@@ -191,7 +191,7 @@ const caseStudies: Record<string, CaseStudy> = {
   claimwise: {
     title: "ClaimWise",
     summary:
-      "AI-powered insurance policy analysis platform — upload a policy, get a structured coverage breakdown, compare policies side by side, and ask questions with RAG document chat.",
+      "Illustrative policy analysis flow for structured coverage comparison and source-focused questions.",
     problem:
       "Insurance policies are long, dense documents full of exclusions, sub-limits and conditions that people rarely read through. Comparing two policies means manually aligning coverage sections, and asking a simple question like \"is this treatment covered?\" means scrolling through pages of PDF text. ClaimWise was built to make a policy understandable, comparable and queryable in minutes instead of hours.",
     techStack: ["Next.js", "TypeScript", "FastAPI", "Supabase", "Groq", "Gemini", "OpenAI"],
